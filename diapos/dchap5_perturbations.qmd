@@ -2,7 +2,7 @@
 title: "Mécanique analytique"
 subtitle: "PHY-2000 — Chapitre 5 : Théorie des perturbations"
 author: "Prof. Claudine Allen"
-institute: "Département de physique, génie physique et d'optique, Université Laval, Québec, Canada"
+institute: "Département de physique, génie physique et d'optique, Université Laval"
 from: markdown+emoji
 format:
   revealjs:
@@ -53,21 +53,30 @@ revealjs-plugins:
 5.6 Autre exemple : l'oscillateur quartique\
 5.7 Résumé\
 
-# 5.1 Buts de la méthode
+# 5.1 But de la méthode
 
-## Buts de la méthode
+## But de la méthode {.center}
 
-**Constat :** peu de problèmes de mécanique (ou de physique en général) ont une solution analytique exacte.
+**Constat :** peu de problèmes de mécanique, et de physique en général, ont une solution analytique exacte. 2 autres voies de résolution sont toutefois possibles, soit numériquement ou par approximation.
 
-**Solution numérique** — avantages : s'applique à de nombreux problèmes, avec pratiquement la précision désirée. Désavantages : analyse plus difficile du comportement général, répétition des calculs pour chaque condition initiale/frontière $\implies$ calculs longs et onéreux, comportement chaotique possible.
+## {.smaller}
 
-::: {.callout-tip title="Exemple 5.1 — Comportement chaotique"}
-Le problème à 3 corps peut s'avérer chaotique (très sensible aux conditions initiales) — en pratique, **impossible** de le résoudre numériquement avec une précision arbitraire !
-:::
+**Solution numérique** 
 
-**Méthodes approximatives** — avantages : si aucune solution analytique n'est connue (ou trop complexe), permettent d'obtenir une solution analytique *approximative*, généralisable. Désavantages : peuvent être difficiles à utiliser, voire totalement inappropriées.
+— Avantage : s'applique à de nombreux problèmes, avec pratiquement la précision désirée compte tenu de la puissance des ordinateurs actuels.
+- Désavantages : 
+    * analyse plus opaque du comportement global du système physique,
+    * répétition des calculs pour chaque condition initiale/frontière $\implies$ calculs longs et onéreux, 
+    * comportement chaotique possible. _Par exemple, le problème à 3 corps peut s'avérer chaotique, et donc très sensible aux conditions initiales, d'où il devient impossible de le résoudre numériquement avec une précision arbitraire._
 
-Nous considérons ici seulement les problèmes qui peuvent faire l'objet de **perturbations**.
+**Solution approximative** 
+
+— Avantage : permet d'obtenir une forme de solution analytique, généralisable à l'ensemble des conditions initiales/frontières. 
+- Désavantages : 
+    * ne s'applique pas à tout problème, puisque l'approximation peut être totalement inappropriée au système physique considéré,
+    * la méthode peut être difficile à utiliser.
+    
+Nous considérons ici seulement les problèmes qui peuvent faire l'objet de "perturbations".
 
 # 5.2 L'idée de base : « varier » les constantes
 
