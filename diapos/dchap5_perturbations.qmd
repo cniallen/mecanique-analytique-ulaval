@@ -82,7 +82,7 @@ revealjs-plugins:
 
 ## L'idée de base - Solution complète
 
-Soit un système décrit par un hamiltonien indépendant du temps $H(q_i,p_i)$ pour les $i=1,\dots,n$ degrés de liberté. La solution dépend de $2n$ constantes d'intégration, disons les $2n$ constantes du mouvement que nous noterons ici $a_i$ et $b_i$. La solution des équations canoniques devrait alors s'écrire
+Soit un système décrit par un hamiltonien indépendant du temps $H(q_i,p_i)$ pour les $i=1,\dots,n$ degrés de liberté. La solution dépend de $2n$ constantes d'intégration que nous noterons ici $a_i$ et $b_i$. La solution des équations canoniques devrait alors s'écrire
 \begin{align*}
 q_i &= q_i(t,a_j,b_j), \quad i,j=1,\dots,n\\
 \qquad p_i &= p_i(t,a_j,b_j).
@@ -118,7 +118,7 @@ On considère cette solution comme l'approximation « 0 » pour l'hamiltonien co
 
 ### 2. Inversion de ces $2n$ équations 
 
-L'algèbre linéaire permet d'isoler les constantes du mouvement des solutions :
+L'algèbre linéaire permet d'isoler les constantes des solutions :
 \begin{align*}
 a_i^{(0)} &= a_i^{(0)}(t,q_j^{(0)},p_j^{(0)}), \\
 b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
@@ -126,26 +126,26 @@ b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
 
 ## Pour $a_i(q_j,p_j,t)$, que vaut $\dfrac{da_i}{dt}$ ? {.quiz-question}
 
-- $\{H_0,a_i\}$
-- $\{H_0,a_i\}+\frac{\partial a_i}{\partial t}$
-- [$\{a_i,H_0\}+\frac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
-- $\{a_i,H_0\}-\frac{\partial a_i}{\partial t}$
+- "1)" $\{H_0,a_i\}$
+- "2)" $\{H_0,a_i\}+\frac{\partial a_i}{\partial t}$
+- "3)" [$\{a_i,H_0\}+\frac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
+- "4)" $\{a_i,H_0\}-\frac{\partial a_i}{\partial t}$
 
 ## {.scrollable}
 
-### 3. Dérivation totale des constantes du mouvement
+### 3. Dérivation totale des constantes
 
-Les $2n$ équations pour les constantes du mouvement vérifient évidemment $\dot a_i^{(0)}=\dot b_i^{(0)}=0$, d'où
+Les $2n$ équations pour les constantes vérifient évidemment $\dot a_i^{(0)}=\dot b_i^{(0)}=0$, d'où
 \begin{align*}
 \dot a_i^{(0)} &= \{a_i^{(0)},H_0\}+\frac{\partial}{\partial t}a_i^{(0)}=0, \\
 \dot b_i^{(0)} &= \{b_i^{(0)},H_0\}+\frac{\partial}{\partial t}b_i^{(0)}=0 \tag{3}
 \end{align*}
 
-### 4. Variation des constantes du mouvement
+### 4. Variation des constantes
 
 On pose l'hypothèse que la solution complète pour $H=H_0+H_1$ prend la même forme que les éq. (1) et (2), mais avec des $a_i^{(0)}$ et $b_i^{(0)}$ remplacés par $a_i=a_i(t)$ et $b_i=b_i(t)$: c'est l'idée centrale de « varier les constantes » 
 
-$a_i,b_i$ ne sont plus des constantes du mouvement pour $H$, d'où $\dot a_i\neq0$, $\dot b_i\neq 0$.
+$a_i,b_i$ ne sont alors plus des constantes pour $H$, d'où $\dot a_i\neq0$, $\dot b_i\neq 0$.
 
 ### 5. Isolation de l'effet de la perturbation $H_1$
 
@@ -209,8 +209,8 @@ $$H_1=\lambda h(q_i,p_i).$$
 
 Posons que les $a_i$ et $b_i$ se développent en séries de puissance
 \begin{align*}
-a_i &= a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdot\\
-b_i &= b_i^{(0)}+\lambda b_i^{(1)}+\lambda^2b_i^{(2)}+\cdot
+a_i &= a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\dots\\
+b_i &= b_i^{(0)}+\lambda b_i^{(1)}+\lambda^2b_i^{(2)}+\dots
 \end{align*}
 
 En substituant dans les éq. $\dot a_i=\{a_i,H_1\}=\{a_i,\lambda h\}$ et $\dot b_i=\{b_i,H_1\}=\{b_i,\lambda h\}$, puis en égalant les termes de même puissance en $\lambda$, on obtient la procédure suivante:
@@ -384,13 +384,13 @@ si la suite converge.
 
 :::
 
-## 5.3.3 — Méthode de la moyenne
+## 5.3.3 — Méthode de la moyenne {.scrollable}
 
 - **Limitation** : utilisable seulement lorsque la solution non perturbée est une **orbite cyclique de période** $\mathbf{\tau}$. 
 
 - **But** : évaluer le changement perturbatif complet par période.
 
-— L'effet net moyen de la perturbation sur un cycle complet est donné par
+- L'effet net moyen de la perturbation sur un cycle complet est donné par
 \begin{align*}
 \bar{\dot a_i} &= \frac{1}{\tau}\int_0^\tau \{a_i,H_1\}\,dt, \\
 \bar{\dot b_i} &= \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt
@@ -409,7 +409,7 @@ Les changements orbitaux des satellites et des planètes dus à certaines excent
 ::: {.callout-important title="$a_i,b_i \neq\alpha_i,\beta_i$"}
 Les crochets de Poisson ici sont présumés calculés avec les variables canoniques $q_i,p_i$.
 
-Cela implique un constant va-et-vient via avec les éq. (1) et (2). 
+Cela implique un va-et-vient de substitution dans l'équation (2). 
 
 Nous verrons après l'exemple une façon systématique de choisir ces constantes $a_i,b_i$ en optant plutôt pour $\alpha_i,\beta_i$ de Hamilton-Jacobi, qui ont l'avantage considérable d'être elles-mêmes des variables canoniques.
 :::
@@ -418,19 +418,19 @@ Nous verrons après l'exemple une façon systématique de choisir ces constantes
 
 ## {.scrollable}
 
-::::{.callout-caution title="Particule soumise à une force constante"}
+::::{.callout-caution title="Exemple - Particule soumise à une force constante"}
 
 #### Énoncé
 
-Considérons une particule ponctuelle de masse $m$ soumise à une force constante $F=-\nabla V=-\lambda$ en 1D. Cette force s'oppose au mouvement vers $q$ croissant si $\lambda>0$ et l'inverse si $\lambda<0$. L'énergie potentielle $V=\lambda q$, indépendante des vitesses, s'additionne donc à l'énergie cinétique pour mener à l'hamiltonien de ce système conservatif
+Considérons une particule ponctuelle de masse $m$ soumise à une force constante $F=-\nabla V=-\lambda$ en 1D. Cette force s'oppose au mouvement vers $q$ croissant si $\lambda>0$ et l'inverse si $\lambda<0$. L'énergie potentielle $V=\lambda q$, indépendante de la vitesse, s'additionne donc à l'énergie cinétique pour mener à l'hamiltonien de ce système conservatif
 
-$$H(p,q) = \frac{p^2}{2m}+\lambda.$$
+$$H(p,q) = \frac{p^2}{2m}+\lambda q.$$
 
 #### Solution exacte connue
 
-La solution de ce problème de force et donc accélération constante $F=ma=-\lambda$ est connu, soit
+La solution de ce problème de force et donc accélération constante $F=ma=-\lambda$ est connue, soit
 
-$$q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}$$.
+$$q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}.$$
 
 #### Résolution avec les équations canoniques (rappel)
 
@@ -440,8 +440,9 @@ $$q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}$$.
 \end{align*}
 
 :::{.fragment}
+
 \begin{align*}
-\dot q & p/m$,\\
+\dot q &= p/m$,\\
 \dot p &= -\lambda
 \end{align*}
 
@@ -450,33 +451,28 @@ $$q(t)=q_0+\dot q_0t-\frac{\lambda t^2}{2m}$$
 
 avec en prime le moment 
 $$p(t)=m\dot q=m\dot q_0-\lambda t$$
+
+qui correspond bien à la quantité de mouvement.
 :::
 
 ::::
 
 ## Est-ce que les moments généralisés obéissent toujours à une loi de conservation? {.quiz-question}
 
-- "1)" [Oui]{.correct}
-- "2)" Non
+- "1)" Oui
+- "2)" [Non]{.correct}
 
 :::{.notes}
-Rajouter des complexités "seulement si c'est une variable canonique, à une variable canonique près, etc.
+Rajouter des complexités "seulement si c'est une variable canonique, à une variable canonique près, etc. pour souligne le flou artistique qui vient avec.
 :::
 
-## Approche perturbative {.center}
-### Au tableau.
+## Résolution par méthode perturbative {.center}
+### Suite de l'exemple d'une particule soumise à une force constante
+#### Fait au tableau
 
 :::{.notes}
 
 Particule soumise à une force constante
-
-$$H(p,q) = \frac{p^2}{2m}+\lambda q \tag{35,36}$$
-$V=\lambda q$, force constante $F=-\nabla V=-\lambda$ (opposée au mouvement si $\lambda>0$).
-
-**Solution exacte** (accélération constante) : $q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}$.
-
-**Approche canonique directe** : $\dot q=\{q,H\}=p/m$, $\dot p=\{p,H\}=-\lambda$ (38), donc $\ddot q=-\lambda/m$. En intégrant deux fois :
-$$q(t)=q_0+\dot q_0t-\frac{\lambda t^2}{2m}, \qquad p(t)=m\dot q=m\dot q_0-\lambda t \tag{39,40}$$
 
 Approche perturbative : étapes 1-2
 
@@ -508,15 +504,18 @@ $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 
 :::
 
-## Récapitulatif de la méthode
+## Récapitulatif de la méthode des perturbations {.smaller}
 
-**Conditions requises :** perturbation $H=H_0+H_1$ avec $H_1\ll H_0$ ; existence d'une solution connue pour $H_0$.
+**Conditions requises :** 
+
+- perturbation $H=H_0+H_1$ avec $H_1\ll H_0$ ; 
+- $\exists$ une solution connue pour $H_0$.
 
 **Étapes :**
 
 1. Résoudre pour $H_0$ : $q_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$ et $p_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$
 2. Inverser : $a_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$ et $b_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$
-3. Résoudre (série/itération/moyenne) : $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$
+3. Résoudre par approximation en série/itération/moyenne : $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$
 4. Solution : $q_i=q_i^{(0)}(t,a_j(t),b_j(t))$, $p_i=p_i^{(0)}(t,a_j(t),b_j(t))$
 
 # 5.5 Méthode canonique de perturbations
