@@ -295,15 +295,40 @@ C'est la même philosophie qu'on retrouve dans la théorie des perturbations de 
 
 Cette méthode suppose que la suite que nous venons d'obtenir à la fin de la méthode par série converge. Il devient alors possible de trouver une solution exacte, possiblement via une relation de récurrence.
 
-  **1ʳᵉ approximation** : à partir de $\dot a_i=\{a_i,H_1\}$, on calcule :
-$$\dot a_i^{(1)}=\{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \qquad \dot b_i^{(1)}=\{b_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}$$
+- 1^re^ itération
 
-(le crochet est évalué en substituant $a_i=a_j^{(0)}$, $b_i=b_j^{(0)}$ après le calcul). On intègre pour obtenir $a_j^{(1)}(t)$, $b_j^{(1)}(t)$.
+À partir de $\dot a_i=\{a_i,H_1\}$ et $\dot b_i=\{b_i,H_1\}$, on calcule
+\begin{align*}
+\dot a_i^{(1)} &= \{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \\
+\dot b_i^{(1)} &= \{b_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}
+\end{align*}
 
-**2ᵉ approximation** : on utilise $a_j^{(1)},b_j^{(1)}$ à droite pour recalculer :
-$$\dot a_i^{(2)}=\{a_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \qquad\text{etc.}$$
+(_Notation : Les crochets de Poisson sont évalués en substituant $a_i=a_j^{(0)}$, $b_i=b_j^{(0)}$.)_
 
-On répète à volonté...ou à épuisement! **Finalement** : on peut s'arrêter à la $n$ᵉ approximation, ou tenter la solution exacte $a_i=\lim_{n\to\infty}a_i^{(n)}$, si la suite converge.
+L'intégration sur le temps donne $a_j^{(1)}(t)$, $b_j^{(1)}(t)$.
+
+- 2^e^ itération
+
+Utilisons $a_j^{(1)},b_j^{(1)}$ à droite dans les crochets de Poisson suivant pour calculer
+\begin{align*}
+\dot a_i^{(2)}=\{a_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \\
+\dot b_i^{(2)}=\{b_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \\
+\end{align*}
+
+L'intégration sur le temps donne $a_j^{(2)}(t)$, $b_j^{(2)}(t)$.
+
+- n^e^ itération
+
+Répétition à volonté...ou à épuisement! 
+
+- Convergence
+
+Finalement, on peut tenter de trouver une solution exacte
+
+$$a_i=\lim_{n\to\infty}a_i^{(n)}$$
+
+si la suite converge.
+
 
 ::: {.hj-flow .hj-wide}
 
