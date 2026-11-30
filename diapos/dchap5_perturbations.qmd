@@ -384,19 +384,34 @@ si la suite converge.
 
 :::
 
-## 5.3.3 — Méthode de la moyenne {.scrollable}
+## 5.3.3 — Méthode de la moyenne
 
-**Limitation** : utilisable lorsque la solution non perturbée est une **orbite cyclique** de période $\tau$. **But** : évaluer le changement net par période — l'effet moyen de la perturbation sur une orbite complète :
-$$\dot a_i = \frac{1}{\tau}\int_0^\tau \{a_i,H_1\}\,dt, \qquad \dot b_i = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt$$
+- **Limitation** : utilisable seulement lorsque la solution non perturbée est une **orbite cyclique de période** $\mathbf{\tau}$. 
 
-Cette méthode est compatible avec la méthode itérative.
+- **But** : évaluer le changement perturbatif complet par période.
+
+— L'effet net moyen de la perturbation sur un cycle complet est donné par
+\begin{align*}
+\bar{\dot a_i} &= \frac{1}{\tau}\int_0^\tau \{a_i,H_1\}\,dt, \\
+\bar{\dot b_i} &= \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt
+\end{align*}
+
+Cette méthode est compatible avec la méthode itérative par exemple.
+
+## {.center}
 
 ::: {.callout-tip title="Application en astrophysique"}
 Les changements orbitaux des satellites et des planètes dus à certaines excentricités ou aux autres planètes sont généralement calculés ainsi, notamment comme le déplacement (rotation) de l'orbite elliptique de Mercure.
 :::
 
-::: {.callout-important title="Remarque 5.1 — Attention"}
-Les crochets de Poisson ici sont présumés calculés avec les variables canoniques $q_i,p_i$ — impliquant un constant va-et-vient via (3),(4). On verra à la section 5.5 une façon systématique de choisir $\alpha_i,\beta_i$ de Hamilton-Jacobi, qui ont l'avantage d'être eux-mêmes canoniques.
+## {.center}
+
+::: {.callout-important title="$a_i,b_i \neq\alpha_i,\beta_i$"}
+Les crochets de Poisson ici sont présumés calculés avec les variables canoniques $q_i,p_i$.
+
+Cela implique un constant va-et-vient via avec les éq. (1) et (2). 
+
+Nous verrons après l'exemple une façon systématique de choisir ces constantes $a_i,b_i$ en optant plutôt pour $\alpha_i,\beta_i$ de Hamilton-Jacobi, qui ont l'avantage considérable d'être elles-mêmes des variables canoniques.
 :::
 
 # 5.4 Exemple : un cas très simple
