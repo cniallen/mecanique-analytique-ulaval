@@ -61,7 +61,7 @@ revealjs-plugins:
 
 2 autres voies de résolution sont toutefois possibles, soit numériquement ou par approximation.
 
-## Solution numérique
+## Solution numérique {.smaller}
 
 * Avantage : s'applique à de nombreux problèmes, avec pratiquement la précision désirée compte tenu de la puissance des ordinateurs actuels.
 * Désavantages : 
@@ -76,7 +76,7 @@ revealjs-plugins:
     + ne s'applique pas à tout problème, puisque l'approximation peut être totalement inappropriée au système physique considéré,
     + la méthode peut être difficile à utiliser.
     
-Nous considérons ici seulement les problèmes qui peuvent faire l'objet de "perturbations".
+**Nous considérons ici seulement les problèmes qui peuvent faire l'objet de "perturbations".**
 
 # 5.2 L'idée de base : « varier » les constantes
 
@@ -98,13 +98,15 @@ de façon telle que
 - il existe une solution analytique pour $H_0$,
 - la perturbation $H_1 \ll H_0$.
 
+## {.center}
+
 ::: {.callout-important title="Comment vérifier $H_1\ll H_0$ ?"}
 Souvent difficile à vérifier _a priori_, se teste plutôt à la fin de la résolution. Toutefois, nous savons initialement que cette méthode requiert une certaine stabilité du mouvement face aux changements des conditions initiales, ce qui exclut un traitement des mouvements chaotiques.
 :::
 
 ## Les 6 étapes de la méthode perturbative {.smaller .scrollable}
 
-### 1. Résoudre analytiquement pour $H_0$ 
+### 1. Résolution analytique pour $H_0$ 
 
 Les solutions obtenues s'écrivent
 \begin{align*}
@@ -114,37 +116,74 @@ p_i^{(0)} &= p_i^{(0)}(t,a_j^{(0)},b_j^{(0)}) \tag{1}
 
 On considère cette solution comme l'approximation « 0 » pour l'hamiltonien complet $H(q_i,p_i)$.
 
-**2.** On inverse ces $2n$ équations pour obtenir :
-$$a_i^{(0)} = a_i^{(0)}(t,q_j^{(0)},p_j^{(0)}), \qquad b_i^{(0)} = b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{4}$$
+### 2. Inversion de ces $2n$ équations 
 
-## Étape 2 — Vérification et hypothèse clé
+L'algèbre linéaire permet d'isoler les constantes du mouvement des solutions :
+\begin{align*}
+a_i^{(0)} &= a_i^{(0)}(t,q_j^{(0)},p_j^{(0)}), \\
+b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
+\end{align*}
 
-**3.** Puisque ce sont des constantes du mouvement, ces $2n$ équations vérifient évidemment $\dot a_i^{(0)}=\dot b_i^{(0)}=0$, soit :
-$$\dot a_i^{(0)} = \{a_i^{(0)},H_0\}+\frac{\partial}{\partial t}a_i^{(0)}\equiv0, \qquad \dot b_i^{(0)} = \{b_i^{(0)},H_0\}+\frac{\partial}{\partial t}b_i^{(0)}\equiv0 \tag{5}$$
+### Pour $a_i(q_j,p_j,t)$, que vaut $\dfrac{da_i}{dt}$ ? {.quiz-question}
 
-**4.** On pose que la solution complète pour $H$ prend la **même forme** que (3) et (4), mais avec des $a_i^{(0)}$ et $b_i^{(0)}$ remplacés par $a_i=a_i(t)$ et $b_i=b_i(t)$ — **c'est l'idée centrale : « varier les constantes »**. Alors $a_i,b_i$ ne sont plus des constantes du mouvement : $\dot a_i\neq0$, $\dot b_i\neq0$ (7).
+- $\{H_0,a_i\}$
+- $\{H_0,a_i\}+\dfrac{\partial a_i}{\partial t}$
+- [$\{a_i,H_0\}+\dfrac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
+- $\{a_i,H_0\}-\dfrac{\partial a_i}{\partial t}$
 
-## Étape 3 — Isoler l'effet de $H_1$
+### 3. Dérivation totale des constantes du mouvement
 
-**5.** On calcule les $a_i$ et $b_i$ avec l'équation du mouvement impliquant $H=H_0+H_1$ au complet, en présumant que $a_i,b_i$ ont la même dépendance en $q_i,p_i$ qu'en (4) :
+Les $2n$ équations pour les constantes du mouvement vérifient évidemment $\dot a_i^{(0)}=\dot b_i^{(0)}=0$, d'où
+\begin{align*}
+\dot a_i^{(0)} &= \{a_i^{(0)},H_0\}+\frac{\partial}{\partial t}a_i^{(0)}\equiv0, \\
+\dot b_i^{(0)} &= \{b_i^{(0)},H_0\}+\frac{\partial}{\partial t}b_i^{(0)}\equiv0 \tag{3}
+\end{align*}
+
+### 4. Variation des constantes du mouvement
+
+On pose l'hypothèse que la solution complète pour $H=H_0+H_1$ prend la même forme que les éq. (1) et (2), mais avec des $a_i^{(0)}$ et $b_i^{(0)}$ remplacés par $a_i=a_i(t)$ et $b_i=b_i(t)$ : c'est l'idée centrale de « varier les constantes » 
+
+$a_i,b_i$ ne sont plus des constantes du mouvement pour $H$, d'où $\dot a_i\neq0$, $\dot b_i\neq 0$.
+
+### 5. Isolation de l'effet de la perturbation $H_1$
+
+Calculons les nouveaux $a_i$ et $b_i$ avec leur dérivée temporelle totale impliquant $H=H_0+H_1$ au complet, en présumant que $a_i,b_i$ ont la même dépendance en $q_i,p_i$ qu'à l'éq. (2).
+\begin{align*}
+\dot a_i &= \{a_i,H_0+H_1\}+\frac{\partial a_i}{\partial t} &= \underbrace{\{a_i,H_0\}+\frac{\partial a_i}{\partial t}}_{=\,0}+\{a_i,H_1\}=\{a_i,H_1\},\\
+\dot b_i &= \{b_i,H_0+H_1\}+\frac{\partial b_i}{\partial t} &= \underbrace{\{b_i,H_0\}+\frac{\partial b_i}{\partial t}}_{=\,0}+\{b_i,H_1\}=\{b_i,H_1\}, \tag{4}
+\end{align*}
+
+où la relation (3) a été utilisée. Il ne reste qu'à résoudre
+\begin{align*}
+\dot a_i &= \{a_i,H_1\}, \\
+\dot b_i &= \{b_i,H_1\} \tag{5}
+\end{align*}
+
+L'effet de $H_0$ s'annule ainsi exactement avec cette méthode, seul $H_1$ contribue à faire varier les nouveaux $a_i,b_i$ dans le temps.
+
+----
+TO CHECK AND REMOVE
 $$\dot a_i = \{a_i,H\}+\frac{\partial}{\partial t}a_i = \{a_i,H_0\}+\{a_i,H_1\}+\frac{\partial}{\partial t}a_i \tag{8}$$
 $$\dot b_i = \{b_i,H\}+\frac{\partial}{\partial t}b_i = \{b_i,H_0\}+\{b_i,H_1\}+\frac{\partial}{\partial t}b_i \tag{9}$$
+-----
 
-Mais en connaissant déjà la relation (5) — $\{a_i,H_0\}+\partial a_i/\partial t=0$ — il ne reste qu'à résoudre :
-$$\dot a_i = \{a_i,H_1\}, \qquad \dot b_i = \{b_i,H_1\} \tag{12,13}$$
+### 6. Intégration pour assembler la solution finale
 
-**L'effet de $H_0$ s'annule exactement** ; seul $H_1$ contribue à faire varier $a_i,b_i$ dans le temps.
+Pour compléter le problème, il faut
 
-$$\dot a_i=\{a_i,H_0+H_1\}+\frac{\partial a_i}{\partial t}=\underbrace{\{a_i,H_0\}+\frac{\partial a_i}{\partial t}}_{=\,0}+\{a_i,H_1\}=\{a_i,H_1\},$$
+- intègrer les éq. (5) pour obtenir $a_i(t)$ et $b_i(t)$, 
+- les substituer dans les éq. (1) à la place de $a_i^{(0)}$ et $b_i^{(0)}$ 
+- obtenir la solution sous la forme désirée
+\begin{align*}
+q_i &= q_i^{(0)}(t,a_j,b_j), \\
+p_i &= p_i^{(0)}(t,a_j,b_j) \tag{6}
+\end{align*}
 
-## Étape 4 — Assembler la solution
-
-**6.** Finalement, on intègre ces équations pour obtenir $a_i(t)$ et $b_i(t)$, et on les replace dans les équations (3) à la place de $a_i^{(0)}$ et $b_i^{(0)}$ pour obtenir la solution désirée :
-$$q_i = q_i^{(0)}(t,a_j,b_j), \qquad p_i = p_i^{(0)}(t,a_j,b_j) \tag{14}$$
-
-Les fonctions $q_i^{(0)},p_i^{(0)}$ sont **les mêmes fonctions** que la solution non perturbée, mais on y substitue :
-$$a_i^{(0)} \Longrightarrow a_i=a_i(t), \qquad b_i^{(0)} \Longrightarrow b_i=b_i(t) \tag{15}$$
-
+Les fonctions $q_i^{(0)},p_i^{(0)}$ sont les mêmes fonctions que la solution non perturbée (1), mais on y substitue
+\begin{align*}
+a_i^{(0)} \quad &\Longrightarrow \quad a_i=a_i(t), \\
+b_i^{(0)} \quad &\Longrightarrow \quad b_i=b_i(t),
+\begin{align*}
 qui dépendent maintenant explicitement du temps.
 
 # 5.3 Les approximations
