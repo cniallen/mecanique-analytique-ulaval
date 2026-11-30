@@ -76,7 +76,35 @@
   margin-bottom: 0.6em;
 }
 
-/* Formules en rouge comme dans tes diapos d'origine (optionnel) */
+/* Pour la substitution des coefficients dans la méthode des perturbations avec approximation itérative */
+
+.reveal .hj-flow { font-size: 0.7em; }
+
+.reveal .hj-row {
+  display: grid;
+  grid-template-columns: 42% 10% 48%;
+  align-items: center;
+  margin: 0;
+}
+.reveal .hj-row .l { text-align: left; }
+.reveal .hj-row .m { text-align: center; }
+.reveal .hj-row .r { text-align: left; }
+.reveal .hj-dots .l { padding-left: 15%; }
+.reveal .hj-dots .r { padding-left: 15%; }
+
+.reveal .hj-arrow {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -0.3em 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Formules en rouge comme dans les diapos d'origine (optionnel) */
 /* .reveal .katex { color: #c00000; } */
 
 

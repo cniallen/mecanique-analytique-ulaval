@@ -104,7 +104,7 @@ de façon telle que
 Souvent difficile à vérifier _a priori_, se teste plutôt à la fin de la résolution. Toutefois, nous savons initialement que cette méthode requiert une certaine stabilité du mouvement face aux changements des conditions initiales, ce qui exclut un traitement des mouvements chaotiques.
 :::
 
-## Les 6 étapes de la méthode perturbative {.smaller .scrollable}
+## Les 6 étapes de la théorie des perturbations {.scrollable}
 
 ### 1. Résolution analytique pour $H_0$ 
 
@@ -124,12 +124,14 @@ a_i^{(0)} &= a_i^{(0)}(t,q_j^{(0)},p_j^{(0)}), \\
 b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
 \end{align*}
 
-### Pour $a_i(q_j,p_j,t)$, que vaut $\dfrac{da_i}{dt}$ ? {.quiz-question}
+## Pour $a_i(q_j,p_j,t)$, que vaut $\dfrac{da_i}{dt}$ ? {.quiz-question}
 
 - $\{H_0,a_i\}$
 - $\{H_0,a_i\}+\dfrac{\partial a_i}{\partial t}$
 - [$\{a_i,H_0\}+\dfrac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
 - $\{a_i,H_0\}-\dfrac{\partial a_i}{\partial t}$
+
+## {.scrollable}
 
 ### 3. Dérivation totale des constantes du mouvement
 
@@ -150,7 +152,7 @@ $a_i,b_i$ ne sont plus des constantes du mouvement pour $H$, d'où $\dot a_i\neq
 Calculons les nouveaux $a_i$ et $b_i$ avec leur dérivée temporelle totale impliquant $H=H_0+H_1$ au complet, en présumant que $a_i,b_i$ ont la même dépendance en $q_i,p_i$ qu'à l'éq. (2).
 \begin{align*}
 \dot a_i &= \{a_i,H_0+H_1\}+\frac{\partial a_i}{\partial t} &= \underbrace{\{a_i,H_0\}+\frac{\partial a_i}{\partial t}}_{=\,0}+\{a_i,H_1\}=\{a_i,H_1\},\\
-\dot b_i &= \{b_i,H_0+H_1\}+\frac{\partial b_i}{\partial t} &= \underbrace{\{b_i,H_0\}+\frac{\partial b_i}{\partial t}}_{=\,0}+\{b_i,H_1\}=\{b_i,H_1\}, \tag{4}
+\dot b_i &= \{b_i,H_0+H_1\}+\frac{\partial b_i}{\partial t} &= \underbrace{\{b_i,H_0\}+\frac{\partial b_i}{\partial t}}_{=\,0}+\{b_i,H_1\}=\{b_i,H_1\}, \quad \tag{4}
 \end{align*}
 
 où la relation (3) a été utilisée. Il ne reste qu'à résoudre
@@ -160,12 +162,6 @@ où la relation (3) a été utilisée. Il ne reste qu'à résoudre
 \end{align*}
 
 L'effet de $H_0$ s'annule ainsi exactement avec cette méthode, seul $H_1$ contribue à faire varier les nouveaux $a_i,b_i$ dans le temps.
-
-----
-TO CHECK AND REMOVE
-$$\dot a_i = \{a_i,H\}+\frac{\partial}{\partial t}a_i = \{a_i,H_0\}+\{a_i,H_1\}+\frac{\partial}{\partial t}a_i \tag{8}$$
-$$\dot b_i = \{b_i,H\}+\frac{\partial}{\partial t}b_i = \{b_i,H_0\}+\{b_i,H_1\}+\frac{\partial}{\partial t}b_i \tag{9}$$
------
 
 ### 6. Intégration pour assembler la solution finale
 
@@ -183,29 +179,41 @@ Les fonctions $q_i^{(0)},p_i^{(0)}$ sont les mêmes fonctions que la solution no
 \begin{align*}
 a_i^{(0)} \quad &\Longrightarrow \quad a_i=a_i(t), \\
 b_i^{(0)} \quad &\Longrightarrow \quad b_i=b_i(t),
-\begin{align*}
+\end{align*}
 qui dépendent maintenant explicitement du temps.
 
 # 5.3 Les approximations
 
 ## Où interviennent les approximations ?
 
-À ce point, **aucune approximation n'a été faite** — tout le développement précédent est exact. Les approximations apparaissent dans l'**intégration** des équations $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$ — souvent trop complexes pour être résolues exactement.
+À ce point-ci, aucune approximation n'a été faite, tout le développement précédent est exact. Les approximations apparaissent dans l'intégration des équations $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$ qui sont souvent trop complexes pour être résolues exactement.
 
-On présente souvent la méthode perturbative comme l'approximation d'un développement en série de puissance d'un paramètre caractérisant $H_1$ (ex. mécanique quantique) — **mais la série de puissance n'est pas la seule approximation possible.**
+On présente souvent la méthode perturbative comme l'approximation d'un développement en série de puissance d'un paramètre caractérisant $H_1$, mais ce n'est PAS la seule approximation possible.
 
-**3 types d'approximations** :
+## {.center}
 
-1. La méthode par série
-2. La méthode itérative
-3. La méthode de la moyenne (surtout utile lorsque les trajectoires de $H_0$ sont des orbites fermées)
+### Parmi les différents types d'approximations, mentionnons
 
-## 5.3.1 — Méthode par série
+1. la méthode par série,
+2. la méthode itérative,
+3. la méthode de la moyenne (surtout utile lorsque les trajectoires de $H_0$ sont des orbites fermées).
 
-On identifie un paramètre $\lambda$, idéalement petit et sans dimension, tel que $H_1=\lambda h(q_i,p_i)$ (18). On pose que les $a_i$ (et $b_i$) s'écrivent en séries de puissance :
-$$a_i = a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdots \tag{19}$$
+## 5.3.1 — Méthode par série {.smaller .scrollable}
 
-En substituant dans $\dot a_i=\{a_i,\lambda h\}$ et en égalant les termes de même puissance en $\lambda$ :
+Identifions d'abord
+
+- un paramètre $\lambda$, 
+- idéalement **petit et sans dimension**,
+- tel que 
+$$H_1=\lambda h(q_i,p_i).$$
+
+Posons que les $a_i$ et $b_i$ se développent en séries de puissance
+\begin{align*}
+a_i &= a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdot\\
+b_i &= b_i^{(0)}+\lambda b_i^{(1)}+\lambda^2b_i^{(2)}+\cdot
+\end{align*}
+
+En substituant dans les éq. $\dot a_i=\{a_i,\lambda h\}$ et en égalant les termes de même puissance en $\lambda$ :
 $$\dot a_i^{(0)}=0, \qquad \dot a_i^{(1)}=\{a_i^{(0)},h\}, \qquad \dot a_i^{(2)}=\{a_i^{(1)},h\}, \qquad \dots, \qquad \dot a_i^{(n)}=\{a_i^{(n-1)},h\} \tag{22-26}$$
 
 Chaque équation s'intègre en cascade : $a_i^{(0)}=$ cte, $a_i^{(1)}=\int\{a_i^{(0)},h\}dt$, $a_i^{(2)}=\int\{a_i^{(1)},h\}dt$, etc. (même chose pour les $b_i$).
