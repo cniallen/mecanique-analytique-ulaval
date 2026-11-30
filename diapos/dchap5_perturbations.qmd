@@ -127,9 +127,9 @@ b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
 ## Pour $a_i(q_j,p_j,t)$, que vaut $\dfrac{da_i}{dt}$ ? {.quiz-question}
 
 - $\{H_0,a_i\}$
-- $\{H_0,a_i\}+\dfrac{\partial a_i}{\partial t}$
-- [$\{a_i,H_0\}+\dfrac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
-- $\{a_i,H_0\}-\dfrac{\partial a_i}{\partial t}$
+- $\{H_0,a_i\}+\frac{\partial a_i}{\partial t}$
+- [$\{a_i,H_0\}+\frac{\partial a_i}{\partial t}$]{.correct data-explanation="C'est la dérivée totale le long de la trajectoire : da_i/dt = ∂a_i/∂t + Σ_j(∂a_i/∂q_j ∂H_0/∂p_j − ∂a_i/∂p_j ∂H/∂q_j) = ∂a_i/∂t + {a_i,H_0}. On utilise les équations de Hamilton pour q̇_j et ṗ_j."}
+- $\{a_i,H_0\}-\frac{\partial a_i}{\partial t}$
 
 ## {.scrollable}
 
@@ -137,13 +137,13 @@ b_i^{(0)} &= b_i^{(0)}(t,q_j^{(0)},p_j^{(0)}) \tag{2}
 
 Les $2n$ équations pour les constantes du mouvement vérifient évidemment $\dot a_i^{(0)}=\dot b_i^{(0)}=0$, d'où
 \begin{align*}
-\dot a_i^{(0)} &= \{a_i^{(0)},H_0\}+\frac{\partial}{\partial t}a_i^{(0)}\equiv0, \\
-\dot b_i^{(0)} &= \{b_i^{(0)},H_0\}+\frac{\partial}{\partial t}b_i^{(0)}\equiv0 \tag{3}
+\dot a_i^{(0)} &= \{a_i^{(0)},H_0\}+\frac{\partial}{\partial t}a_i^{(0)}=0, \\
+\dot b_i^{(0)} &= \{b_i^{(0)},H_0\}+\frac{\partial}{\partial t}b_i^{(0)}=0 \tag{3}
 \end{align*}
 
 ### 4. Variation des constantes du mouvement
 
-On pose l'hypothèse que la solution complète pour $H=H_0+H_1$ prend la même forme que les éq. (1) et (2), mais avec des $a_i^{(0)}$ et $b_i^{(0)}$ remplacés par $a_i=a_i(t)$ et $b_i=b_i(t)$ : c'est l'idée centrale de « varier les constantes » 
+On pose l'hypothèse que la solution complète pour $H=H_0+H_1$ prend la même forme que les éq. (1) et (2), mais avec des $a_i^{(0)}$ et $b_i^{(0)}$ remplacés par $a_i=a_i(t)$ et $b_i=b_i(t)$: c'est l'idée centrale de « varier les constantes » 
 
 $a_i,b_i$ ne sont plus des constantes du mouvement pour $H$, d'où $\dot a_i\neq0$, $\dot b_i\neq 0$.
 
@@ -188,7 +188,7 @@ qui dépendent maintenant explicitement du temps.
 
 À ce point-ci, aucune approximation n'a été faite, tout le développement précédent est exact. Les approximations apparaissent dans l'intégration des équations $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$ qui sont souvent trop complexes pour être résolues exactement.
 
-On présente souvent la méthode perturbative comme l'approximation d'un développement en série de puissance d'un paramètre caractérisant $H_1$, mais ce n'est PAS la seule approximation possible.
+La méthode perturbative est souvent présentée comme l'approximation d'un développement en série de puissance d'un paramètre caractérisant $H_1$, mais ce n'est PAS la seule approximation possible.
 
 ## {.center}
 
@@ -198,7 +198,7 @@ On présente souvent la méthode perturbative comme l'approximation d'un dévelo
 2. la méthode itérative,
 3. la méthode de la moyenne (surtout utile lorsque les trajectoires de $H_0$ sont des orbites fermées).
 
-## 5.3.1 — Méthode par série {.smaller .scrollable}
+## 5.3.1 — Méthode par série {.scrollable}
 
 Identifions d'abord
 
@@ -213,36 +213,110 @@ a_i &= a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdot\\
 b_i &= b_i^{(0)}+\lambda b_i^{(1)}+\lambda^2b_i^{(2)}+\cdot
 \end{align*}
 
-En substituant dans les éq. $\dot a_i=\{a_i,\lambda h\}$ et en égalant les termes de même puissance en $\lambda$ :
+En substituant dans les éq. $\dot a_i={a_i,H_1}=\{a_i,\lambda h\}$ et $\dot b_i={b_i,H_1}=\{b_i,\lambda h\}$, puis en égalant les termes de même puissance en $\lambda$, on obtient la procédure suivante
+
+$$
+\begin{array}{rcl}
+\dot a_i^{(0)} & = & 0\\[0.5em]
+\lambda\,\dot a_i^{(1)} & = & \lambda\,\{a_i^{(0)},h\}\\[0.5em]
+\lambda^2\,\dot a_i^{(2)} & = & \lambda^2\,\{a_i^{(1)},h\}\\[0.3em]
+\vdots & & \vdots\\[0.3em]
+\lambda^n\,\dot a_i^{(n)} & = & \lambda^n\,\{a_i^{(n-1)},h\}
+\end{array}
+$$
+
+____
 $$\dot a_i^{(0)}=0, \qquad \dot a_i^{(1)}=\{a_i^{(0)},h\}, \qquad \dot a_i^{(2)}=\{a_i^{(1)},h\}, \qquad \dots, \qquad \dot a_i^{(n)}=\{a_i^{(n-1)},h\} \tag{22-26}$$
+et {a_i^{(1)},h\}dt$, etc.
+____
 
-Chaque équation s'intègre en cascade : $a_i^{(0)}=$ cte, $a_i^{(1)}=\int\{a_i^{(0)},h\}dt$, $a_i^{(2)}=\int\{a_i^{(1)},h\}dt$, etc. (même chose pour les $b_i$).
+Chaque équation s'intègre en cascade pour se substituer dans la suivante comme suit pour les $a_i$ (même chose pour les $b_i$):
 
-::: {.callout-important title="Théorie des perturbations en physique moderne"}
-C'est la philosophie qu'on retrouve dans la théorie des perturbations de la mécanique quantique — et en QED, elle donne des résultats extrêmement précis.
+::: {.hj-flow}
+
+::: {.hj-row}
+[$\dot a_i^{(0)}=0$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(0)}}=\int(0)\,dt=\ \text{cte}$]{.r}
 :::
 
-## 5.3.2 — Méthode itérative
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M580 5 C580 55, 330 10, 255 62" />
+  <path d="M243 46 L255 66 L269 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(1)}=\{\textcolor{#f2a541}{a_i^{(0)}},h\}$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(1)}}=\int\{a_i^{(0)},h\}\,dt$]{.r}
+:::
+
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M580 5 C580 55, 330 10, 255 62" />
+  <path d="M243 46 L255 66 L269 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(2)}=\{\textcolor{#f2a541}{a_i^{(1)}},h\}$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(2)}}=\int\{a_i^{(1)},h\}\,dt$]{.r}
+:::
+
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M580 5 C580 55, 330 10, 255 62" />
+  <path d="M243 46 L255 66 L269 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(3)}=\{\textcolor{#f2a541}{a_i^{(2)}},h\}$]{.l} [$\Longrightarrow$]{.m}
+[$a_i^{(3)}=\int\{a_i^{(2)},h\}\,dt$]{.r}
+:::
+
+::: {.hj-row .hj-dots}
+[$\vdots$]{.l} [ ]{.m} [$\vdots$]{.r}
+:::
+
+::: {.hj-row}
+[$\dot a_i^{(n)}=\{a_i^{(n-1)},h\}$]{.l} [$\Longrightarrow$]{.m}
+[$a_i^{(n)}=\int\{a_i^{(n-1)},h\}\,dt$]{.r}
+:::
+
+:::
+
+:::{.notes}
+Faire la ligne 21 des diapos de M. Marleau au tableau
+:::
+
+## {.center}
+
+::: {.callout-important title="Théorie des perturbations en physique moderne"}
+C'est la même philosophie qu'on retrouve dans la théorie des perturbations de la mécanique quantique et en électrodynamique quantique (QED) où elle donne des résultats importants et précis.
+:::
+
+## 5.3.2 — Méthode itérative {.scrollable}
 
 Suppose que la suite converge. **1ʳᵉ approximation** : à partir de $\dot a_i=\{a_i,H_1\}$, on calcule :
-$$\dot a_i^{(1)}=\{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \qquad \dot b_i^{(1)}=\{b_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}} \tag{29,30}$$
+$$\dot a_i^{(1)}=\{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \qquad \dot b_i^{(1)}=\{b_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}$$
 
 (le crochet est évalué en substituant $a_i=a_j^{(0)}$, $b_i=b_j^{(0)}$ après le calcul). On intègre pour obtenir $a_j^{(1)}(t)$, $b_j^{(1)}(t)$.
 
 **2ᵉ approximation** : on utilise $a_j^{(1)},b_j^{(1)}$ à droite pour recalculer :
-$$\dot a_i^{(2)}=\{a_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \qquad\text{etc.} \tag{31,32}$$
+$$\dot a_i^{(2)}=\{a_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \qquad\text{etc.}$$
 
 On répète à volonté. **Finalement** : on peut s'arrêter à la $n$ᵉ approximation, ou tenter la solution exacte $a_i=\lim_{n\to\infty}a_i^{(n)}$, si la suite converge.
 
-## 5.3.3 — Méthode de la moyenne
+## 5.3.3 — Méthode de la moyenne {.scrollable}
 
 **Limitation** : utilisable lorsque la solution non perturbée est une **orbite cyclique** de période $\tau$. **But** : évaluer le changement net par période — l'effet moyen de la perturbation sur une orbite complète :
-$$\dot a_i = \frac{1}{\tau}\int_0^\tau \{a_i,H_1\}\,dt, \qquad \dot b_i = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt \tag{33,34}$$
+$$\dot a_i = \frac{1}{\tau}\int_0^\tau \{a_i,H_1\}\,dt, \qquad \dot b_i = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt$$
 
 Cette méthode est compatible avec la méthode itérative.
 
-::: {.callout-tip title="Exemple 5.2"}
-Les changements orbitaux des satellites et des planètes dus à certaines excentricités ou aux autres planètes sont généralement calculés ainsi — comme le déplacement (rotation) de l'orbite elliptique de Mercure.
+::: {.callout-tip title="Application en astrophysique"}
+Les changements orbitaux des satellites et des planètes dus à certaines excentricités ou aux autres planètes sont généralement calculés ainsi, notamment comme le déplacement (rotation) de l'orbite elliptique de Mercure.
 :::
 
 ::: {.callout-important title="Remarque 5.1 — Attention"}
@@ -485,6 +559,7 @@ En posant $\sqrt{2\alpha_0/m\omega^2}=1$, $\omega=1$, $\beta_0=0$, $k=0.2$, on p
 - [La méthode de la moyenne]{.correct data-explanation="En moyennant sur une période complète, l'intégrale de dα/dt (qui contient un sin³·cos, dérivée exacte de sin⁴) s'annule identiquement — seule β dérive linéairement, donc seule la fréquence change."}
 - Aucune des trois — elles donnent toutes le même résultat
 
+
 # 5.7 Résumé
 
 ## Formulaire — Théorie des perturbations {.smaller}
@@ -502,18 +577,6 @@ $$\dot a_i = \{a_i,H_1\}, \qquad \dot b_i = \{b_i,H_1\}$$
 $$\dot a_i = \frac{1}{\tau}\int_0^\tau\{a_i,H_1\}\,dt, \qquad \dot b_i = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt$$
 
 **Méthode canonique** (via Hamilton-Jacobi) : $H'(\alpha_j,\beta_j,t)=H_0'+H_1'$, $\dot\alpha_i=-\partial H_1'/\partial\beta_i$, $\dot\beta_i=\partial H_1'/\partial\alpha_i$.
-
-## Liens vers les parties du cours
-
-- Chapitre 0 : Plan de cours
-- Chapitre 1 : Rappel
-- Chapitre 2 : Formalisme de Lagrange
-- Chapitre 3 : Applications et propriétés
-- Chapitre 4 : Formalisme canonique
-- Chapitre 5 : Théorie des perturbations
-- Chapitre 6 : Mouvement d'un solide indéformable
-- Chapitre 7 : Mécanique lagrangienne des milieux continus
-- Chapitre 8 : Annexes
 
 <script>
 document.addEventListener('keydown', function(e) {
