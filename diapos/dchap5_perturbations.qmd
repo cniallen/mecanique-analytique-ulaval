@@ -45,7 +45,7 @@ revealjs-plugins:
 
 **Théorie des perturbations**
 
-5.1 Buts de la méthode\
+5.1 But de la méthode\
 5.2 L'idée de base : « varier » les constantes\
 5.3 Les approximations\
 5.4 Exemple : un cas très simple\
@@ -55,51 +55,62 @@ revealjs-plugins:
 
 # 5.1 But de la méthode
 
-## But de la méthode {.center}
+## {.center}
 
-**Constat :** peu de problèmes de mécanique, et de physique en général, ont une solution analytique exacte. 2 autres voies de résolution sont toutefois possibles, soit numériquement ou par approximation.
+**Constat :** peu de problèmes de mécanique, et de physique en général, ont une solution analytique exacte. 
 
-## {.smaller}
+2 autres voies de résolution sont toutefois possibles, soit numériquement ou par approximation.
 
-**Solution numérique** 
+## Solution numérique
 
-— Avantage : s'applique à de nombreux problèmes, avec pratiquement la précision désirée compte tenu de la puissance des ordinateurs actuels.
-- Désavantages : 
-    * analyse plus opaque du comportement global du système physique,
-    * répétition des calculs pour chaque condition initiale/frontière $\implies$ calculs longs et onéreux, 
-    * comportement chaotique possible. _Par exemple, le problème à 3 corps peut s'avérer chaotique, et donc très sensible aux conditions initiales, d'où il devient impossible de le résoudre numériquement avec une précision arbitraire._
+* Avantage : s'applique à de nombreux problèmes, avec pratiquement la précision désirée compte tenu de la puissance des ordinateurs actuels.
+* Désavantages : 
+    + analyse plus opaque du comportement global du système physique,
+    + répétition des calculs pour chaque condition initiale/frontière $\implies$ calculs longs et onéreux, 
+    + comportement chaotique possible. _Par exemple, le problème à 3 corps peut s'avérer chaotique, et donc très sensible aux conditions initiales, d'où il devient impossible de le résoudre numériquement avec une précision arbitraire._
 
-**Solution approximative** 
+## Solution approximative
 
-— Avantage : permet d'obtenir une forme de solution analytique, généralisable à l'ensemble des conditions initiales/frontières. 
-- Désavantages : 
-    * ne s'applique pas à tout problème, puisque l'approximation peut être totalement inappropriée au système physique considéré,
-    * la méthode peut être difficile à utiliser.
+* Avantage : permet d'obtenir une forme de solution analytique, généralisable à l'ensemble des conditions initiales/frontières. 
+* Désavantages : 
+    + ne s'applique pas à tout problème, puisque l'approximation peut être totalement inappropriée au système physique considéré,
+    + la méthode peut être difficile à utiliser.
     
 Nous considérons ici seulement les problèmes qui peuvent faire l'objet de "perturbations".
 
 # 5.2 L'idée de base : « varier » les constantes
 
-## L'idée de base
+## L'idée de base - Solution complète
 
-Soit un système décrit par un hamiltonien $H(q_i,p_i)$, $i=1,\dots,n$. La solution dépend de $2n$ constantes d'intégration, disons $a_i$ et $b_i$ (constantes du mouvement) :
-$$q_i = q_i(t,a_j,b_j), \qquad p_i = p_i(t,a_j,b_j); \quad i,j=1,\dots,n \tag{1}$$
+Soit un système décrit par un hamiltonien indépendant du temps $H(q_i,p_i)$ pour les $i=1,\dots,n$ degrés de liberté. La solution dépend de $2n$ constantes d'intégration, disons les $2n$ constantes du mouvement que nous noterons $a_i$ et $b_i$ dans ce chapitre. La solution des équations canoniques devrait alors s'écrire
+\begin{align*}
+q_i &= q_i(t,a_j,b_j), \quad i,j=1,\dots,n\\
+\qquad p_i &= p_i(t,a_j,b_j).
+\end{align*}
 
-La méthode des perturbations permet d'obtenir cette solution approximative, **si** on peut écrire :
-$$H(q_i,p_i) = H_0(q_i,p_i) + H_1(q_i,p_i) \tag{2}$$
+## L'idée de base - Solution analytique approximative
 
-de façon telle que (1) il existe une solution analytique pour $H_0$, et (2) $H_1 \ll H_0$.
+La méthode des perturbations permet d'obtenir une solution approximative, s'il est possible d'écrire :
+$$H(q_i,p_i) = H_0(q_i,p_i) + H_1(q_i,p_i)$$
+
+de façon telle que 
+
+- il existe une solution analytique pour $H_0$,
+- la perturbation $H_1 \ll H_0$.
 
 ::: {.callout-important title="Comment vérifier $H_1\ll H_0$ ?"}
-Souvent difficile à vérifier *a priori* — requiert une certaine stabilité du mouvement face aux changements des conditions initiales, ce qui **exclut** un traitement des mouvements chaotiques.
+Souvent difficile à vérifier _a priori_, se teste plutôt à la fin de la résolution. Toutefois, nous savons initialement que cette méthode requiert une certaine stabilité du mouvement face aux changements des conditions initiales, ce qui exclut un traitement des mouvements chaotiques.
 :::
 
-## Étape 1 — Résoudre pour $H_0$
+## Les 6 étapes de la méthode perturbative {.smaller .scrollable}
 
-L'idée de base est relativement simple ; elle compte 6 étapes.
+### 1. Résoudre analytiquement pour $H_0$ 
 
-**1.** On résout analytiquement pour $H_0$ : on obtient les solutions
-$$q_i^{(0)} = q_i^{(0)}(t,a_j^{(0)},b_j^{(0)}), \qquad p_i^{(0)} = p_i^{(0)}(t,a_j^{(0)},b_j^{(0)}) \tag{3}$$
+Les solutions obtenues s'écrivent
+\begin{align*}
+q_i^{(0)} &= q_i^{(0)}(t,a_j^{(0)},b_j^{(0)}), \\
+p_i^{(0)} &= p_i^{(0)}(t,a_j^{(0)},b_j^{(0)}) \tag{1}
+\end{align*}
 
 On considère cette solution comme l'approximation « 0 » pour l'hamiltonien complet $H(q_i,p_i)$.
 
@@ -123,6 +134,8 @@ Mais en connaissant déjà la relation (5) — $\{a_i,H_0\}+\partial a_i/\partia
 $$\dot a_i = \{a_i,H_1\}, \qquad \dot b_i = \{b_i,H_1\} \tag{12,13}$$
 
 **L'effet de $H_0$ s'annule exactement** ; seul $H_1$ contribue à faire varier $a_i,b_i$ dans le temps.
+
+$$\dot a_i=\{a_i,H_0+H_1\}+\frac{\partial a_i}{\partial t}=\underbrace{\{a_i,H_0\}+\frac{\partial a_i}{\partial t}}_{=\,0}+\{a_i,H_1\}=\{a_i,H_1\},$$
 
 ## Étape 4 — Assembler la solution
 
