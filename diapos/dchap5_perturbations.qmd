@@ -414,21 +414,71 @@ Cela implique un constant va-et-vient via avec les éq. (1) et (2).
 Nous verrons après l'exemple une façon systématique de choisir ces constantes $a_i,b_i$ en optant plutôt pour $\alpha_i,\beta_i$ de Hamilton-Jacobi, qui ont l'avantage considérable d'être elles-mêmes des variables canoniques.
 :::
 
-# 5.4 Exemple : un cas très simple
+# 5.4 Exemple reproduisant une solution exacte connue
 
-## Particule soumise à une force constante {.smaller}
+## {.scrollable}
 
-::: {.callout-tip title="Exemple 5.3"}
+::::{.callout-caution title="Particule soumise à une force constante"}
+
+#### Énoncé
+
+Considérons une particule ponctuelle de masse $m$ soumise à une force constante $F=-\nabla V=-\lambda$ en 1D. Cette force s'oppose au mouvement vers $q$ croissant si $\lambda>0$ et l'inverse si $\lambda<0$. L'énergie potentielle $V=\lambda q$, indépendante des vitesses, s'additionne donc à l'énergie cinétique pour mener à l'hamiltonien de ce système conservatif
+
+$$H(p,q) = \frac{p^2}{2m}+\lambda.$$
+
+#### Solution exacte connue
+
+La solution de ce problème de force et donc accélération constante $F=ma=-\lambda$ est connu, soit
+
+$$q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}$$.
+
+#### Résolution avec les équations canoniques (rappel)
+
+\begin{align*}
+\dot q &= \{q,H\},\\
+\dot p &= \{p,H\}
+\end{align*}
+
+:::{.fragment}
+\begin{align*}
+\dot q & p/m$,\\
+\dot p &= -\lambda
+\end{align*}
+
+donc $\ddot q=-\lambda/m$. En intégrant deux fois, nous retrouvons bien la trajectoire de coordonnée
+$$q(t)=q_0+\dot q_0t-\frac{\lambda t^2}{2m}$$
+
+avec en prime le moment 
+$$p(t)=m\dot q=m\dot q_0-\lambda t$$
+:::
+
+::::
+
+## Est-ce que les moments généralisés obéissent toujours à une loi de conservation? {.quiz-question}
+
+- "1)" [Oui]{.correct}
+- "2)" Non
+
+:::{.notes}
+Rajouter des complexités "seulement si c'est une variable canonique, à une variable canonique près, etc.
+:::
+
+## Approche perturbative {.center}
+### Au tableau.
+
+:::{.notes}
+
+Particule soumise à une force constante
+
 $$H(p,q) = \frac{p^2}{2m}+\lambda q \tag{35,36}$$
 $V=\lambda q$, force constante $F=-\nabla V=-\lambda$ (opposée au mouvement si $\lambda>0$).
-:::
 
 **Solution exacte** (accélération constante) : $q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}$.
 
 **Approche canonique directe** : $\dot q=\{q,H\}=p/m$, $\dot p=\{p,H\}=-\lambda$ (38), donc $\ddot q=-\lambda/m$. En intégrant deux fois :
 $$q(t)=q_0+\dot q_0t-\frac{\lambda t^2}{2m}, \qquad p(t)=m\dot q=m\dot q_0-\lambda t \tag{39,40}$$
 
-## Approche perturbative : étapes 1-2 {.smaller}
+Approche perturbative : étapes 1-2
 
 Décomposons $H=H_0+H_1$ avec $H_0=p^2/2m$, $H_1=\lambda q$ (41).
 
@@ -437,7 +487,7 @@ $$q=a^{(0)}t+b^{(0)}, \qquad p=ma^{(0)} \tag{43,44}$$
 
 **2.** Inversion : $a^{(0)}=p/m$, $b^{(0)}=q-\dfrac{p}{m}t$ (45,46). On vérifie (exercice, en fait inutile) que $\dot a^{(0)}=\{a^{(0)},H_0\}=\{p/m,p^2/2m\}\equiv0$ (48), et de même $\dot b^{(0)}\equiv0$ après calcul direct via les propriétés des CP.
 
-## Approche perturbative : étapes 3-4 {.smaller}
+Approche perturbative : étapes 3-4
 
 **3.** On pose que la solution complète a la même forme : $q=at+b$, $p=ma$ (49), inversée en $a=p/m$, $b=q-\frac{p}{m}t$.
 
@@ -445,7 +495,7 @@ $$q=a^{(0)}t+b^{(0)}, \qquad p=ma^{(0)} \tag{43,44}$$
 $$\dot a = \{a,H_1\} = \left\{\frac{p}{m},\lambda q\right\} = \frac{\lambda}{m}\{p,q\} = \frac{\lambda}{m}\cdot(-1) = -\frac{\lambda}{m} \tag{50}$$
 $$\dot b = \{b,H_1\} = \left\{q-\frac{pt}{m},\lambda q\right\} = -\frac{\lambda t}{m}\{p,q\} = \frac{\lambda t}{m} \tag{51}$$
 
-## Approche perturbative : étapes 5-6 {.smaller}
+Approche perturbative : étapes 5-6
 
 **5-6.** On intègre en supposant que $H_1$ est « allumée » à $t=0$ (pour $t<0$, seul $H_0$ jouait) — ceci fixe les constantes d'intégration :
 $$a(t) = \int_0^t\left(-\frac{\lambda}{m}\right)dt = -\frac{\lambda}{m}t+a^{(0)}, \qquad b(t) = \int_0^t\frac{\lambda t}{m}dt = \frac{1}{2m}\lambda t^2+b^{(0)} \tag{52,53}$$
@@ -455,6 +505,8 @@ $$q = \left(a^{(0)}-\frac{\lambda t}{m}\right)t+\frac{\lambda}{2m}t^2+b^{(0)} = 
 $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 
 **Ces résultats sont exacts dans ce cas** — un bon test de cohérence de la méthode : le cas le plus simple (perturbation linéaire) donne la solution perturbative *exacte*, sans avoir besoin de série tronquée.
+
+:::
 
 ## Récapitulatif de la méthode
 
