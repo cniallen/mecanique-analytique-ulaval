@@ -82,7 +82,7 @@ revealjs-plugins:
 
 ## L'idée de base - Solution complète
 
-Soit un système décrit par un hamiltonien indépendant du temps $H(q_i,p_i)$ pour les $i=1,\dots,n$ degrés de liberté. La solution dépend de $2n$ constantes d'intégration, disons les $2n$ constantes du mouvement que nous noterons $a_i$ et $b_i$ dans ce chapitre. La solution des équations canoniques devrait alors s'écrire
+Soit un système décrit par un hamiltonien indépendant du temps $H(q_i,p_i)$ pour les $i=1,\dots,n$ degrés de liberté. La solution dépend de $2n$ constantes d'intégration, disons les $2n$ constantes du mouvement que nous noterons ici $a_i$ et $b_i$. La solution des équations canoniques devrait alors s'écrire
 \begin{align*}
 q_i &= q_i(t,a_j,b_j), \quad i,j=1,\dots,n\\
 \qquad p_i &= p_i(t,a_j,b_j).
@@ -213,7 +213,7 @@ a_i &= a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdot\\
 b_i &= b_i^{(0)}+\lambda b_i^{(1)}+\lambda^2b_i^{(2)}+\cdot
 \end{align*}
 
-En substituant dans les éq. $\dot a_i={a_i,H_1}=\{a_i,\lambda h\}$ et $\dot b_i={b_i,H_1}=\{b_i,\lambda h\}$, puis en égalant les termes de même puissance en $\lambda$, on obtient la procédure suivante
+En substituant dans les éq. $\dot a_i=\{a_i,H_1\}=\{a_i,\lambda h\}$ et $\dot b_i=\{b_i,H_1\}=\{b_i,\lambda h\}$, puis en égalant les termes de même puissance en $\lambda$, on obtient la procédure suivante:
 
 $$
 \begin{array}{rcl}
@@ -224,11 +224,6 @@ $$
 \lambda^n\,\dot a_i^{(n)} & = & \lambda^n\,\{a_i^{(n-1)},h\}
 \end{array}
 $$
-
-____
-$$\dot a_i^{(0)}=0, \qquad \dot a_i^{(1)}=\{a_i^{(0)},h\}, \qquad \dot a_i^{(2)}=\{a_i^{(1)},h\}, \qquad \dots, \qquad \dot a_i^{(n)}=\{a_i^{(n-1)},h\} \tag{22-26}$$
-et {a_i^{(1)},h\}dt$, etc.
-____
 
 Chaque équation s'intègre en cascade pour se substituer dans la suivante comme suit pour les $a_i$ (même chose pour les $b_i$):
 
@@ -276,7 +271,7 @@ Chaque équation s'intègre en cascade pour se substituer dans la suivante comme
 :::
 
 ::: {.hj-row .hj-dots}
-[$\vdots$]{.l} [ ]{.m} [$\vdots$]{.r}
+[$\vdots$]{.l} [&nbsp;]{.m} [$\vdots$]{.r}
 :::
 
 ::: {.hj-row}
@@ -298,7 +293,9 @@ C'est la même philosophie qu'on retrouve dans la théorie des perturbations de 
 
 ## 5.3.2 — Méthode itérative {.scrollable}
 
-Suppose que la suite converge. **1ʳᵉ approximation** : à partir de $\dot a_i=\{a_i,H_1\}$, on calcule :
+Cette méthode suppose que la suite que nous venons d'obtenir à la fin de la méthode par série converge. Il devient alors possible de trouver une solution exacte, possiblement via une relation de récurrence.
+
+  **1ʳᵉ approximation** : à partir de $\dot a_i=\{a_i,H_1\}$, on calcule :
 $$\dot a_i^{(1)}=\{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \qquad \dot b_i^{(1)}=\{b_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}$$
 
 (le crochet est évalué en substituant $a_i=a_j^{(0)}$, $b_i=b_j^{(0)}$ après le calcul). On intègre pour obtenir $a_j^{(1)}(t)$, $b_j^{(1)}(t)$.
@@ -306,7 +303,61 @@ $$\dot a_i^{(1)}=\{a_i,H_1\}\big|_{a_j^{(0)},b_j^{(0)}}, \qquad \dot b_i^{(1)}=\
 **2ᵉ approximation** : on utilise $a_j^{(1)},b_j^{(1)}$ à droite pour recalculer :
 $$\dot a_i^{(2)}=\{a_i,H_1\}\big|_{a_j^{(1)},b_j^{(1)}}, \qquad\text{etc.}$$
 
-On répète à volonté. **Finalement** : on peut s'arrêter à la $n$ᵉ approximation, ou tenter la solution exacte $a_i=\lim_{n\to\infty}a_i^{(n)}$, si la suite converge.
+On répète à volonté...ou à épuisement! **Finalement** : on peut s'arrêter à la $n$ᵉ approximation, ou tenter la solution exacte $a_i=\lim_{n\to\infty}a_i^{(n)}$, si la suite converge.
+
+::: {.hj-flow .hj-wide}
+
+::: {.hj-row}
+[$\dot a_i^{(1)}=\{a_i,H_1\}\Big|_{a_j^{(0)},\,b_j^{(0)}}$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(1)}}=\int\left[\{a_i,H_1\}\Big|_{a_j^{(0)},\,b_j^{(0)}}\right]dt$]{.r}
+:::
+
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M565 5 C565 60, 400 20, 285 65" />
+  <path d="M272 48 L285 68 L298 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(2)}=\{a_i,H_1\}\Big|_{\textcolor{#f2a541}{a_j^{(1)},\,b_j^{(1)}}}$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(2)}}=\int\left[\{a_i,H_1\}\Big|_{a_j^{(1)},\,b_j^{(1)}}\right]dt$]{.r}
+:::
+
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M565 5 C565 60, 400 20, 285 65" />
+  <path d="M272 48 L285 68 L298 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(3)}=\{a_i,H_1\}\Big|_{\textcolor{#f2a541}{a_j^{(2)},\,b_j^{(2)}}}$]{.l} [$\Longrightarrow$]{.m}
+[$\textcolor{#f2a541}{a_i^{(3)}}=\int\left[\{a_i,H_1\}\Big|_{a_j^{(2)},\,b_j^{(2)}}\right]dt$]{.r}
+:::
+
+```{=html}
+<svg class="hj-arrow" viewBox="0 0 1000 80" aria-hidden="true">
+  <path d="M565 5 C565 60, 400 20, 285 65" />
+  <path d="M272 48 L285 68 L298 52" />
+</svg>
+```
+
+::: {.hj-row}
+[$\dot a_i^{(4)}=\{a_i,H_1\}\Big|_{\textcolor{#f2a541}{a_j^{(3)},\,b_j^{(3)}}}$]{.l} [$\Longrightarrow$]{.m}
+[$a_i^{(4)}=\int\left[\{a_i,H_1\}\Big|_{a_j^{(3)},\,b_j^{(3)}}\right]dt$]{.r}
+:::
+
+::: {.hj-row .hj-dots}
+[$\vdots$]{.l} [&nbsp;]{.m} [$\vdots$]{.r}
+:::
+
+::: {.hj-row}
+[$\dot a_i^{(n)}=\{a_i,H_1\}\Big|_{a_j^{(n-1)},\,b_j^{(n-1)}}$]{.l} [$\Longrightarrow$]{.m}
+[$a_i^{(n)}=\int\left[\{a_i,H_1\}\Big|_{a_j^{(n-1)},\,b_j^{(n-1)}}\right]dt$]{.r}
+:::
+
+:::
 
 ## 5.3.3 — Méthode de la moyenne {.scrollable}
 

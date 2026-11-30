@@ -80,12 +80,15 @@
 
 .reveal .hj-flow { font-size: 0.7em; }
 
-.reveal .hj-row {
+.reveal .hj-row > p {
   display: grid;
   grid-template-columns: 42% 10% 48%;
   align-items: center;
   margin: 0;
 }
+.reveal .hj-row .l,
+.reveal .hj-row .m,
+.reveal .hj-row .r { white-space: nowrap; }
 .reveal .hj-row .l { text-align: left; }
 .reveal .hj-row .m { text-align: center; }
 .reveal .hj-row .r { text-align: left; }
@@ -103,6 +106,11 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.reveal .hj-wide { font-size: 0.55em; }
+.reveal .hj-wide .hj-row > p { grid-template-columns: 41% 8% 51%; }
+.reveal .hj-wide .hj-dots .l,
+.reveal .hj-wide .hj-dots .r { padding-left: 50%; }
 
 /* Formules en rouge comme dans les diapos d'origine (optionnel) */
 /* .reveal .katex { color: #c00000; } */
