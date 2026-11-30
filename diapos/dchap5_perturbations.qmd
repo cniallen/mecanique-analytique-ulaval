@@ -321,7 +321,7 @@ L'intégration sur le temps donne $a_j^{(2)}(t)$, $b_j^{(2)}(t)$.
 
 Répétition à volonté...ou à épuisement! 
 
-- Convergence
+- CONVERGENCE
 
 Finalement, on peut tenter de trouver une solution exacte
 
@@ -442,7 +442,7 @@ $$q(t)=q_0+\dot q_0t-\dfrac{\lambda t^2}{2m}.$$
 :::{.fragment}
 
 \begin{align*}
-\dot q &= p/m$,\\
+\dot q &= p/m,\\
 \dot p &= -\lambda
 \end{align*}
 
@@ -521,12 +521,12 @@ $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 
 # 5.5 Méthode canonique de perturbations
 
-## Principe : choisir $\alpha_i,\beta_i$ de H.-J.
+## Principe : choisir $\alpha_i,\beta_i$ de H.-J. {.scrollable}
 
 Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement les constantes de la méthode de Hamilton-Jacobi (H.-J.), soit $\alpha_i$ et $\beta_i$ avec
 \begin{align*}
 $$\alpha_i,\beta_i = \text{cte du mouvement pour } H_0, \qquad \alpha_i,\beta_i \neq \text{cte du mouvement pour } H_1$$
-\end{align}
+\end{align*}
 
 **Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\alpha_i$ et $P_i=\beta_i$ comme variables canoniques constantes, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $(a_i,b_i)$ et les anciens $(p_i,q_i)$.
 
@@ -569,10 +569,12 @@ $$\dot\alpha_i = -\frac{\partial H_1'}{\partial\beta_i}, \qquad \dot\beta_i = \f
 
 C'est sous cette forme que la théorie des perturbations est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, pas l'hamiltonien complet, et pour les variables $(\alpha_i,\beta_i)$.
 
-## Récapitulatif — méthode canonique {.scrollable}
+## Récapitulatif — méthode canonique {.smaller .scrollable}
 
 **Conditions requises :** 
+
 - perturbation $H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1'$ avec $H_1'\ll H_0'$ 
+
 - $\exists$ une solution analytique pour $H_0'$ par H-J.
 
 **Étapes :**
