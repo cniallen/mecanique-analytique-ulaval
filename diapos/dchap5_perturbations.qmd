@@ -521,19 +521,19 @@ $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 
 # 5.5 Méthode canonique de perturbations
 
-## Principe : choisir $\alpha_i,\beta_i$ de H.-J. {.scrollable}
+## Principe : choisir $\alpha_i,\beta_i$ de H.-J.
 
 Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement les constantes de la méthode de Hamilton-Jacobi (H.-J.), soit $\alpha_i$ et $\beta_i$ avec
 \begin{align*}
-$$\alpha_i,\beta_i = \text{cte du mouvement pour } H_0, \qquad \alpha_i,\beta_i \neq \text{cte du mouvement pour } H_1$$
+\alpha_i,\beta_i &= \text{cte du mouvement pour } H_0,\\ \alpha_i,\beta_i &\neq \text{cte du mouvement pour } H_1
 \end{align*}
 
-**Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\alpha_i$ et $P_i=\beta_i$ comme variables canoniques constantes, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $(a_i,b_i)$ et les anciens $(p_i,q_i)$.
+**Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $(a_i,b_i)$ et $(p_i,q_i)$.
 
 
-## Reformulation avec les variables H-J {.smaller .scrollable}
+## Reformulation avec les variables H-J {.scrollable}
 
-Une fois $H_0$ résolu par H-J, nous 
+Une fois $H_0$ résolu par H-J, nous avons
 \begin{align*}
 q_i &= q_i(t,\alpha_j,\beta_j),\\
 p_i &= p_i(t,\alpha_j,\beta_j)
@@ -545,7 +545,7 @@ qui s'inversent comme précédemment en
 \beta_i &= \beta_i(t,q_j,p_j)
 \end{align*}
 
-C'est la première forme en $q_i,p_i$ qui est utile, car elle permet d'écrire
+- Cette inversion n'est toutefois plus nécessaire! La première forme en $q_i(t,\alpha_j,\beta_j), p_i(t,\alpha_j,\beta_j)$ suffit, car elle permet d'écrire directement
 $$H_1(q_i,p_i) = H_1(q_i(t,\alpha_j,\beta_j),p_i(t,\alpha_j,\beta_j)) \equiv H_1'(\alpha_j,\beta_j,t)$$
 
 - Tous les crochets de Poisson se calculent alors directement en $(\alpha_j,\beta_j)$ :
@@ -553,7 +553,7 @@ $$\{A,B\} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\par
 
 - Les équations canoniques de perturbation
 
-En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}$ directement à partir de la définition précédene, la somme sur $j$ se réduit grâce au delta de Kronecker, puisque
+En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}$ directement à partir de la définition précédente, la somme sur $j$ se réduit grâce au delta de Kronecker, puisque
 $$\partial\alpha_i/\partial\alpha_j=\delta_{ij} \quad \partial\alpha_i/\partial\beta_j=0$$
 
 d'où
@@ -569,7 +569,7 @@ $$\dot\alpha_i = -\frac{\partial H_1'}{\partial\beta_i}, \qquad \dot\beta_i = \f
 
 C'est sous cette forme que la théorie des perturbations est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, pas l'hamiltonien complet, et pour les variables $(\alpha_i,\beta_i)$.
 
-## Récapitulatif — méthode canonique {.smaller .scrollable}
+## Récapitulatif — méthode canonique {.smaller}
 
 **Conditions requises :** 
 
