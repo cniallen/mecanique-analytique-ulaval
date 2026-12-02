@@ -574,7 +574,7 @@ d'où
 \dot\alpha_i &= \{\alpha_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
 &= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}\\
-$= -\frac{\partial H_1'}{\partial\beta_j}
+&= -\frac{\partial H_1'}{\partial\beta_j}
 \end{align*}
 
 et similairement
