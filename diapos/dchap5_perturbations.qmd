@@ -531,9 +531,16 @@ Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement 
 **Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $a_i,b_i \leftrightarrow p_i,q_i$.
 
 
-## Reformulation de la méthode perturbative avec les variables canoniques H-J {.scrollable}
+## Reformulation de la méthode perturbative avec les variables canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
 
-- Une fois $H_0$ résolu par H-J, nous avons
+- Conditions requises
+
+Après la transformation canonique avec la fct génératrice $S$ 
+$$H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1',$$
+
+il faut que la perturbation $H_1'\ll H_0'$ et qu'il existe une solution analytique pour $H_0'$ par la méthode de H-J.
+
+- Une fois $H_0$ résolu, nous avons
 \begin{align*}
 q_i &= q_i(t,\alpha_j,\beta_j),\\
 p_i &= p_i(t,\alpha_j,\beta_j)
@@ -548,10 +555,11 @@ qui s'inversent comme précédemment en
 mais pour évaluer $H_1'$, on laisse alors varier $\alpha_j\to\alpha_j(t)$ et $\beta_j\to\beta_j(t)$.
 
 - Bonne nouvelle, l'inversion n'est toutefois plus nécessaire! La première forme en $q_i(t,\alpha_j,\beta_j), p_i(t,\alpha_j,\beta_j)$ suffit, car elle permet d'écrire directement
-\begin{.align*}
+
+\begin{align*}
 H_1(q_i,p_i) &= H_1(q_i(t,\alpha_j,\beta_j),p_i(t,\alpha_j,\beta_j))\\
 &\equiv H_1'(\alpha_j,\beta_j,t)
-\end{.align*}
+\end{align*}
 
 - Tous les crochets de Poisson se calculent alors directement en $(\alpha_j,\beta_j)$ :
 $$\{A,B\}_{Q_j=\beta_j,P_j=\alpha_j} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\partial\alpha_j}-\frac{\partial A}{\partial\alpha_j}\frac{\partial B}{\partial\beta_j}\right]$$
@@ -562,18 +570,18 @@ En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}_{Q_j=\beta_j,P_j=\alpha_j}$, la som
 $$\partial\alpha_i/\partial\alpha_j=\delta_{ij}, \quad \partial\alpha_i/\partial\beta_j=0$$
 
 d'où
-\begin{.align*}
+\begin{align*}
 \dot\alpha_i &= \{\alpha_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
 &= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
-\end{.align*}
+\end{align*}
 
 et similairement pour $\dot\beta_i$
-\begin{.align*}
+\begin{align*}
 \dot\beta_i &= \{\beta_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\beta_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\beta_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
 &= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
-\end{.align*}
+\end{align*}
 
 
 ## Est-ce que le résultat du calcul des crochets de Poisson est affecté ce changement de variables canoniques?
@@ -595,22 +603,25 @@ C'est sous cette forme que la théorie des perturbations est généralement pré
 
 - perturbation $H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1'$ avec $H_1'\ll H_0'$ 
 
-- $\exists$ une solution analytique pour $H_0'$ par H-J.
+- $\exists$ une solution analytique pour $H_0'$ par la méthode H-J.
 
 **Étapes :**
 
-1. Solution analytique $H_0'$ : $\alpha_i^{(0)}=\alpha_i^{(0)}(t,q_j,p_j)=$ cte, $\beta_i^{(0)}=\beta_i^{(0)}(t,q_j,p_j)=$ cte
-2. Résoudre (série/itération/moyenne) : $\dot\alpha_i=-\partial H_1'/\partial\beta_i$, $\dot\beta_i=\partial H_1'/\partial\alpha_i \implies \alpha_j(t),\beta_j(t)$
+1. Résoudre pour $H_0'\xrightarrow{\text{solution}}\alpha_i^{(0)}=\alpha_i^{(0)}(t,q_j,p_j)=$ cte, $\beta_i^{(0)}=\beta_i^{(0)}(t,q_j,p_j)=$ cte
+2. Résoudre par approximation en série/itération/moyenne $\dot\alpha_i=-\partial H_1'/\partial\beta_i$, $\dot\beta_i=\partial H_1'/\partial\alpha_i \implies \alpha_j(t),\beta_j(t)$
 3. Solution perturbée : $q_i=q_i^{(0)}(t,\alpha_j(t),\beta_j(t))$, $p_i=p_i^{(0)}(t,\alpha_j(t),\beta_j(t))$
+
+:::{.notes}
+On a bien sauté une étape d'inversion, 3 au lieu de 4!... au prix d'un détour de TC et il faudra bien inverser pour la solution finale. 
+:::
 
 # 5.6 Autre exemple : l'oscillateur quartique
 
 :::{.notes}
 Mise en place
 
-::: {.callout-tip title="Exemple 5.4"}
+callout-tip title="Exemple 5.4"
 $$H = \frac{p^2}{2m}+\frac{m\omega^2}{2}q^2+\frac{mk}{4}q^4 \tag{72}$$
-:::
 
 Équations canoniques : $\dot q=p/m$ (73), $\dot p=-m\omega^2q-mkq^3$ (74), combinées en :
 $$\ddot q = -\omega^2q-kq^3 \tag{75}$$
@@ -618,7 +629,7 @@ $$\ddot q = -\omega^2q-kq^3 \tag{75}$$
 **Intégrer cette équation n'est pas trivial !** Décomposons $H=H_0+H_1$ :
 $$H_0 = \frac{p^2}{2m}+\frac{m\omega^2}{2}q^2 \; \text{(oscillateur harmonique)}, \qquad H_1=\frac{mk}{4}q^4 \; \text{(perturbation)} \tag{76,77}$$
 
-## Résolution de $H_0$ par Hamilton-Jacobi {.smaller}
+Résolution de $H_0$ par Hamilton-Jacobi
 
 $H_0$ indépendant du temps $\implies S(q,\alpha,t)=-\alpha t+W(q,\alpha)$ (78), et l'équation caractéristique $H_0(q,\partial W/\partial q)=\alpha$ (80) — le nouveau moment canonique $\alpha$ = **énergie du système non perturbé**.
 
