@@ -509,14 +509,14 @@ $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 **Conditions requises :** 
 
 - perturbation $H=H_0+H_1$ avec $H_1\ll H_0$ ; 
-- $\exists$ une solution connue pour $H_0$.
+- $\exists$ une solution analytique connue pour $H_0$.
 
 **Étapes :**
 
-1. Résoudre pour $H_0$ : $q_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$ et $p_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$
-2. Inverser : $a_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$ et $b_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$
-3. Résoudre par approximation en série/itération/moyenne : $\dot a_i=\{a_i,H_1\}$, $\dot b_i=\{b_i,H_1\}$
-4. Solution : $q_i=q_i^{(0)}(t,a_j(t),b_j(t))$, $p_i=p_i^{(0)}(t,a_j(t),b_j(t))$
+1. Résoudre pour $H_0\xrightarrow{\text{solution}}q_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$ et $p_i^{(0)}(t,a_j^{(0)},b_j^{(0)})$
+2. Inverser pour obtenir $a_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$ et $b_i^{(0)}(t,q_j^{(0)},p_j^{(0)})$
+3. Résoudre par approximation en série/itération/moyenne : $\dot a_i=\{a_i,H_1\}$ et $\dot b_i=\{b_i,H_1\}\xrightarrow{\text{solution}} a_i(t),b_i(t)$
+4. Solution perturbée : $q_i=q_i^{(0)}(t,a_j(t),b_j(t))$, $p_i=p_i^{(0)}(t,a_j(t),b_j(t))$
 
 
 # 5.5 Méthode canonique de perturbations
@@ -531,7 +531,7 @@ Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement 
 **Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $a_i,b_i \leftrightarrow p_i,q_i$.
 
 
-## Reformulation de la méthode perturbative avec les var. canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
+## Reformulation de la méthode perturbative avec var. canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
 
 - Conditions requises
 
@@ -573,7 +573,7 @@ d'où
 \begin{align*}
 \dot\alpha_i &= \{\alpha_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
-&= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
+&= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}\\
 $= -\frac{\partial H_1'}{\partial\beta_j}
 \end{align*}
 
@@ -581,7 +581,7 @@ et similairement
 \begin{align*}
 \dot\beta_i &= \{\beta_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\beta_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\beta_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
-&= \sum_j\delta_{ij}\frac{\partial H_1'}{\partial\alpha_j}
+&= \sum_j\delta_{ij}\frac{\partial H_1'}{\partial\alpha_j}\\
 &= \frac{\partial H_1'}{\partial\alpha_i}
 \end{align*}
 
@@ -589,7 +589,7 @@ et similairement
 ## Est-ce que le résultat du calcul des crochets de Poisson est affecté par ce changement de variables canoniques? {.quiz-question}
 
 - "1)" Oui
-- "2)" [Non]{.center data-explanation="Le crochet de Poisson est invariant sous transformation canonique."}
+- "2)" [Non]{.correct data-explanation="Le crochet de Poisson est invariant sous transformation canonique."}
 
 ## {.center}
 
@@ -605,16 +605,16 @@ C'est sous cette forme que la méthode perturbative est généralement présent�
 
 - perturbation $H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1'$ avec $H_1'\ll H_0'$ 
 
-- $\exists$ une solution analytique pour $H_0'$ par la méthode H-J.
+- $\exists$ une solution analytique connue pour $H_0'$ par la méthode H.-J.
 
 **Étapes :**
 
 1. Résoudre pour $H_0'\xrightarrow{\text{solution}}\alpha_i^{(0)}=\alpha_i^{(0)}(t,q_j,p_j)=$ cte, $\beta_i^{(0)}=\beta_i^{(0)}(t,q_j,p_j)=$ cte
-2. Résoudre par approximation en série/itération/moyenne $\dot\alpha_i=-\partial H_1'/\partial\beta_i$, $\dot\beta_i=\partial H_1'/\partial\alpha_i \implies \alpha_j(t),\beta_j(t)$
+2. Résoudre par approximation en série/itération/moyenne $\dot\alpha_i=-\partial H_1'/\partial\beta_i$ et $\dot\beta_i=\partial H_1'/\partial\alpha_i \xrightarrow{\text{solution}} \alpha_j(t),\beta_j(t)$
 3. Solution perturbée : $q_i=q_i^{(0)}(t,\alpha_j(t),\beta_j(t))$, $p_i=p_i^{(0)}(t,\alpha_j(t),\beta_j(t))$
 
 :::{.notes}
-On a bien sauté une étape d'inversion, 3 au lieu de 4!... au prix d'un détour de TC et il faudra bien inverser pour la solution finale. 
+On a bien sauté une étape d'inversion, 3 au lieu de 4!... au prix d'un détour de TC. 
 :::
 
 # 5.6 Autre exemple : l'oscillateur quartique
@@ -752,21 +752,22 @@ En posant $\sqrt{2\alpha_0/m\omega^2}=1$, $\omega=1$, $\beta_0=0$, $k=0.2$, on p
 
 # 5.7 Résumé
 
-## Formulaire — Théorie des perturbations {.smaller}
+## Formulaire — Théorie des perturbations {.smaller .scrollable}
 
 **Décomposition** : $H(q_i,p_i)=H_0(q_i,p_i)+H_1(q_i,p_i)$, avec $H_1\ll H_0$.
 
-Avec les solutions connues de $H_0$ : $\dot a_i^{(0)}=\{a_i^{(0)},H_0\}+\dfrac{\partial}{\partial t}a_i^{(0)}\equiv0$ (idem $b_i^{(0)}$), on résout :
+Avec les solutions connues de $H_0$, soit $\dot a_i^{(0)}=\{a_i^{(0)},H_0\}+\dfrac{\partial}{\partial t}a_i^{(0)}\equiv0$ et idem pour $b_i^{(0)}$, on résout :
 $$\dot a_i = \{a_i,H_1\}, \qquad \dot b_i = \{b_i,H_1\}$$
 
-**Méthode par série** ($H_1=\lambda h(q_i,p_i)$) : séries de puissance $a_i=a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdots$
+- **Méthode par série** où $H_1=\lambda h(q_i,p_i)$ : développement en séries de puissance $a_i=a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdots$, idem pour $b_i$
 
-**Méthode itérative** : $\dot a_i^{(n+1)}=\{a_i,H_1\}\big|_{a_j^{(n)},b_j^{(n)}}$, idem pour $b_i^{(n+1)}$
+- **Méthode itérative** : $\dot a_i^{(n+1)}=\{a_i,H_1\}\big|_{a_j^{(n)},b_j^{(n)}}$, idem pour $b_i^{(n+1)}$
 
-**Méthode de la moyenne** (orbite cyclique, période $\tau$) :
-$$\dot a_i = \frac{1}{\tau}\int_0^\tau\{a_i,H_1\}\,dt, \qquad \dot b_i = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt$$
+- **Méthode de la moyenne** (orbite cyclique, période $\tau$) :
+$$\bar{\dot a_i} = \frac{1}{\tau}\int_0^\tau\{a_i,H_1\}\,dt, \qquad \bar{\dot b_i} = \frac{1}{\tau}\int_0^\tau\{b_i,H_1\}\,dt$$
 
-**Méthode canonique** (via Hamilton-Jacobi) : $H'(\alpha_j,\beta_j,t)=H_0'+H_1'$, $\dot\alpha_i=-\partial H_1'/\partial\beta_i$, $\dot\beta_i=\partial H_1'/\partial\alpha_i$.
+**Méthode canonique** via TC de Hamilton-Jacobi donnant $H'(\alpha_j,\beta_j,t)=H_0'+H_1'$ et les nouvelles éq. canoniques à résoudre
+$$\dot\alpha_i=-\partial H_1'/\partial\beta_i \quad \dot\beta_i=\partial H_1'/\partial\alpha_i$$
 
 <script>
 document.addEventListener('keydown', function(e) {
