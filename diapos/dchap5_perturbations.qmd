@@ -407,11 +407,11 @@ Les changements orbitaux des satellites et des planètes dus à certaines excent
 ## {.center}
 
 ::: {.callout-important title="$a_i,b_i \neq\alpha_i,\beta_i$"}
-Les crochets de Poisson ici sont présumés calculés avec les variables canoniques $q_i,p_i$.
+Les crochets de Poisson ici sont présumés calculés avec les variables canoniques $q_i,p_i$, mais des constantes d'intégration $a_i,b_i$.
 
 Cela implique un va-et-vient de substitution dans l'équation (2). 
 
-Nous verrons après l'exemple une façon systématique de choisir ces constantes $a_i,b_i$ en optant plutôt pour $\alpha_i,\beta_i$ de Hamilton-Jacobi, qui ont l'avantage considérable d'être elles-mêmes des variables canoniques.
+Nous verrons après l'exemple une façon systématique de choisir ces constantes $a_i,b_i$ en optant plutôt pour $\alpha_i,\beta_i$ de la méthode Hamilton-Jacobi, qui ont l'avantage considérable d'être elles-mêmes des "variables" canoniques $P_i$ et $Q_i$ respectivement.
 :::
 
 # 5.4 Exemple reproduisant une solution exacte connue
@@ -525,15 +525,15 @@ $$p = ma(t) = ma^{(0)}-\lambda t \tag{57,58}$$
 
 Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement les constantes de la méthode de Hamilton-Jacobi (H.-J.), soit $\alpha_i$ et $\beta_i$ avec
 \begin{align*}
-\alpha_i,\beta_i &= \text{cte du mouvement pour } H_0,\\ \alpha_i,\beta_i &\neq \text{cte du mouvement pour } H_1
+\alpha_i,\beta_i &= \text{cte du mouvement pour } H_0,\\ \alpha_i,\beta_i &\neq \text{cte du mouvement pour } H_1'
 \end{align*}
 
-**Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $(a_i,b_i)$ et $(p_i,q_i)$.
+**Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $a_i,b_i \leftrightarrow p_i,q_i$.
 
 
-## Reformulation avec les variables H-J {.scrollable}
+## Reformulation de la méthode perturbative avec les variables canoniques H-J {.scrollable}
 
-Une fois $H_0$ résolu par H-J, nous avons
+- Une fois $H_0$ résolu par H-J, nous avons
 \begin{align*}
 q_i &= q_i(t,\alpha_j,\beta_j),\\
 p_i &= p_i(t,\alpha_j,\beta_j)
@@ -545,21 +545,41 @@ qui s'inversent comme précédemment en
 \beta_i &= \beta_i(t,q_j,p_j)
 \end{align*}
 
-- Cette inversion n'est toutefois plus nécessaire! La première forme en $q_i(t,\alpha_j,\beta_j), p_i(t,\alpha_j,\beta_j)$ suffit, car elle permet d'écrire directement
-$$H_1(q_i,p_i) = H_1(q_i(t,\alpha_j,\beta_j),p_i(t,\alpha_j,\beta_j)) \equiv H_1'(\alpha_j,\beta_j,t)$$
+mais pour évaluer $H_1'$, on laisse alors varier $\alpha_j\to\alpha_j(t)$ et $\beta_j\to\beta_j(t)$.
+
+- Bonne nouvelle, l'inversion n'est toutefois plus nécessaire! La première forme en $q_i(t,\alpha_j,\beta_j), p_i(t,\alpha_j,\beta_j)$ suffit, car elle permet d'écrire directement
+\begin{.align*}
+H_1(q_i,p_i) &= H_1(q_i(t,\alpha_j,\beta_j),p_i(t,\alpha_j,\beta_j))\\
+&\equiv H_1'(\alpha_j,\beta_j,t)
+\end{.align*}
 
 - Tous les crochets de Poisson se calculent alors directement en $(\alpha_j,\beta_j)$ :
-$$\{A,B\} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\partial\alpha_j}-\frac{\partial A}{\partial\alpha_j}\frac{\partial B}{\partial\beta_j}\right]$$
+$$\{A,B\}_{Q_j=\beta_j,P_j=\alpha_j} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\partial\alpha_j}-\frac{\partial A}{\partial\alpha_j}\frac{\partial B}{\partial\beta_j}\right]$$
 
 - Les équations canoniques de perturbation
 
-En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}$ directement à partir de la définition précédente, la somme sur $j$ se réduit grâce au delta de Kronecker, puisque
-$$\partial\alpha_i/\partial\alpha_j=\delta_{ij} \quad \partial\alpha_i/\partial\beta_j=0$$
+En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}_{Q_j=\beta_j,P_j=\alpha_j}$, la somme sur $j$ se réduit grâce au delta de Kronecker, puisque
+$$\partial\alpha_i/\partial\alpha_j=\delta_{ij}, \quad \partial\alpha_i/\partial\beta_j=0$$
 
 d'où
-$$\dot\alpha_i = \{\alpha_i,H_1'\} = \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] = -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}$$
+\begin{.align*}
+\dot\alpha_i &= \{\alpha_i,H_1'\}_{\beta_j,\alpha_j} \\
+&= \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
+&= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
+\end{.align*}
 
 et similairement pour $\dot\beta_i$
+\begin{.align*}
+\dot\beta_i &= \{\beta_i,H_1'\}_{\beta_j,\alpha_j} \\
+&= \sum_j\left[\frac{\partial\beta_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\beta_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
+&= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
+\end{.align*}
+
+
+## Est-ce que le résultat du calcul des crochets de Poisson est affecté ce changement de variables canoniques?
+
+- "1)" Oui
+- "2)" [Non]{.center data-explanation="Le crochet de Poisson est invariant sous transformation canonique."}
 
 ## {.center}
 
@@ -567,7 +587,7 @@ et similairement pour $\dot\beta_i$
 $$\dot\alpha_i = -\frac{\partial H_1'}{\partial\beta_i}, \qquad \dot\beta_i = \frac{\partial H_1'}{\partial\alpha_i}$$
 :::
 
-C'est sous cette forme que la théorie des perturbations est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, pas l'hamiltonien complet, et pour les variables $(\alpha_i,\beta_i)$.
+C'est sous cette forme que la théorie des perturbations est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, PAS l'hamiltonien complet, et pour les  $\alpha_i,\beta_i$ qui sont maintenant des variables canoniques $\alpha_i(t),\beta_i(t)$.
 
 ## Récapitulatif — méthode canonique {.smaller}
 
