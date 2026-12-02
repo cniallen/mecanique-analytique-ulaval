@@ -531,7 +531,7 @@ Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement 
 **Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $a_i,b_i \leftrightarrow p_i,q_i$.
 
 
-## Reformulation de la méthode perturbative avec var. canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
+## Reformulation de la méthode perturbative: var. canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
 
 - Conditions requises
 
@@ -756,7 +756,7 @@ En posant $\sqrt{2\alpha_0/m\omega^2}=1$, $\omega=1$, $\beta_0=0$, $k=0.2$, on p
 
 **Décomposition** : $H(q_i,p_i)=H_0(q_i,p_i)+H_1(q_i,p_i)$, avec $H_1\ll H_0$.
 
-Avec les solutions connues de $H_0$, soit $\dot a_i^{(0)}=\{a_i^{(0)},H_0\}+\dfrac{\partial}{\partial t}a_i^{(0)}\equiv0$ et idem pour $b_i^{(0)}$, on résout :
+Avec les solutions connues de $H_0$, soit $\dot a_i^{(0)}=\{a_i^{(0)},H_0\}+\dfrac{\partial}{\partial t}a_i^{(0)}\equiv0$ et idem pour $b_i^{(0)}$, on résout
 $$\dot a_i = \{a_i,H_1\}, \qquad \dot b_i = \{b_i,H_1\}$$
 
 - **Méthode par série** où $H_1=\lambda h(q_i,p_i)$ : développement en séries de puissance $a_i=a_i^{(0)}+\lambda a_i^{(1)}+\lambda^2a_i^{(2)}+\cdots$, idem pour $b_i$
