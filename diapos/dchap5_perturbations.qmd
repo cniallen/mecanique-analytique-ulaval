@@ -531,25 +531,25 @@ Plutôt que de laisser le choix de $a_i,b_i$ arbitraire, on choisit directement 
 **Avantage** : En utilisant la méthode TC de H-J, on force $Q_i=\beta_i$ et $P_i=\alpha_i$ comme variables canoniques, $\implies$ de les utiliser directement pour les crochets de Poisson, en évitant ainsi tous les va-et-vient entre $a_i,b_i \leftrightarrow p_i,q_i$.
 
 
-## Reformulation de la méthode perturbative avec les variables canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
+## Reformulation de la méthode perturbative avec les var. canoniques de H.-J. $Q_i=\beta_i$ et $P_i=\alpha_i$ {.scrollable}
 
 - Conditions requises
 
 Après la transformation canonique avec la fct génératrice $S$ 
-$$H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1',$$
+$$H(q_i,p_i,t)\xrightarrow{\text{TC de H-J}}H'(\alpha_j,\beta_j,t)=H_0'+H_1'$$
 
-il faut que la perturbation $H_1'\ll H_0'$ et qu'il existe une solution analytique pour $H_0'$ par la méthode de H-J.
+il faut que la perturbation $H_1'\ll H_0'$ et qu'il existe une solution analytique pour $H_0'$ par la méthode de H.-J.
 
 - Une fois $H_0$ résolu, nous avons
 \begin{align*}
 q_i &= q_i(t,\alpha_j,\beta_j),\\
-p_i &= p_i(t,\alpha_j,\beta_j)
+p_i &= p_i(t,\alpha_j,\beta_j),
 \end{align*}
 
 qui s'inversent comme précédemment en 
 \begin{align*}
 \alpha_i &= \alpha_i(t,q_j,p_j), \\
-\beta_i &= \beta_i(t,q_j,p_j)
+\beta_i &= \beta_i(t,q_j,p_j),
 \end{align*}
 
 mais pour évaluer $H_1'$, on laisse alors varier $\alpha_j\to\alpha_j(t)$ et $\beta_j\to\beta_j(t)$.
@@ -558,15 +558,15 @@ mais pour évaluer $H_1'$, on laisse alors varier $\alpha_j\to\alpha_j(t)$ et $\
 
 \begin{align*}
 H_1(q_i,p_i) &= H_1(q_i(t,\alpha_j,\beta_j),p_i(t,\alpha_j,\beta_j))\\
-&\equiv H_1'(\alpha_j,\beta_j,t)
+&\equiv H_1'(\alpha_j,\beta_j,t).
 \end{align*}
 
-- Tous les crochets de Poisson se calculent alors directement en $(\alpha_j,\beta_j)$ :
-$$\{A,B\}_{Q_j=\beta_j,P_j=\alpha_j} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\partial\alpha_j}-\frac{\partial A}{\partial\alpha_j}\frac{\partial B}{\partial\beta_j}\right]$$
+- Tous les crochets de Poisson se calculent alors directement en $Q_j=\beta_j,P_j=\alpha_j$ ainsi
+$$\{A,B\}_{\beta_j,\alpha_j} = \sum_j\left[\frac{\partial A}{\partial\beta_j}\frac{\partial B}{\partial\alpha_j}-\frac{\partial A}{\partial\alpha_j}\frac{\partial B}{\partial\beta_j}\right].$$
 
-- Les équations canoniques de perturbation
+- Il en résulte de nouvelles équations canoniques de perturbation.
 
-En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}_{Q_j=\beta_j,P_j=\alpha_j}$, la somme sur $j$ se réduit grâce au delta de Kronecker, puisque
+En calculant $\dot\alpha_i=\{\alpha_i,H_1'\}_{Q_j=\beta_j,P_j=\alpha_j}$, la somme sur $j$ se réduit grâce au delta de Kronecker en raison de l'indépendance des $\alpha_i,\alpha_j,\beta_i,\beta_j$ où $i\neq j$, donc
 $$\partial\alpha_i/\partial\alpha_j=\delta_{ij}, \quad \partial\alpha_i/\partial\beta_j=0$$
 
 d'où
@@ -574,28 +574,30 @@ d'où
 \dot\alpha_i &= \{\alpha_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\alpha_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\alpha_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
 &= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
+$= -\frac{\partial H_1'}{\partial\beta_j}
 \end{align*}
 
-et similairement pour $\dot\beta_i$
+et similairement
 \begin{align*}
 \dot\beta_i &= \{\beta_i,H_1'\}_{\beta_j,\alpha_j} \\
 &= \sum_j\left[\frac{\partial\beta_i}{\partial\beta_j}\frac{\partial H_1'}{\partial\alpha_j}-\frac{\partial\beta_i}{\partial\alpha_j}\frac{\partial H_1'}{\partial\beta_j}\right] \\
-&= -\sum_j\delta_{ij}\frac{\partial H_1'}{\partial\beta_j}
+&= \sum_j\delta_{ij}\frac{\partial H_1'}{\partial\alpha_j}
+&= \frac{\partial H_1'}{\partial\alpha_i}
 \end{align*}
 
 
-## Est-ce que le résultat du calcul des crochets de Poisson est affecté ce changement de variables canoniques?
+## Est-ce que le résultat du calcul des crochets de Poisson est affecté par ce changement de variables canoniques? {.quiz-question}
 
 - "1)" Oui
 - "2)" [Non]{.center data-explanation="Le crochet de Poisson est invariant sous transformation canonique."}
 
 ## {.center}
 
-::: {.callout-note title="Équations canoniques de la méthode perturbative"}
+::: {.callout-note title="Équations canoniques de la théorie des perturbations"}
 $$\dot\alpha_i = -\frac{\partial H_1'}{\partial\beta_i}, \qquad \dot\beta_i = \frac{\partial H_1'}{\partial\alpha_i}$$
 :::
 
-C'est sous cette forme que la théorie des perturbations est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, PAS l'hamiltonien complet, et pour les  $\alpha_i,\beta_i$ qui sont maintenant des variables canoniques $\alpha_i(t),\beta_i(t)$.
+C'est sous cette forme que la méthode perturbative est généralement présentée dans la littérature. Elle est remarquablement similaire aux équations canoniques originales, mais pour $H_1'$ seul, PAS l'hamiltonien complet, et pour les  $\alpha_i,\beta_i$ qui sont maintenant des variables canoniques $\alpha_i(t),\beta_i(t)$.
 
 ## Récapitulatif — méthode canonique {.smaller}
 
@@ -639,7 +641,7 @@ $$\frac{1}{2m}\left(\frac{\partial W}{\partial q}\right)^2+\frac{m\omega^2}{2}q^
 En intégrant, $S(q,\alpha,t)=-\alpha t+\int dq\sqrt{2m\alpha-m^2\omega^2q^2}$. En plus de $p=\partial W/\partial q$, on calcule :
 $$\beta = \frac{\partial S}{\partial\alpha} = -t+\frac{1}{\omega}\sin^{-1}\left(\frac{m\omega q}{\sqrt{2m\alpha}}\right) \tag{84,85}$$
 
-## La solution non perturbée en $(\alpha,\beta)$
+La solution non perturbée en $(\alpha,\beta)$
 
 En inversant (85) :
 $$q(t) = \sqrt{\frac{2\alpha}{m\omega^2}}\sin\omega(t+\beta), \qquad p(t) = \sqrt{2m\alpha-m^2\omega^2q^2} = \sqrt{2m\alpha}\cos\omega(t+\beta) \tag{86-88}$$
@@ -647,7 +649,7 @@ $$q(t) = \sqrt{\frac{2\alpha}{m\omega^2}}\sin\omega(t+\beta), \qquad p(t) = \sqr
 On reconnaît la solution harmonique attendue $q(t)\simeq q_0(t)=A_0\sin\omega_0(t+\beta_0)$, avec $\alpha=\alpha_0$, $\beta=\beta_0$ :
 $$A_0 = \sqrt{\frac{2\alpha_0}{m\omega^2}}, \qquad \omega_0=\omega$$
 
-## Introduction de la perturbation {.smaller}
+Introduction de la perturbation
 
 Réécrivons $H_1$ en fonction des nouvelles variables, en substituant $q(t)$ :
 $$H_1 = \frac{mk}{4}q^4 \quad\Longrightarrow\quad H_1' = \frac{k\alpha^2}{m\omega^4}\sin^4\omega(t+\beta) \tag{89}$$
@@ -658,7 +660,7 @@ $$\dot\beta = \frac{\partial H_1'}{\partial\alpha} = \frac{2k\alpha}{m\omega^4}\
 
 Pas triviales à résoudre non plus — mais elles se prêtent bien aux méthodes d'approximation : série, itération, ou moyenne.
 
-## 5.6.1 — Développement en série, ordre $O(k)$ {.smaller}
+5.6.1 — Développement en série, ordre $O(k)$
 
 À l'ordre $O(k)$ (avec $\alpha_0,\beta_0=$ cte à droite) :
 $$\dot\alpha_1 = -\frac{4\alpha_0^2}{m\omega^3}\sin^3\omega(t+\beta_0)\cos\omega(t+\beta_0), \qquad \dot\beta_1 = \frac{2\alpha_0}{m\omega^4}\sin^4\omega(t+\beta_0) \tag{110,111}$$
@@ -671,29 +673,27 @@ $$\beta_1 = \frac{2\alpha_0}{m\omega^5}\left[\frac{3\omega}{8}(t+\beta_0)-\frac{
 Le paramètre naturel $k$ est dimensionné — on définit plutôt $\lambda=3k\alpha_0/(4m\omega^4)$ (sans dimension) pour un développement plus propre.
 :::
 
-## Résultat de la série à l'ordre $O(k)$ {.smaller}
+Résultat de la série à l'ordre $O(k)$
 
 Après substitution et réarrangement, $q(t)\simeq q_s(t)=A_s\sin\omega_s(t+\beta_s)$, avec :
 $$A_s = \sqrt{\frac{2\alpha_0}{m\omega^2}}\sqrt{1-\frac{k\alpha_0}{m\omega^4}\sin^4\omega t}, \qquad \omega_s = \omega\left[1+\frac{3k\alpha_0}{4m\omega^4}\right] \tag{results}$$
 
-::: {.callout-important title="Remarque"}
+callout-important title="Remarque"
 L'exercice se complique rapidement aux ordres $O(k^2)$ et $O(k^3)$ — les expressions deviennent lourdes (nombreux termes trigonométriques croisés), mais la procédure reste directe : substituer systématiquement les séries dans $\dot\alpha,\dot\beta$ et séparer ordre par ordre en $k$.
-:::
 
-## 5.6.2 — Solution itérative : 1ʳᵉ itération {.smaller}
+5.6.2 — Solution itérative : 1ʳᵉ itération
 
 Point de départ identique : $\dot\alpha=f(\alpha,\beta,t)$, $\dot\beta=g(\alpha,\beta,t)$ avec $\alpha_0,\beta_0=$ cte. La suite d'itérations $\dot\alpha_{n+1}=f(\alpha_n,\beta_n,t)$ converge (si tout va bien) vers la solution exacte.
 
 **1ʳᵉ itération** — mêmes équations qu'à l'ordre $O(k)$ de la série :
 $$\alpha_1(t) = \alpha_0-\frac{k\alpha_0^2}{m\omega^4}\sin^4\omega(t+\beta_0)+C, \qquad \beta_1(t) = \beta_0+\frac{2k\alpha_0}{m\omega^5}\left[\cdots\right]+C' \tag{124,125}$$
 
-::: {.callout-important title="Remarque 5.2"}
+callout-important title="Remarque 5.2"
 Cette 1ʳᵉ itération donne **exactement le même résultat** que le développement en série à l'ordre $O(k)$ — une coïncidence rassurante entre les deux approches à cet ordre.
-:::
 
 En imposant $\alpha_1(0)=\alpha_0$, $\beta_1(0)=\beta_0$ (perturbation allumée à $t=0$), on fixe $C,C'$.
 
-## Amplitude et fréquence modifiées {.smaller}
+Amplitude et fréquence modifiées
 
 En posant $\beta_0=0$ pour simplifier :
 $$\alpha_1(t) = \alpha_0-\frac{k\alpha_0^2}{m\omega^4}\sin^4\omega t, \qquad \beta_1(t) = \frac{2k\alpha_0}{m\omega^5}\left[\frac{3\omega t}{8}-\frac{\sin2\omega t}{4}+\frac{\sin4\omega t}{32}\right] \tag{130,131}$$
@@ -705,7 +705,7 @@ $$A_i = \sqrt{\frac{2\alpha_0}{m\omega^2}}\sqrt{1-\frac{4}{3}\lambda\sin^4\omega
 
 L'argument du sinus se réorganise en $\omega(1+\lambda)t + \left[\lambda\left(-\frac38+\frac{\sin2\omega t}{4}+\frac{\sin4\omega t}{32}\right)\right]$ — donc la **fréquence effective** devient $\omega_i\approx\omega(1+\lambda)=\omega\left[1+\dfrac{3k\alpha_0}{4m\omega^4}\right]$ (137), et le mouvement **n'est plus strictement harmonique** (modulation en $\sin2\omega t,\sin4\omega t$).
 
-## 5.6.3 — Méthode de la moyenne {.smaller}
+5.6.3 — Méthode de la moyenne
 
 Moyennons $\dot\alpha,\dot\beta$ sur une période $\tau=2\pi/\omega$ au lieu de résoudre exactement :
 $$\dot\alpha = -\frac{4k}{m\omega^3}\cdot\frac{1}{\tau}\int_0^\tau \alpha^2\sin^3\omega(t+\beta)\cos\omega(t+\beta)\,dt, \qquad \dot\beta = \frac{2k}{m\omega^4}\cdot\frac{1}{\tau}\int_0^\tau\alpha\sin^4\omega(t+\beta)\,dt \tag{138,139}$$
@@ -715,7 +715,7 @@ $$\dot\alpha_1 = -\frac{4k}{m\omega^3}\alpha_0^2\cdot\frac{1}{\tau}\left[\frac{\
 
 **La moyenne d'un $\sin^4$ sur une période complète, dérivée exactement, s'annule** $\implies \alpha=$ cte $=\alpha_0$ !
 
-## Moyenne pour $\beta$ et résultat final {.smaller}
+Moyenne pour $\beta$ et résultat final
 
 Pour $\beta$, l'intégrale de $\sin^4$ sur une période ne s'annule pas (c'est une constante non nulle, contrairement à sa dérivée) :
 $$\dot\beta_1 = \frac{2k\alpha_0}{m\omega^4}\cdot\frac{1}{\tau}\left[\frac{3\omega(t+\beta_0)}{8}-\cdots\right]_0^{2\pi/\omega} \approx \frac{3k\alpha_0}{m\omega^4} = \lambda \tag{141}$$
@@ -724,9 +724,8 @@ donc $\beta(t)\approx\lambda t+\beta_0$ (142) — une **dérive linéaire**. La 
 $$q(t) \approx \sqrt{\frac{2\alpha_0}{m\omega^2}}\sin\big(\omega[1+\lambda]t+\omega\beta_0\big) \tag{144}$$
 
 **Seul effet de la perturbation ici : une modification pure de la fréquence** $\omega\to\omega_m=\omega(1+\lambda)$ (145) — **l'amplitude n'est PAS modifiée** par la méthode de la moyenne, contrairement à la méthode itérative !
-:::
 
-## Comparaison des 3 méthodes {.smaller}
+Comparaison des 3 méthodes
 
 | Approximation | Amplitude | Fréquence |
 |---|---|---|
@@ -735,11 +734,9 @@ $$q(t) \approx \sqrt{\frac{2\alpha_0}{m\omega^2}}\sin\big(\omega[1+\lambda]t+\om
 | Itération (1ʳᵉ) | $\sqrt{2\alpha_0/m\omega^2}\sqrt{1-\frac{k\alpha_0}{m\omega^4}\sin^4\omega t}$ | $\omega\left[1+\frac{3k\alpha_0}{4m\omega^4}\right]$ |
 | Moyenne | $\sqrt{2\alpha_0/m\omega^2}$ (inchangée) | $\omega\left[1+\frac{3k\alpha_0}{4m\omega^4}\right]$ |
 
-::: {.callout-important title=""}
+callout-important title=""
 Introduire un terme quartique positif diminue l'amplitude d'oscillation instantanée (série/itération) tout en augmentant systématiquement la fréquence (les 3 méthodes s'accordent sur ce point).
-:::
 
-:::{.notes}
 Comparaison graphique avec la solution exacte
 
 En posant $\sqrt{2\alpha_0/m\omega^2}=1$, $\omega=1$, $\beta_0=0$, $k=0.2$, on peut comparer graphiquement :
@@ -752,7 +749,6 @@ En posant $\sqrt{2\alpha_0/m\omega^2}=1$, $\omega=1$, $\beta_0=0$, $k=0.2$, on p
 **Observations** : les 3 méthodes d'approximation donnent sensiblement le même résultat, mais diffèrent nettement de $q_0(t)$ — la déviation devient importante pour $t$ suffisamment élevé (accumulation de l'erreur de fréquence). Dans tous les cas, les approximations perturbatives sont **meilleures** que d'ignorer complètement la perturbation.
 
 :::
-
 
 # 5.7 Résumé
 
