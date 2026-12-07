@@ -117,6 +117,7 @@ La différentielle d\mathbf{r} permet d'obtenir directement la vitesse d'un poin
 $$\mathbf{v} = \dot{\mathbf{r}} = \mathbf{V}+\boldsymbol\Omega\times\mathbf{x}$$
 
 où
+
 $\mathbf{V}=\dfrac{d\mathbf{R}}{dt}$ est la vitesse de déplacement du solide comme un tout, et
 
 $\boldsymbol{\Omega}=\frac{d\boldsymbol{\varphi}}{dt}=\dot\varphi\,\mathbf{e}_\Omega$ est la vitesse angulaire du solide de direction $\parallel$ axe de rotation. 
@@ -128,40 +129,49 @@ Comme $x_1x_2x_3$ est fixé au solide, $\boldsymbol\Omega$ = vitesse angulaire d
 Pour vérifier l'effet du choix de l'origine sur le calcul de vitesse, introduisons une autre origine $O'$, déplacée de $O$ par $\mathbf{a}$, soit
 $$\mathbf{x}=\mathbf{x}'+\mathbf{a}$$
 
-Puisque $\mathbf{r}=\mathbf{R}'+\mathbf{x}'=\mathbf{R}+\mathbf{x}=\mathbf{R}+(\mathbf{x}'+\mathbf{a})$, alors $\mathbf{R}=\mathbf{R}'-\mathbf{a}$, donc $d\mathbf{R}=d\mathbf{R}'$ (6).
+Puisque $\mathbf{r}=\mathbf{R}'+\mathbf{x}'=\mathbf{R}+\mathbf{x}=\mathbf{R}+(\mathbf{x}'+\mathbf{a})$, alors $\mathbf{R}=\mathbf{R}'-\mathbf{a}$ en ne différant que d'une translation, donc $d\mathbf{R}=d\mathbf{R}'$.
 
-L'éq. pour la vitesse devient $\mathbf{v}=\mathbf{V}+\boldsymbol\Omega\times(\mathbf{x}'+\mathbf{a})=\mathbf{V}+\boldsymbol\Omega\times\mathbf{x}'+\boldsymbol\Omega\times\mathbf{a}$. Mais $d\mathbf{R}=d\mathbf{R}'$ impose aussi $\mathbf{v}=\mathbf{V}'+\boldsymbol\Omega'\times\mathbf{x}'$ (7). Puisque $\mathbf{v}$ est identique à lui-même et $\mathbf{a}$ arbitraire :
-$$\mathbf{V}' = \mathbf{V}+\boldsymbol\Omega\times\mathbf{a}, \qquad \boldsymbol\Omega'=\boldsymbol\Omega \tag{8,9}$$
+L'éq. pour la vitesse d'un point du solide devient 
+$$\mathbf{v}=\mathbf{V}+\boldsymbol\Omega\times(\mathbf{x}'+\mathbf{a})=\mathbf{V}+\boldsymbol\Omega\times\mathbf{x}'+\boldsymbol\Omega\times\mathbf{a}$$.
 
-::: {.callout-important title="Remarque 6.1"}
-La vitesse angulaire de rotation est totalement indépendante du système $x_1x_2x_3$ choisi — tous ces systèmes tournent autour d'axes parallèles avec la même $\boldsymbol\Omega$. Cette propriété d'absolu ne se retrouve **pas** dans la translation, puisque $\mathbf{V}'\neq\mathbf{V}$.
+Comme $d\mathbf{R}=d\mathbf{R}'$, cela impose aussi $\mathbf{v}=\mathbf{V}'+\boldsymbol\Omega'\times\mathbf{x}'$. Puisque $\mathbf{v}$ est identique à lui-même et $\mathbf{a}$ est arbitraire, on identifie
+$$\mathbf{V}' = \mathbf{V}+\boldsymbol\Omega\times\mathbf{a}, \qquad \boldsymbol\Omega'=\boldsymbol\Omega$$
+
+::: {.callout-important title="Remarque"}
+La vitesse angulaire de rotation est totalement indépendante du système $x_1x_2x_3$ choisi, tous ces systèmes tournent autour d'axes parallèles avec la même $\boldsymbol\Omega$. Cette propriété d'absolu ne se retrouve **pas** dans le déplacement du solide, puisque $\mathbf{V}'\neq\mathbf{V}$.
 :::
 
 ::: {.callout-note title="Définition — Axe de rotation instantané"}
-En choisissant $O'$ tel que $\mathbf{V}'=0$, le mouvement devient une pure rotation autour de l'axe passant par $O'$, ce qui définit l'axe de rotation instantané puisque la vitesse angulaire peut varier dans le temps.
+En choisissant $O'$ tel que $\mathbf{V}'=0$, le mouvement devient une pure rotation autour de l'axe passant par $O'$, ce qui définit l'axe de rotation instantané puisque la vitesse angulaire peut varier dans le temps, elle n'est généralement pas constante ni en norme, ni en orientation.
 :::
 
 # 6.2 Énergie cinétique
 
-## Décomposition de l'énergie cinétique {.smaller}
+## Décomposition de l'énergie cinétique {.scrollable}
 
-Mesurée dans XYZ : $T=\dfrac{1}{2}\sum_a m_av_a^2 \equiv \dfrac{1}{2}\sum m v^2$ (10). Avec $v^2=\mathbf{v}\cdot\mathbf{v}=(\mathbf{V}+\boldsymbol\Omega\times\mathbf{x})\cdot(\mathbf{V}+\boldsymbol\Omega\times\mathbf{x})$ :
-$$T = \frac{1}{2}\sum mV^2 + \sum m\mathbf{V}\cdot(\boldsymbol\Omega\times\mathbf{x}) + \frac{1}{2}\sum m(\boldsymbol\Omega\times\mathbf{x})^2 \tag{11}$$
+Mesurée dans XYZ : 
+$$T=\dfrac{1}{2}\sum_a m_av_a^2 \equiv \dfrac{1}{2}\sum m v^2$$.
+où l'indice de sommation sur les particules est enlevé pour simplifier la notation.
 
-**1er terme** : $\mathbf{V}$ sort de la somme : $\dfrac{1}{2}\sum mV^2 = \dfrac{MV^2}{2}$, $M=\sum m$ (12).
+Avec $v^2=\mathbf{v}\cdot\mathbf{v}=(\mathbf{V}+\boldsymbol\Omega\times\mathbf{x})\cdot(\mathbf{V}+\boldsymbol\Omega\times\mathbf{x})$ :
+$$T = \frac{1}{2}\sum mV^2 + \sum m\mathbf{V}\cdot(\boldsymbol\Omega\times\mathbf{x}) + \frac{1}{2}\sum m(\boldsymbol\Omega\times\mathbf{x})^2$$
 
-**2ᵉ terme** : par la propriété des produits triples, $\sum m\mathbf{V}\cdot(\boldsymbol\Omega\times\mathbf{x})=(\mathbf{V}\times\boldsymbol\Omega)\cdot\sum m\mathbf{x} \equiv 0$ (13), car $\sum m\mathbf{x}=0$ dans le CM.
+:::{.fragment}
+**1er terme** : $\mathbf{V}$ sort de la somme : $\dfrac{1}{2}\sum mV^2 = \dfrac{MV^2}{2}$, $M=\sum m$.
 
-**3ᵉ terme** : en développant le carré du produit vectoriel, $\dfrac{1}{2}\sum m(\boldsymbol\Omega\times\mathbf{x})^2 = \dfrac{1}{2}\sum m[\Omega^2x^2-(\boldsymbol\Omega\cdot\mathbf{x})^2]$ (14).
+**2ᵉ terme** : par la propriété des produits triples, $\sum m\mathbf{V}\cdot(\boldsymbol\Omega\times\mathbf{x})=(\mathbf{V}\times\boldsymbol\Omega)\cdot\sum m\mathbf{x} \equiv 0$, car $\sum m\mathbf{x}=0$ dans le CM.
+
+**3ᵉ terme** : en développant le carré du produit vectoriel, $\dfrac{1}{2}\sum m(\boldsymbol\Omega\times\mathbf{x})^2 = \dfrac{1}{2}\sum m[\Omega^2x^2-(\boldsymbol\Omega\cdot\mathbf{x})^2]$.
+:::
 
 ## $T = T_{CM} + T_{rot}$
 
 Au total, lorsque $x_1x_2x_3$ est centré sur le CM :
-$$T = \underbrace{\frac{MV^2}{2}}_{T_{CM}} + \underbrace{\frac{1}{2}\sum m[\Omega^2x^2-(\boldsymbol\Omega\cdot\mathbf{x})^2]}_{T_{rot}} \tag{15,16}$$
+$$T = \underbrace{\frac{MV^2}{2}}_{T_{CM}} + \underbrace{\frac{1}{2}\sum m[\Omega^2x^2-(\boldsymbol\Omega\cdot\mathbf{x})^2]}_{T_{rot}}$$
 
 $T_{CM}$ = énergie cinétique de translation (seul terme si toute la masse était concentrée au CM). $T_{rot}$ = énergie cinétique de rotation, impliquant un concept **d'inertie propre au solide**.
 
-## Dérivation du tenseur d'inertie {.smaller}
+## Dérivation du tenseur d'inertie {.scrollable}
 
 En composantes selon $x_1x_2x_3$, avec notation d'Einstein (indice répété = sommé) :
 $$T_{rot} = \frac{1}{2}\sum m[\Omega_i\Omega_ix_lx_l - \Omega_i\Omega_kx_ix_k] = \frac{1}{2}\sum m[\Omega_i\Omega_k\delta_{ik}x_lx_l-\Omega_i\Omega_kx_ix_k] \tag{17}$$
@@ -173,7 +183,7 @@ $$T_{rot} = \frac{1}{2}\Omega_i\Omega_k\sum m[\delta_{ik}x_lx_l-x_ix_k] \equiv \
 Dans ce chapitre, un indice répété dans un terme est automatiquement sommé.
 :::
 
-## Le tenseur d'inertie {.smaller}
+## Le tenseur d'inertie {.scrollable}
 
 En notation matricielle, $T_{rot}=\dfrac{1}{2}\Omega^T I \Omega$, où $I$ = matrice $3\times3$ (« tenseur d'inertie », rang 2 car 2 indices) :
 $$I = \begin{pmatrix}I_{11}&I_{12}&I_{13}\\I_{21}&I_{22}&I_{23}\\I_{31}&I_{32}&I_{33}\end{pmatrix}, \qquad I_{ik}=\sum m[x_lx_l\delta_{ik}-x_ix_k]=I_{ki} \tag{19,20}$$
