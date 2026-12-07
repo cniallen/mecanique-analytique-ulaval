@@ -174,21 +174,21 @@ $T_{CM}$ = énergie cinétique de translation (seul terme si toute la masse éta
 ## Dérivation du tenseur d'inertie {.scrollable}
 
 En composantes selon $x_1x_2x_3$, avec notation d'Einstein (indice répété = sommé) :
-$$T_{rot} = \frac{1}{2}\sum m[\Omega_i\Omega_ix_lx_l - \Omega_i\Omega_kx_ix_k] = \frac{1}{2}\sum m[\Omega_i\Omega_k\delta_{ik}x_lx_l-\Omega_i\Omega_kx_ix_k] \tag{17}$$
+$$T_{rot} = \frac{1}{2}\sum m[\Omega_i\Omega_ix_lx_l - \Omega_i\Omega_kx_ix_k] = \frac{1}{2}\sum m[\Omega_i\Omega_k\delta_{ik}x_lx_l-\Omega_i\Omega_kx_ix_k]$$
 
 Les $x_j$ dépendent de la particule sommée, mais $\Omega_i\Omega_k$ n'en dépend pas — on sort de la somme :
-$$T_{rot} = \frac{1}{2}\Omega_i\Omega_k\sum m[\delta_{ik}x_lx_l-x_ix_k] \equiv \frac{1}{2}\Omega_iI_{ik}\Omega_k \tag{18}$$
+$$T_{rot} = \frac{1}{2}\Omega_i\Omega_k\sum m[\delta_{ik}x_lx_l-x_ix_k] \equiv \frac{1}{2}\Omega_iI_{ik}\Omega_k$$
 
-::: {.callout-note title="Notation 6.2 — Convention d'Einstein"}
+::: {.callout-note title="Convention d'Einstein"}
 Dans ce chapitre, un indice répété dans un terme est automatiquement sommé.
 :::
 
 ## Le tenseur d'inertie {.scrollable}
 
 En notation matricielle, $T_{rot}=\dfrac{1}{2}\Omega^T I \Omega$, où $I$ = matrice $3\times3$ (« tenseur d'inertie », rang 2 car 2 indices) :
-$$I = \begin{pmatrix}I_{11}&I_{12}&I_{13}\\I_{21}&I_{22}&I_{23}\\I_{31}&I_{32}&I_{33}\end{pmatrix}, \qquad I_{ik}=\sum m[x_lx_l\delta_{ik}-x_ix_k]=I_{ki} \tag{19,20}$$
+$$I = \begin{pmatrix}I_{11}&I_{12}&I_{13}\\I_{21}&I_{22}&I_{23}\\I_{31}&I_{32}&I_{33}\end{pmatrix}, \qquad I_{ik}=\sum m[x_lx_l\delta_{ik}-x_ix_k]=I_{ki}$$
 
-Explicitement (23) :
+Explicitement :
 $$I = \begin{pmatrix}\sum m(x_2^2+x_3^2) & -\sum mx_1x_2 & -\sum mx_1x_3 \\ -\sum mx_2x_1 & \sum m(x_1^2+x_3^2) & -\sum mx_2x_3 \\ -\sum mx_3x_1 & -\sum mx_3x_2 & \sum m(x_1^2+x_2^2)\end{pmatrix}$$
 
 Pour un solide continu de densité $\rho(\mathbf{x})$ :
@@ -200,11 +200,11 @@ $x_1x_2x_3$ étant fixé au corps, $I$ est indépendant de la position et de l'o
 
 ## Axes principaux {.smaller}
 
-::: {.callout-note title="Définition 6.2 — Axes principaux"}
-Il est possible d'orienter $x_1x_2x_3$ tel que $I$ est diagonal, $I=\text{diag}(I_1',I_2',I_3')$ — les valeurs propres de (23). Ces 3 directions sont les **axes principaux (d'inertie)** et $I_1',I_2',I_3'$ les **moments principaux d'inertie**.
+::: {.callout-note title="Définition — Axes principaux"}
+Il est possible d'orienter $x_1x_2x_3$ tel que $I$ est diagonal, $I=\text{diag}(I_1',I_2',I_3')$, soit les valeurs propres. Ces 3 directions sont les axes principaux (d'inertie) et $I_1',I_2',I_3'$ les moments principaux d'inertie.
 :::
 
-Dans ce repère : $T_{rot}=\dfrac{1}{2}I_i'\Omega_i'^2$ (simple somme, plus de matrice !) (26).
+Dans ce repère : $T_{rot}=\dfrac{1}{2}I_i'\Omega_i'^2$ (simple somme, plus de matrice).
 
 ::: {.callout-note title="Notation 6.3"}
 Pour alléger : $I_{ii}=I_i$ (axes principaux) et on laisse tomber les primes, ex. $T_{rot}=\dfrac{1}{2}I_i\Omega_i^2$ (27).
@@ -212,37 +212,37 @@ Pour alléger : $I_{ii}=I_i$ (axes principaux) et on laisse tomber les primes, e
 
 # 6.3 Axes principaux et tenseur d'inertie
 
-## Diagonalisation de I {.smaller}
+## Diagonalisation de I {.scrollable}
 
-Soit un système $x_1x_2x_3$ arbitraire : on calcule $I_{ik}$ (symétrique, réel). Les axes principaux s'obtiennent par **diagonalisation** :
+Soit un système $x_1x_2x_3$ arbitraire : on calcule $I_{ik}$ (symétrique, réel). Les axes principaux s'obtiennent par diagonalisation :
 $$I \xrightarrow{\text{diagonalisation}} I_D = \text{diag}(I_1,I_2,I_3)$$
 
-::: {.callout-note title="Définition 6.3 — Diagonalisation"}
-Il existe $U$, inversible, avec $U^{-1}=U^\dagger$ (unitaire), telle que $UIU^{-1}=I_D$ (29).
+::: {.callout-note title="Définition — Diagonalisation"}
+Il existe $U$, inversible, avec $U^{-1}=U^\dagger$ (unitaire), telle que $UIU^{-1}=I_D$.
 :::
 
-::: {.callout-important title="Remarque 6.4"}
+::: {.callout-important title="Remarque"}
 Pour les moments d'inertie, $U$ est une matrice de rotation 3D réelle et orthogonale, $U\in O(3)$, avec $U^{-1}=U^\dagger=U^T$.
 :::
 
-En reprenant $T_{rot}=\frac12\Omega^TI\Omega = \frac12\Omega^\dagger U^\dagger U I U^{-1}U\Omega = \frac12\Omega'^\dagger I_D\Omega'$ (30), où $\boldsymbol\Omega'=U\boldsymbol\Omega$ — $\boldsymbol\Omega'$ correspond à $\boldsymbol\Omega$ après rotation $U$.
+En reprenant $T_{rot}=\frac12\Omega^TI\Omega = \frac12\Omega^\dagger U^\dagger U I U^{-1}U\Omega = \frac12\Omega'^\dagger I_D\Omega'$, où $\boldsymbol\Omega'=U\boldsymbol\Omega$ — $\boldsymbol\Omega'$ correspond à $\boldsymbol\Omega$ après rotation $U$.
 
-## Vecteurs propres et matrice U {.smaller}
+## Vecteurs propres et matrice U {.scrollable}
 
 Le système prime définit les axes principaux, obtenu du système original par une rotation **ssi** l'origine $O$ = CM (sinon, translation préalable requise).
 
-::: {.callout-tip title="Exercice 6.1 — Vecteurs propres = colonnes de $U^{-1}$"}
-De $UIU^{-1}=I_D$ (33), en multipliant à gauche par $U^{-1}$ : $IU^{-1}=U^{-1}I_D$ (34). En écrivant $U^{-1}=(v_{ij})$ et en isolant la 1ʳᵉ colonne $V_1=(v_{11},v_{21},v_{31})^T$ :
+::: {.callout-tip title="Exercice — Vecteurs propres = colonnes de $U^{-1}$"}
+De $UIU^{-1}=I_D$ (33), en multipliant à gauche par $U^{-1}$ : $IU^{-1}=U^{-1}I_D$. En écrivant $U^{-1}=(v_{ij})$ et en isolant la 1ʳᵉ colonne $V_1=(v_{11},v_{21},v_{31})^T$ :
 $$IV_1 = I_1V_1 \tag{38,39}$$
-une équation aux valeurs propres ! Même raisonnement pour les 2ᵉ et 3ᵉ colonnes.
+une équation aux valeurs propres, Même raisonnement pour les 2ᵉ et 3ᵉ colonnes.
 :::
 
 **Procédure pratique** : (1) centrer sur le CM, calculer $I$ ; (2) trouver les valeurs propres $I_1,I_2,I_3$ ; (3) trouver les vecteurs propres $V_k$ (colonnes de $U^{-1}$) via $IV_k=I_kV_k$ ; (4) obtenir $U$ en inversant $U^{-1}$.
 
-## Moments principaux et classification {.smaller}
+## Moments principaux et classification {.scrollable}
 
 Dans le repère des axes principaux : $I_{ij}=0$ pour $i\neq j$, et :
-$$I_i = I_{ii} = \sum m(x_lx_l - x_i^2) \tag{40}$$
+$$I_i = I_{ii} = \sum m(x_lx_l - x_i^2)$$
 
 d'où trivialement (41) :
 $$I_1=\sum m(x_2^2+x_3^2), \quad I_2=\sum m(x_1^2+x_3^2), \quad I_3=\sum m(x_1^2+x_2^2)$$
