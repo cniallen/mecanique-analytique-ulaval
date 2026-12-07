@@ -61,11 +61,11 @@ revealjs-plugins:
 
 ## Du point matériel au solide indéformable
 
-Un corps physique a de véritables dimensions : longueurs, largeurs, épaisseurs, distribution de masse. Le **solide indéformable** considère un corps rigide en faisant l'approximation très souvent valable que la structure microscopique n'a pas d'intérêt en mécanique classique.
+Un corps physique a de véritables dimensions : longueurs, largeurs, épaisseurs, distribution de masse. Le **solide indéformable** considère un corps rigide en faisant l'approximation très souvent valable que sa structure microscopique n'a pas d'intérêt en mécanique classique.
 
 ::: {.callout-tip title="Masse d'un corps indéformable"}
-Puisqu'un grand nombre de petites particules de masse $m_i$ dans un élément de volume $dV\equiv d^3x$ s'approxime en matière continue de masse volumique (densité de masse)  $\rho(\mathbf{x})$, la masse totale du solide s'exprime
-$$M = \sum_i m_i = \int_V \rho(\mathbf{x})\,d^3x$$
+Puisqu'un grand nombre $N$ de petites particules de masse $m_i$ dans un élément de volume $dV\equiv d^3x$ s'approxime en matière continue de masse volumique (densité de masse)  $\rho(\mathbf{x})$, la masse totale du solide macroscopique s'exprime
+$$M = \sum_i=1^N m_i = \int_V \rho(\mathbf{x})\,d^3x$$
 :::
 
 ## Degrés de liberté et contraintes du solide
@@ -83,11 +83,11 @@ Notons que pour les $N$ particules du corps totalisant à la base $3N$ ddl, un s
 
 ![Système de référence inertiel du laboratoire et système de référence en rotation autour de l'axe $\Omega$, ici avec son origine au point $O$.](./assets/chap6_fig1.png){#fig-référentielsolide width="60%" fig-align="center"}
 
-## Les référentiels de la @fig-référentielsolide {.smaller}
+## Les référentiels de la @fig-référentielsolide {.smaller .center}
 
 1. **Référentiel XYZ** : fixé dans le laboratoire, présumé inertiel.
 2. **Référentiel $x_1x_2x_3$** : fixé au corps solide, origine en $O$, se déplace et tourne avec le solide.
-3. Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas.
+3. Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation $\Omega$, ce que nous utilisons ici, mais ce n'est pas toujours le cas.
 4. $\mathbf{R}\equiv$ position du CM dans le système XYZ.
 5. La position d'un point $P$ du solide sera notée $\mathbf{r}$ lorsque mesurée dans le système inertiel XYZ, et $\mathbf{x}$ lorsque mesurée dans le référentiel tournant $x_1x_2x_3$.
 
@@ -100,42 +100,46 @@ Notons que pour les $N$ particules du corps totalisant à la base $3N$ ddl, un s
 
 $$\mathbf{r}=\mathbf{R}+\mathbf{x}$$
 
-Un déplacement $d\mathbf{r}$ dans le référentiel du laboratoire se décompose donc en un déplacement $d\mathbf{R}$ de l'origine $O$ additionné à un possible changement d'orientation $d\varphi$ mesuré p/r à l'axe de rotation $\Omega$ passant par $O$.
+Un déplacement infinitésimal $d\mathbf{r}$ dans le référentiel du laboratoire se décompose donc en un déplacement $d\mathbf{R}$ de l'origine $O$ additionné à un possible changement d'orientation $d\varphi$ mesurant l'angle de rotation dans le plan perpendiculaire à l'axe de rotation $\Omega$ passant par $O$.
 
-$$d\mathbf{r} = d\mathbf{R} +d\boldsymbol\varphi\times\mathbf{x}\quad\text{où } d\boldsymbol\varphi = \mathbf{e}_\perp d\varphi$$
+$$d\mathbf{r} = d\mathbf{R} +d\boldsymbol\varphi\times\mathbf{x}\quad\text{où } d\boldsymbol\varphi = \mathbf{e}_\Omega d\varphi$$
 
 :::{.notes}
-Faire remarquer que ça tourne dans le plan x_2,x_3 quand l'axe de rotation est en x_1 (to check)
-Vérifier aussi plus haut "Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas."
+- Faire remarquer que ça tourne dans le plan x_2,x_3 quand l'axe de rotation est en x_1 
+- le 2e terme se réduit à l'expression de rotation dû la la rigidité du corps avec la norme |x|=cte
+- Vérifier aussi plus haut "Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas."
 :::
 
-## Vitesse d'un point du solide
+## Vitesse d'un point du solide {.smaller}
 
-d'où la **vitesse d'un point du solide** :
+La différentielle d\mathbf{r} permet d'obtenir directement la vitesse d'un point du solide
+
 $$\mathbf{v} = \dot{\mathbf{r}} = \mathbf{V}+\boldsymbol\Omega\times\mathbf{x}$$
 
-## Signification de V et Ω
+où
+$\mathbf{V}=\dfrac{d\mathbf{R}}{dt}$ est la vitesse de déplacement du solide comme un tout, et
 
-Si $\mathbf{R}$ mesure la position du CM ($O=$CM), $\mathbf{V}$ est la vitesse de translation du solide comme un tout. $\boldsymbol\Omega$ = vitesse angulaire du solide (direction $\parallel$ axe de rotation, $\boldsymbol\Omega\neq$ cte en général).
+$\boldsymbol{\Omega}=\frac{d\boldsymbol{\varphi}}{dt}=\dot\varphi\,\mathbf{e}_\Omega$ est la vitesse angulaire du solide de direction $\parallel$ axe de rotation. 
 
-Comme $x_1x_2x_3$ est fixé au solide, $\boldsymbol\Omega$ = vitesse angulaire de ce référentiel aussi — **indépendamment du choix du point O sur le solide**.
+Comme $x_1x_2x_3$ est fixé au solide, $\boldsymbol\Omega$ = vitesse angulaire de ce référentiel, indépendamment du choix du point O sur le solide.
 
-## Indépendance du choix de l'origine {.smaller}
+## Indépendance du choix de l'origine {.scrollable}
 
-Introduisons une autre origine $O'$, déplacée de $O$ par $\mathbf{a}$ : $\mathbf{x}=\mathbf{x}'+\mathbf{a}$ (5). Puisque $\mathbf{r}=\mathbf{R}'+\mathbf{x}'=\mathbf{R}+\mathbf{x}=\mathbf{R}+(\mathbf{x}'+\mathbf{a})$, alors $\mathbf{R}=\mathbf{R}'-\mathbf{a}$, donc $d\mathbf{R}=d\mathbf{R}'$ (6).
+Pour vérifier l'effet du choix de l'origine sur le calcul de vitesse, introduisons une autre origine $O'$, déplacée de $O$ par $\mathbf{a}$, soit
+$$\mathbf{x}=\mathbf{x}'+\mathbf{a}$$
 
-L'éq. (4) devient $\mathbf{v}=\mathbf{V}+\boldsymbol\Omega\times(\mathbf{x}'+\mathbf{a})=\mathbf{V}+\boldsymbol\Omega\times\mathbf{x}'+\boldsymbol\Omega\times\mathbf{a}$. Mais $d\mathbf{R}=d\mathbf{R}'$ impose aussi $\mathbf{v}=\mathbf{V}'+\boldsymbol\Omega'\times\mathbf{x}'$ (7). Puisque $\mathbf{v}$ est identique à lui-même et $\mathbf{a}$ arbitraire :
+Puisque $\mathbf{r}=\mathbf{R}'+\mathbf{x}'=\mathbf{R}+\mathbf{x}=\mathbf{R}+(\mathbf{x}'+\mathbf{a})$, alors $\mathbf{R}=\mathbf{R}'-\mathbf{a}$, donc $d\mathbf{R}=d\mathbf{R}'$ (6).
+
+L'éq. pour la vitesse devient $\mathbf{v}=\mathbf{V}+\boldsymbol\Omega\times(\mathbf{x}'+\mathbf{a})=\mathbf{V}+\boldsymbol\Omega\times\mathbf{x}'+\boldsymbol\Omega\times\mathbf{a}$. Mais $d\mathbf{R}=d\mathbf{R}'$ impose aussi $\mathbf{v}=\mathbf{V}'+\boldsymbol\Omega'\times\mathbf{x}'$ (7). Puisque $\mathbf{v}$ est identique à lui-même et $\mathbf{a}$ arbitraire :
 $$\mathbf{V}' = \mathbf{V}+\boldsymbol\Omega\times\mathbf{a}, \qquad \boldsymbol\Omega'=\boldsymbol\Omega \tag{8,9}$$
 
 ::: {.callout-important title="Remarque 6.1"}
 La vitesse angulaire de rotation est totalement indépendante du système $x_1x_2x_3$ choisi — tous ces systèmes tournent autour d'axes parallèles avec la même $\boldsymbol\Omega$. Cette propriété d'absolu ne se retrouve **pas** dans la translation, puisque $\mathbf{V}'\neq\mathbf{V}$.
 :::
 
-::: {.callout-note title="Définition 6.1 — Axe de rotation instantané"}
-En choisissant $O'$ tel que $\mathbf{V}'=0$, le mouvement devient une pure rotation autour de l'axe passant par $O'$ — l'**axe de rotation instantané**.
+::: {.callout-note title="Définition — Axe de rotation instantané"}
+En choisissant $O'$ tel que $\mathbf{V}'=0$, le mouvement devient une pure rotation autour de l'axe passant par $O'$, ce qui définit l'axe de rotation instantané puisque la vitesse angulaire peut varier dans le temps.
 :::
-
-**Convention** : dorénavant, CM = O = origine de $x_1x_2x_3$.
 
 # 6.2 Énergie cinétique
 
