@@ -70,7 +70,7 @@ $$M = \sum_i m_i = \int_V \rho(\mathbf{x})\,d^3x$$
 
 ## Degrés de liberté et contraintes du solide
 
-**Degrés de liberté** : Un solide indéformable requiert 
+Un solide indéformable requiert 
 
 - la position d'un de ses points $\to$ 3 ddl,
 - son orientation par rapport à un système d'axes fixé en ce point $\to$ 3 ddl
@@ -83,26 +83,26 @@ Notons que pour les $N$ particules du corps totalisant à la base $3N$ ddl, un s
 
 ![Système de référence inertiel du laboratoire et système de référence en rotation autour de l'axe $\Omega$, ici avec son origine au point $O$.](./assets/chap6_fig1.png){#fig-référentielsolide width="60%" fig-align="center"}
 
-## Les référentiels de la @fig-référentielsolide
+## Les référentiels de la @fig-référentielsolide {.smaller}
 
 1. **Référentiel XYZ** : fixé dans le laboratoire, présumé inertiel.
 2. **Référentiel $x_1x_2x_3$** : fixé au corps solide, origine en $O$, se déplace et tourne avec le solide.
 3. Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas.
 4. $\mathbf{R}\equiv$ position du CM dans le système XYZ.
-5. La position d'un point $P$ du solide sera notée $\mathbf{r}$ lorsque mesurée dans le système inertiel XYZ, et $\mathbf{x} mesurée dans le référentiel tournant $x_1x_2x_3$.
+5. La position d'un point $P$ du solide sera notée $\mathbf{r}$ lorsque mesurée dans le système inertiel XYZ, et $\mathbf{x}$ lorsque mesurée dans le référentiel tournant $x_1x_2x_3$.
 
 ## La position de $P$ est constante dans l'un des 2 système de coordonnées, lequel? {.quiz-question}
 
 - "1)" Référentiel XYZ
-- ["2)" Référentiel $x_1x_2x_3$] {.correct}
+- ["2)" Référentiel $x_1x_2x_3$]{.correct}
 
 ## Déplacement vectoriel du solide
 
 $$\mathbf{r}=\mathbf{R}+\mathbf{x}$$
 
-Un déplacement $d\mathbf{r}$ dans le référentiel du laboratoire se décompose en un déplacement $d\mathbf{R}$ de l'origine $O$ additionné à un changement d'orientation $d\varphi$ mesuré p/r à l'axe de rotation passant par $O$.
+Un déplacement $d\mathbf{r}$ dans le référentiel du laboratoire se décompose donc en un déplacement $d\mathbf{R}$ de l'origine $O$ additionné à un possible changement d'orientation $d\varphi$ mesuré p/r à l'axe de rotation $\Omega$ passant par $O$.
 
-$$d\mathbf{r} = d\mathbf{R+d\boldsymbol\varphi\times\mathbf{x}\quad\text{où } d\boldsymbol\varphi = \mathbf{e}_\perp d\varphi$$
+$$d\mathbf{r} = d\mathbf{R} +d\boldsymbol\varphi\times\mathbf{x}\quad\text{où } d\boldsymbol\varphi = \mathbf{e}_\perp d\varphi$$
 
 :::{.notes}
 Faire remarquer que ça tourne dans le plan x_2,x_3 quand l'axe de rotation est en x_1 (to check)
