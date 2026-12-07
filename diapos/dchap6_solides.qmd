@@ -56,32 +56,63 @@ revealjs-plugins:
 6.9 Toupie asymétrique libre et stabilité\
 6.10 Résumé\
 
+
 # 6.1 Degrés de liberté du solide
 
 ## Du point matériel au solide indéformable
 
-Un corps physique a de véritables dimensions : longueurs, largeurs, épaisseurs, distribution de masse. Le **solide indéformable** = approximation (souvent très valable) où la structure microscopique n'a pas d'intérêt.
+Un corps physique a de véritables dimensions : longueurs, largeurs, épaisseurs, distribution de masse. Le **solide indéformable** considère un corps rigide en faisant l'approximation très souvent valable que la structure microscopique n'a pas d'intérêt en mécanique classique.
 
-::: {.callout-tip title="Exemple 6.1 — Masse d'un corps indéformable"}
-$$M = \sum_i m_i = \int_V \rho(\mathbf{x})\,d^3x \tag{1}$$
-où $\rho(\mathbf{x})$ est la densité de masse.
+::: {.callout-tip title="Masse d'un corps indéformable"}
+Puisqu'un grand nombre de petites particules de masse $m_i$ dans un élément de volume $dV\equiv d^3x$ s'approxime en matière continue de masse volumique (densité de masse)  $\rho(\mathbf{x})$, la masse totale du solide s'exprime
+$$M = \sum_i m_i = \int_V \rho(\mathbf{x})\,d^3x$$
 :::
 
-**Degrés de liberté** : en 3D, une particule ponctuelle a 3 ddl. Un solide indéformable requiert la position d'un de ses points (3 ddl) **et** son orientation par rapport à un système d'axes fixé en ce point (3 ddl) — **total 6 ddl**.
+## Degrés de liberté et contraintes du solide
 
-**Contraintes** : pour $N$ particules, $3N$ ddl $\to$ 6 ddl, soit $3N-6$ contraintes (les positions relatives entre particules sont toujours les mêmes).
+**Degrés de liberté** : Un solide indéformable requiert 
 
-## Les référentiels
+- la position d'un de ses points $\to$ 3 ddl,
+- son orientation par rapport à un système d'axes fixé en ce point $\to$ 3 ddl
+
+**Total 6 ddl**
+
+Notons que pour les $N$ particules du corps totalisant à la base $3N$ ddl, un solide indéformable impose les $3N-6$ contraintes que les positions relatives moyennes entre particules sont constantes, ce qui n'est pas le cas de corps mous, liquides, etc.
+
+##
+
+![Système de référence inertiel du laboratoire et système de référence en rotation autour de l'axe $\Omega$, ici avec son origine au point $O$.](./assets/chap6_fig1.png){#fig-référentielsolide width="60%" fig-align="center"}
+
+## Les référentiels de la @fig-référentielsolide
 
 1. **Référentiel XYZ** : fixé dans le laboratoire, présumé inertiel.
 2. **Référentiel $x_1x_2x_3$** : fixé au corps solide, origine en $O$, se déplace et tourne avec le solide.
-3. Par simplicité, on centre $x_1x_2x_3$ sur le **centre de masse** : $\mathbf{R}$ = position du CM dans XYZ, $\mathbf{x}$ = position d'un point $P$ du solide, mesurée dans $x_1x_2x_3$ (fixe, constante).
+3. Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas.
+4. $\mathbf{R}\equiv$ position du CM dans le système XYZ.
+5. La position d'un point $P$ du solide sera notée $\mathbf{r}$ lorsque mesurée dans le système inertiel XYZ, et $\mathbf{x} mesurée dans le référentiel tournant $x_1x_2x_3$.
 
-Vectoriellement : $\mathbf{r}=\mathbf{R}+\mathbf{x}$. Un déplacement se décompose en translation de $O$ ($d\mathbf{R}$) plus un changement d'orientation ($d\boldsymbol\varphi = \mathbf{e}_\perp d\varphi$) :
-$$d\mathbf{r} = d\mathbf{R}+d\boldsymbol\varphi\times\mathbf{x} \tag{2}$$
+## La position de $P$ est constante dans l'un des 2 système de coordonnées, lequel? {.quiz-question}
+
+- "1)" Référentiel XYZ
+- ["2)" Référentiel $x_1x_2x_3$] {.correct}
+
+## Déplacement vectoriel du solide
+
+$$\mathbf{r}=\mathbf{R}+\mathbf{x}$$
+
+Un déplacement $d\mathbf{r}$ dans le référentiel du laboratoire se décompose en un déplacement $d\mathbf{R}$ de l'origine $O$ additionné à un changement d'orientation $d\varphi$ mesuré p/r à l'axe de rotation passant par $O$.
+
+$$d\mathbf{r} = d\mathbf{R+d\boldsymbol\varphi\times\mathbf{x}\quad\text{où } d\boldsymbol\varphi = \mathbf{e}_\perp d\varphi$$
+
+:::{.notes}
+Faire remarquer que ça tourne dans le plan x_2,x_3 quand l'axe de rotation est en x_1 (to check)
+Vérifier aussi plus haut "Par simplicité, $x_1x_2x_3$ est souvent fixé sur le centre de masse (CM) positionné sur l'axe de rotation, ce que nous utilisons ici, mais ce n'est pas toujours le cas."
+:::
+
+## Vitesse d'un point du solide
 
 d'où la **vitesse d'un point du solide** :
-$$\mathbf{v} = \dot{\mathbf{r}} = \mathbf{V}+\boldsymbol\Omega\times\mathbf{x} \tag{3,4}$$
+$$\mathbf{v} = \dot{\mathbf{r}} = \mathbf{V}+\boldsymbol\Omega\times\mathbf{x}$$
 
 ## Signification de V et Ω
 
