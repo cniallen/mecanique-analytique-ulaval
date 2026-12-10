@@ -501,7 +501,7 @@ $$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V$$
 
 # 6.4 Moment cinétique d'un solide
 
-## Dérivation de L = IΩ {.scrollable}
+## Dérivation de $\mathbf{L} = I\boldsymbol\Omega$ {.scrollable}
 
 Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$. 
 
@@ -511,12 +511,22 @@ $$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x})$$
 Avec $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ :
 $$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}]$$
 
-En composantes : $L_i = \sum m[x_lx_l\Omega_i - x_k\Omega_kx_i] = \sum m[x_lx_l\delta_{ik}\Omega_k-x_ix_k\Omega_k] = \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k]$ :
-$$L_i = I_{ik}\Omega_k$$
+En composantes,
+\begin{align*}
+L_i &= \sum m[x_lx_l\Omega_i - x_k\Omega_kx_i]\\
+&= \sum m[x_lx_l\delta_{ik}\Omega_k-x_ix_k\Omega_k] \\
+&= \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k]
+\end{align*}
+
+$$\implies L_i = I_{ik}\Omega_k$$
 
 _QED_
 
-## $\mathbf{L} n'est pas parallèle à $\boldsymbol\Omega$ en général
+:::{.notes}
+Ne pas oublier la notation d'Einstein, ça somme encore une fois ici!
+:::
+
+## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général
 
 Si le référentiel intrinsèque = axes propres : $\mathbf{L}=(I_1\Omega_1,I_2\Omega_2,I_3\Omega_3)$.
 
@@ -528,52 +538,46 @@ En général (sauf si toupie sphérique) : $\mathbf{L}\nparallel\boldsymbol\Omeg
 Étudions 3 cas simples **sans force extérieure**. Le lagrangien se limite à l'énergie cinétique, et on peut faire coïncider les origines des référentiels inertiel et intrinsèque puisque $\mathbf{V}=0$.
 :::
 
-## Exemple 6.3 — La toupie sphérique {.smaller}
+## Exemple de la toupie sphérique
 
-::: {.callout-tip title="Exemple 6.3"}
-$I_1=I_2=I_3=I \implies \mathbf{L}=I\boldsymbol\Omega$ (56), donc $\mathbf{L}\parallel\boldsymbol\Omega$.
-:::
+$I_1=I_2=I_3=I \implies \mathbf{L}=I\boldsymbol\Omega$, donc $\mathbf{L}\parallel\boldsymbol\Omega$.
 
-Rappel : $\dot{\mathbf{L}}=\boldsymbol\tau$. En l'absence de torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte (puisque $\mathbf{L}=I\boldsymbol\Omega$) — **rotation simple** autour d'un axe fixe défini par $\mathbf{L}$ (ou $\boldsymbol\Omega$), à vitesse angulaire constante.
+Rappel : $\dot{\mathbf{L}}=\boldsymbol\tau$. En l'absence de torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte, puisque $\mathbf{L}=I\boldsymbol\Omega$ — **rotation simple** autour d'un axe fixe défini par $\mathbf{L}$ (ou $\boldsymbol\Omega$), à vitesse angulaire constante.
 
-## Exemple 6.4 — La tige de rayon nul {.smaller}
+## Exemple de la tige de rayon nul {.smaller}
 
-::: {.callout-tip title="Exemple 6.4"}
-Rotateur, masse répartie sur une droite : $I_3=0$, $I_1=I_2=I$.
-:::
+Masse répartie sur une droite : $I_3=0$, $I_1=I_2=I$.
 
 $\Omega_3=0$ (la rotation d'une droite sur son axe n'a pas de sens classiquement), donc $\boldsymbol\Omega=(\Omega_1,\Omega_2,0)$, dans le plan $x_1Ox_2$. Alors :
 $$\mathbf{L} = \begin{pmatrix}I&0&0\\0&I&0\\0&0&0\end{pmatrix}\begin{pmatrix}\Omega_1\\\Omega_2\\0\end{pmatrix} = I\begin{pmatrix}\Omega_1\\\Omega_2\\0\end{pmatrix}$$
 
-donc $\mathbf{L}\parallel\boldsymbol\Omega$, $\mathbf{L}\parallel$ plan $x_1Ox_2$. Sans torque : $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte.
+donc $\mathbf{L}\parallel\boldsymbol\Omega$, $\mathbf{L}\parallel$ plan $x_1Ox_2$. Sans torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte.
 
-## Exemple 6.5 — La toupie symétrique : mise en place {.smaller}
+## Exemple de la toupie symétrique {.smaller}
 
-::: {.callout-tip title="Exemple 6.5"}
 $I_1=I_2\neq I_3$, axe de symétrie $Ox_3$ (cylindre, beignet, ballon de football...).
-:::
 
 $$\mathbf{L}=(L_1,L_2,L_3) = I_2\left(\Omega_1,\Omega_2,\frac{I_3}{I_2}\Omega_3\right)$$
 
-Sans torque, $\mathbf{L}=$cte. Figeons le temps et choisissons $Ox_2$ tel que le plan $LOx_3\perp Ox_2$ ; puisque $Ox_1\perp Ox_2$, alors plan $LOx_3=$ plan $x_1Ox_3$. À cet instant, $L_2=0$, or $L_2=I_2\Omega_2$ avec $I_2\neq0 \implies \Omega_2=0$ : donc $\boldsymbol\Omega$ est dans le plan $LOx_3=x_1Ox_3$.
+Sans torque, $\mathbf{L}=$cte. Figeons le temps et choisissons $Ox_2$ tel que le plan $LOx_3\perp Ox_2$. Puisque $Ox_1\perp Ox_2$, alors plan $LOx_3=$ plan $x_1Ox_3$. À cet instant, $L_2=0$, or $L_2=I_2\Omega_2$ avec $I_2\neq0 \implies \Omega_2=0$, donc $\boldsymbol\Omega$ est dans le plan $LOx_3=x_1Ox_3$.
 
 ## Précession naturelle de la toupie symétrique {.smaller}
 
 Pour tout point $\mathbf{x}_a$ sur l'axe de symétrie $Ox_3$ : $\mathbf{v}_a=\boldsymbol\Omega\times\mathbf{x}_a \parallel Ox_2$, $\mathbf{v}_a\perp$ plan $\Omega Ox_3=$ plan $LOx_3$.
 
-Puisque $\mathbf{L}=$cte (grandeur et direction), le mouvement force l'axe de symétrie $Ox_3$ à **tourner autour de la direction de $\mathbf{L}$**, dessinant un cône — la **précession naturelle**.
+Puisque $\mathbf{L}=$cte en grandeur et direction, le mouvement cause l'axe de symétrie $Ox_3$ à tourner autour de la direction de $\mathbf{L}$, dessinant un cône : c'est la **précession naturelle**.
 
 **Décomposition du mouvement** : (1) rotation de la toupie autour de $Ox_3$ + (2) précession de $Ox_3$ autour de $\mathbf{L}$. On décompose $\boldsymbol\Omega$ selon $Ox_3$ et selon $\mathbf{L}$ (non orthogonaux en général) ; on se replace au moment où $Ox_1$ est dans le plan $L\Omega$.
 
 ## Calcul de la vitesse de précession {.smaller}
 
-D'après la géométrie : $\cos\chi = \Omega_1/\Omega_{pr} = \cos(\pi/2-\theta)=\sin\theta$ (57), donc :
-$$\Omega_1 = \Omega_{pr}\sin\theta \implies \Omega_{pr}=\frac{\Omega_1}{\sin\theta} \tag{58}$$
+D'après la géométrie : $\cos\chi = \Omega_1/\Omega_{pr} = \cos(\pi/2-\theta)=\sin\theta$, donc
+$$\Omega_1 = \Omega_{pr}\sin\theta \implies \Omega_{pr}=\frac{\Omega_1}{\sin\theta}.$$
 
-Également : $\cos\chi=\sin\theta = L_1/L = I_1\Omega_1/L$ (59), avec $L=|{\mathbf{L}}|=\sqrt{(I_2)^2(\Omega_1^2+\Omega_2^2)+(I_3\Omega_3)^2}$.
+Également, $\cos\chi=\sin\theta = L_1/L = I_1\Omega_1/L$, avec $L=|{\mathbf{L}}|=\sqrt{(I_2)^2(\Omega_1^2+\Omega_2^2)+(I_3\Omega_3)^2}$.
 
-En combinant :
-$$\Omega_{pr} = \frac{\Omega_1}{\sin\theta} = \Omega_1\frac{L}{I_1\Omega_1} = \frac{L}{I_1} \tag{60}$$
+En combinant,
+$$\Omega_{pr} = \frac{\Omega_1}{\sin\theta} = \Omega_1\frac{L}{I_1\Omega_1} = \frac{L}{I_1}$$
 
 $$\boxed{\Omega_{pr} = \frac{L}{I_1}} \quad\text{= vitesse angulaire de précession du solide autour de } \mathbf{L}$$
 
@@ -585,7 +589,6 @@ $$\boxed{\Omega_{pr} = \frac{L}{I_1}} \quad\text{= vitesse angulaire de précess
 - Aucun de ces vecteurs ne bouge dans ce cas
 
 # Fin de la matière à l'examen
-
 
 # 6.5 Approche vectorielle et équations d'Euler
 
