@@ -93,8 +93,8 @@ Notons que pour les $N$ particules du corps totalisant à la base $3N$ ddl, un s
 
 ## La position de $P$ est constante dans l'un des 2 système de coordonnées, lequel? {.quiz-question}
 
-- "1)" Référentiel XYZ
-- ["2)" Référentiel $x_1x_2x_3$]{.correct}
+- "1)" Repère XYZ
+- ["2)" Repère $x_1x_2x_3$]{.correct}
 
 ## Déplacement vectoriel du solide
 
@@ -285,9 +285,9 @@ Ne pas confondre rotation du solide et rotation du système de coordonnées!
 Probablement faire une diapo à part pour les 3 notations équivalentes de rotations du système et reprendre la même chose à la fin pour L=I\Omega, dans les 2 cas en exploitant le scrollable en largeur.
 :::
 
-## Vecteurs propres de $I$ = colonnes de $U^{-1} {.scrollable}
+## Vecteurs propres de $I$ = colonnes de $U^{-1}$ {.scrollable}
 
-Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}$:
+Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}\;$:
 
 - Soit
 
@@ -325,13 +325,7 @@ I_1 \mu_{31} & \cdots & \cdots
 \end{pmatrix}
 $$
 
-- Avec $\mathbf{V}_1\equiv$ vecteur pour la 1<sup>re</sup> colonne de $U^{-1}$,
-
-$$
-\mathbf{V}_1 = \begin{pmatrix} \mu_{11} \\ \mu_{21} \\ \mu_{31} \end{pmatrix},
-$$
-
-égalité entre les deux 1<sup>res</sup> colonnes :
+- Avec $\mathbf{V}_1 = \begin{pmatrix} \mu_{11} \\ \mu_{21} \\ \mu_{31} \end{pmatrix}\equiv$ vecteur pour la 1<sup>re</sup> colonne de $U^{-1}$, égalité entre les deux 1<sup>res</sup> colonnes :
 
 $$
 I\mathbf{V}_1=\begin{pmatrix}
@@ -366,7 +360,7 @@ _Rappel du premier cours de physique mathématique_
 - Choisir un repère centré sur le CM, _i.e._ $x_1x_2x_3$, pour le calcul des éléments de $I$.
 - Calculer les valeurs propres $I_1$, $I_2$ et $I_3$ de $I$.
 - Calculer les **3 vecteurs propres** $\mathbf{V}_k$ de $I$ en utilisant $I\mathbf{V}_k = I_k\mathbf{V}_k$, où les $\mathbf{V}_k$ correspondent aux **axes principaux** dans le référentiel $x_1x_2x_3$.
-- Calculer $U$ en inversant $U^{-1}$ à partir des $\mathbf{V}_k$ = colonnes de la matrice $U^{-1}$.
+- Calculer $U$ en inversant $U^{-1}=U^T$ à partir des $\mathbf{V}_k$ = colonnes de la matrice $U^{-1}$.
 
 :::{.notes}
 - À RETRAVAILLER AVEC LES ENCADRÉS ROUGE ET VERT, IDÉALEMENT AJOUTER UNE ANIMATION: Avec $\mathbf{v} = U^{-1}\mathbf{v}'$ et $\mathbf{v}' = (1,0,0)^T$, $(0,1,0)^T$ ou $(0,0,1)^T$, on obtient $\mathbf{v}$, les vecteurs de base $\mathbf{v}'$ du référentiel $x_{1'}x_{2'}x_{3'}$ exprimés dans le repère $x_1x_2x_3$ ($\mathbf{v}$ = direction des axes principaux).
@@ -378,9 +372,9 @@ Ceci suppose que les $\mathbf{V}_k$ sont normalisés. Un vecteur propre n'est d�
 
 Les moments d'inertie sont les valeurs propres du tenseur d'inertie.
 
-Dans le repère des axes principaux, $I_{ij}=0$ pour $i\neq j$, d'où
+Dans le repère des axes principaux, $I_{ij}=0$ pour $i\neq j$ et les termes diagonaux sont
  
-$$I_i = \sum_{\text{part.}} m\,(x'_j x'_j - (x'_k)^2)$$
+$$I_k = \sum_{\text{part.}} m\,(x'_j x'_j - (x'_k)^2),$$
 
 puisque le tenseur d'inertie obtenu précédemment est caractéristique du solide et demeure valide sous rotation du système de coordonnées.
 
@@ -388,29 +382,30 @@ $$
 \begin{array}{c}
 I =
 \begin{pmatrix}
-\sum m(x_2^2+x_3^2) & -\sum mx_1x_2 & -\sum mx_1x_3 \\
--\sum mx_2x_1 & \sum m(x_1^2+x_3^2) & -\sum mx_2x_3 \\
--\sum mx_3x_1 & -\sum mx_3x_2 & \sum m(x_1^2+x_2^2)
+\sum_{\text{part.}} m(x_2^2+x_3^2) & -\sum_{\text{part.}} mx_1x_2 & -\sum_{\text{part.}} mx_1x_3 \\
+-\sum_{\text{part.}} mx_2x_1 & \sum_{\text{part.}} m(x_1^2+x_3^2) & -\sum_{\text{part.}} mx_2x_3 \\
+-\sum_{\text{part.}} mx_3x_1 & -\sum_{\text{part.}} mx_3x_2 & \sum_{\text{part.}} m(x_1^2+x_2^2)
 \end{pmatrix}
 \\[5ex]
 \Big\downarrow
-\\[5ex]
+\\[3ex]
 I_D =
 \begin{pmatrix}
-\sum m(x_{2'}^2+x_{3'}^2) & 0 & 0 \\
-0 & \sum m(x_{1'}^2+x_{3'}^2) & 0 \\
-0 & 0 & \sum m(x_{1'}^2+x_{2'}^2)
+\sum_{\text{part.}} m(x'_2^2+x'_3^2) & 0 & 0 \\
+0 & \sum_{\text{part.}} m(x'_1^2+x'_3^2) & 0 \\
+0 & 0 & \sum_{\text{part.}} m(x'_1^2+x'_2^2)
 \end{pmatrix}
 \end{array}
 $$
 
 :::{.notes}
-- Retrouve les résultats du Cégep
-- On note qu'aucun $I_i$ n'excède la somme des 2 autres : $I_i\le I_j+I_k$ ($i\neq j\neq k$).
 - Possible d'ajouter des annotations de la flèche : \mathllap{\text{diagonalisation}\;\;}\Big\downarrow\mathrlap{\;\;U\,
+- Retrouve les résultats du Cégep
+- Le « puisque » : la justification est un peu floue. Ce qui rend l'expression valide dans le système prime, c'est que la définition $I_{ik}=\sum m(x_lx_l\delta_{ik}-x_ix_k)$ a la même forme dans tout repère cartésien, car $x_lx_l=|\mathbf{x}|^2$ et $\delta_{ik}$ sont invariants par rotation.
+- On note qu'aucun $I_i$ n'excède la somme des 2 autres : $I_i\le I_j+I_k$ ($i\neq j\neq k$).
 :::
 
-## Est-ce qu'il y a une sommation sur les indices dans $\sum_{\text{part.}} m\,(x'_j x'_j - (x'_k)^2)$? Si oui, lequel ou lesquels? {.quiz-question}
+## Est-ce qu'il y a une sommation sur les indices dans $x'_j x'_j - (x'_k)^2$? Si oui, sur lequel ou lesquels? {.quiz-question}
 
 - "1)" Aucune sommation
 - ["2)" Sommation sur j]{.correct}
@@ -427,25 +422,29 @@ $$
 
 ## Théorème des axes parallèles {.scrollable}
 
-::: {.callout-important title="Attention"}
+::: {.callout-important title="Rappel"}
 L'expression générale de l'énergie cinétique $T=T_\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ obtenue au début du chapitre est valide si et seulement si le repère intrinsèque $x_1,x_2,x_3$ tournant est centré sur le CM.
 :::
 
 Ceci dit, tout comme les axes principaux obtenus par rotation facilitent le calcul des moments d'inertie, une translation du repère peut aussi faciliter le calcul des éléments $I_{ik}$ du tenseur d'inertie.
 
+:::{.notes}
+Changer la notation avec double prime $x''_1x''_2x''_3$ et le sens du vecteur rouge (pour fitter avec les maths) dans la figure qui suit 
+:::
+
 ## Translation du repère tournant
 
-:::: {.columns}
+:::: {.columns align="center"}
 
 ::: {.column width="30%"}
 ![](./assets/chap6_fig4.png){fig-align="left"}
 :::
 
 ::: {.column width="70%"}
-Le système de coordonnées prime $x_1'x_2'x_3'$ en TRANSLATION ici $\mathbf{a}$ (pas rotation!)
+Le sys. de coord. $x_1'x_2'x_3'$ sous **TRANSLATION** ici
 
 - a des axes parallèles au système original,
-- est obtenu par translation $x_i=x_i'+a_i$ où $a_i$ sont les composants du vecteur de translation,
+- est obtenu par translation $x_i=x_i'+a_i$ où $a_i$ sont les composants du vecteur de translation $\mathbf{a}$,
 - centré sur $O'\neq$ CM,
 - ne change PAS le vecteur de vitesse angulaire $\boldsymbol{\Omega}$.
 :::
@@ -457,21 +456,20 @@ Le système de coordonnées prime $x_1'x_2'x_3'$ en TRANSLATION ici $\mathbf{a}$
 On sait que
 
 $$
-I_{ik} = \underset{\text{part.}}{\sum} m\,(x_l x_l \delta_{ik} - x_i x_k)\,.
+I_{ik} = \underset{\text{part.}}{\sum} m\,(x_l x_l \delta_{ik} - x_i x_k)\,,
 $$
 
-- Par rapport au repère $x_1'x_2'x_3'$ translaté
+ce qui vient dans le repère $x_1'x_2'x_3'$ translaté
 
 $$
 \begin{aligned}
 I'_{ik} &= \underset{\text{part.}}{\sum} m\,(x'_l x'_l \delta_{ik} - x'_i x'_k) \\
 &= \underset{\text{part.}}{\sum} m\,\bigl[(x_l - a_l)(x_l - a_l)\,\delta_{ik} - (x_i - a_i)(x_k - a_k)\bigr] \\
-&= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] - 2a_l\delta_{ik}\underset{\text{part.}}{\sum} m x_l \\
-&\quad + a_i \underset{\text{part.}}{\sum} m x_k + a_k \underset{\text{part.}}{\sum} m x_i + (a_l a_l \delta_{ik} - a_i a_k)\underset{\text{part.}}{\sum} m
+&= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] - 2a_l\delta_{ik}\underset{\text{part.}}{\sum} m x_l + a_i \underset{\text{part.}}{\sum} m x_k + a_k \underset{\text{part.}}{\sum} m x_i + (a_l a_l \delta_{ik} - a_i a_k)\underset{\text{part.}}{\sum} m
 \end{aligned}
 $$
 
-- Puisque
+Puisque
 
 $$
 \underset{\text{part.}}{\sum} m x_i = 0 \quad\text{et}\quad \underset{\text{part.}}{\sum} m = M\,,
@@ -481,7 +479,7 @@ on obtient
 
 $$
 \begin{align}
-I'_{ik} &= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] + M\,(a_l a_l \delta_{ik} - a_i a_k) \tag{45} \\
+I'_{ik} &= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] + M\,(a_l a_l \delta_{ik} - a_i a_k)\\
 &= \underbrace{I_{ik}}_{\text{CM}} + M\,(a_l a_l \delta_{ik} - a_i a_k)
 \end{align}
 $$
@@ -493,26 +491,37 @@ où $I_{ik}$ est le tenseur d'inertie dans le repère du CM.
 
 ## Lagrangien dans le repère des axes principaux {.center}
 
-Dans le repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$. Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $V$ :
-$$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V$$
+Dans le repère des axes principaux,
+$$T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2.$$ 
+
+Avec des forces de cohésion internes globalement nulles par action-réaction et des forces externes dérivant d'un potentiel $V$, le lagrangien d'un solide indéformable en mouvement s'exprime
+$$L_{\text{Lagrange}} = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V.$$
+
+:::{.notes}
+Modif pour plus tôt dans le chapitre
+- Devancer le théorène des axes parallèles (en fittant les notes de cours), mais confirmer avant que ça ne prend pas les axes principaux.
+- Ajouter une diapo pour bien redéfinir l'équation du centre de masse.
+- Rassembler les infos sur la notation d'Einstein
+:::
 
 # 6.4 Moment cinétique d'un solide
 
 ## Dérivation de $\mathbf{L} = I\boldsymbol\Omega$ {.scrollable}
 
-Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$. 
+Choisissons l'origine $O$ du moment cinétique au CM. $\forall$ point $P$ à $\mathbf{x}$ de $O$, nous avons vu que leur vitesse de rotation s'exprime $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$ auquel correspond un moment cinétique
+$$\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}.$$ 
 
-En sommant sur tous les points :
+En sommant sur tous les points,
 $$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x})$$
 
-Avec $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ :
+L'identité $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ permet de réorganiser
 $$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}]$$
 
-En composantes,
+En projetant sur le repère tournant, chaque composante est
 \begin{align*}
 L_i &= \sum m[x_lx_l\Omega_i - x_k\Omega_kx_i]\\
 &= \sum m[x_lx_l\delta_{ik}\Omega_k-x_ix_k\Omega_k] \\
-&= \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k]
+&= \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k].
 \end{align*}
 
 $$\implies L_i = I_{ik}\Omega_k$$
@@ -520,15 +529,19 @@ $$\implies L_i = I_{ik}\Omega_k$$
 _QED_
 
 :::{.notes}
-Ne pas oublier la notation d'Einstein, ça somme encore une fois ici!
+- Ne pas oublier la notation d'Einstein, ça somme encore une fois ici!
+- Vérifier que la dérivation part sur les mêmes voies que l'énergie cinétique, et si oui essayer de référer dynamiquement à la slide.
+- J'aime que ce soit des sommes sur des points avec une masse associée, au lieu de sommes sur particules... consulter des références classiques pour se faire une tête.
 :::
 
-## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général
+## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général {.center}
 
-Si le référentiel intrinsèque = axes propres : $\mathbf{L}=(I_1\Omega_1,I_2\Omega_2,I_3\Omega_3)$.
+Si le référentiel intrinsèque = axes propres, $\mathbf{L}=(I_1\Omega_1,I_2\Omega_2,I_3\Omega_3)$.
 
-::: {.callout-important title="Différence fondamentale avec la particule"}
-En général (sauf si toupie sphérique) : $\mathbf{L}\nparallel\boldsymbol\Omega$, une différence dramatique avec le mouvement d'une particule ponctuelle.
+::: {.callout-important title="Différence entre solide étendu et particule"}
+À l'exception de la toupie sphérique et de rotation autour d'un axe principal, $\mathbf{L}\nparallel\boldsymbol{\Omega}$ pour un solide indéformable.
+ 
+Pour un corps ponctuel tournant dans un plan, $\mathbf{L}=m r^2\boldsymbol{\Omega}$ et ces vecteurs sont donc parallèles.
 :::
 
 :::{.notes}
