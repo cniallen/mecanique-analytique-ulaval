@@ -256,7 +256,7 @@ $$U = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{p
 • les vecteurs propres $\mathbf{V}_i$ sont automatiquement orthonormés, ce qui est la propriété qu'on veut pour un repère. Sans l'orthogonalité de $U$, la démonstration montrerait seulement que les colonnes de $U^{-1}$ sont des vecteurs propres, sans garantir qu'ils forment un repère cartésien.
 :::
 
-## Axes principaux par rotation du repère {.smaller}
+## Axes principaux par rotation du repère
 
 :::: {.columns}
 
@@ -354,7 +354,7 @@ Le résultat obtenu est l'équation aux valeurs propres
 
 $$I\mathbf{V}_1 = I_1\mathbf{V}_1$$
 
-à résoudre pour obtenir la valeur propre et son vecteur propre $\mathbf{V}_1$ (non normalisé) correspondant, qui est bien une colonne de $U^{-1}$. $\hfill\blacksquare$
+à résoudre pour obtenir la valeur propre et son vecteur propre $\mathbf{V}_1$ (non normalisé) correspondant, qui est bien une colonne de $U^{-1}$. $\quad\blacksquare$
 :::
 La même démonstration s'applique aux 2<sup>e</sup> et 3<sup>e</sup> colonnes de $U^{-1}$ pour obtenir les directions des 2 autres axes principaux.
 
@@ -381,8 +381,10 @@ Ceci suppose que les $\mathbf{V}_k$ sont normalisés. Un vecteur propre n'est d�
 
 Les moments d'inertie sont les valeurs propres du tenseur d'inertie.
 
-Dans le repère des axes principaux, $I_{ij}=0$ pour $i\neq j$, d'où 
-$$I_i = \sum_{part.} m(x'_jx'_j - x'_k^2)$$ 
+Dans le repère des axes principaux, $I_{ij}=0$ pour $i\neq j$, d'où
+ 
+$$I_i = \sum_{\text{part.}} m\,(x'_j x'_j - (x'_k)^2)$$
+
 puisque le tenseur d'inertie obtenu précédemment est caractéristique du solide et demeure valide sous rotation du système de coordonnées.
 
 $$
@@ -393,9 +395,9 @@ I =
 -\sum mx_2x_1 & \sum m(x_1^2+x_3^2) & -\sum mx_2x_3 \\
 -\sum mx_3x_1 & -\sum mx_3x_2 & \sum m(x_1^2+x_2^2)
 \end{pmatrix}
-\\[2ex]
-\mathllap{\text{diagonalisation}\;\;}\Big\downarrow\mathrlap{\;\;U\,\cdot\,U^{-1}}
-\\[1ex]
+\\[5ex]
+\Big\downarrow
+\\[5ex]
 I_D =
 \begin{pmatrix}
 \sum m(x_{2'}^2+x_{3'}^2) & 0 & 0 \\
@@ -405,15 +407,13 @@ I_D =
 \end{array}
 $$
 
-d'où trivialement :
-$$I_1=\sum m(x_2^2+x_3^2), \quad I_2=\sum m(x_1^2+x_3^2), \quad I_3=\sum m(x_1^2+x_2^2)$$
-
 :::{.notes}
 - Retrouve les résultats du Cégep
 - On note qu'aucun $I_i$ n'excède la somme des 2 autres : $I_i\le I_j+I_k$ ($i\neq j\neq k$).
+- Possible d'ajouter des annotations de la flèche : \mathllap{\text{diagonalisation}\;\;}\Big\downarrow\mathrlap{\;\;U\,
 :::
 
-## Est-ce qu'il y a une sommation sur les indices dans $\sum_{part.} m(x'_jx'_j - x'_k^2)$? Si oui, lequel ou lesquels? {.quiz-question}
+## Est-ce qu'il y a une sommation sur les indices dans $\sum_{\text{part.}} m\,(x'_j x'_j - (x'_k)^2)$? Si oui, lequel ou lesquels? {.quiz-question}
 
 - "1)" Aucune sommation
 - ["2)" Sommation sur j]{.correct}
@@ -431,47 +431,102 @@ $$I_1=\sum m(x_2^2+x_3^2), \quad I_2=\sum m(x_1^2+x_3^2), \quad I_3=\sum m(x_1^2
 ## Théorème des axes parallèles {.scrollable}
 
 ::: {.callout-important title="Attention"}
-$T=\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ est valide si et seulement si le repère intrinsèque tournant est centré sur le CM.
+L'expression générale de l'énergie cinétique $T=T_\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ obtenue au début du chapitre est valide si et seulement si le repère intrinsèque $x_1,x_2,x_3$ tournant est centré sur le CM.
 :::
 
-Pour calculer $I_{ik}$, il peut être utile d'utiliser un référentiel $S'$ intrinsèque mais centré sur $O'\neq$CM, avec axes $\parallel$ (translation $\mathbf{a}$, pas rotation). Avec $x_i=x_i'+a_i$ (43) :
-$$I_{ik}' = \sum m(x_l'x_l'\delta_{ik}-x_i'x_k') = \sum m[(x_l-a_l)(x_l-a_l)\delta_{ik}-(x_i-a_i)(x_k-a_k)]$$
+Ceci dit, tout comme les axes principaux obtenus par rotation facilitent le calcul des moments d'inertie, une translation du repère peut aussi faciliter le calcul des éléments $I_{ik}$ du tenseur d'inertie.
 
-En développant et en utilisant $\sum mx_i=0$ (CM) et $\sum m=M$ :
-$$I_{ik}' = \underbrace{\sum m[x_lx_l\delta_{ik}-x_ix_k]}_{I_{ik}, \text{ dans le CM}} + M(a_la_l\delta_{ik}-a_ia_k)$$
+## Translation du repère tournant
 
-::: {.callout-note title="Théorème 6.1 — Théorème des axes parallèles"}
+:::: {.columns}
+
+::: {.column width="30%"}
+![](./assets/chap6_fig4.png){fig-align="left"}
+:::
+
+::: {.column width="70%"}
+Le système de coordonnées prime $x_1'x_2'x_3'$ en TRANSLATION ici $\mathbf{a}$ (pas rotation!)
+
+- a des axes parallèles au système original,
+- est obtenu par translation $x_i=x_i'+a_i$ où $a_i$ sont les composants du vecteur de translation,
+- centré sur $O'\neq$ CM,
+- ne change PAS le vecteur de vitesse angulaire $\boldsymbol{\Omega}$.
+:::
+
+::::
+
+## Dérivation du théorème des axes parallèles {.scrollable}
+
+On sait que
+
+$$
+I_{ik} = \underset{\text{part.}}{\sum} m\,(x_l x_l \delta_{ik} - x_i x_k)\,.
+$$
+
+- Par rapport au repère $x_1'x_2'x_3'$ translaté
+
+$$
+\begin{aligned}
+I'_{ik} &= \underset{\text{part.}}{\sum} m\,(x'_l x'_l \delta_{ik} - x'_i x'_k) \\
+&= \underset{\text{part.}}{\sum} m\,\bigl[(x_l - a_l)(x_l - a_l)\,\delta_{ik} - (x_i - a_i)(x_k - a_k)\bigr] \\
+&= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] - 2a_l\delta_{ik}\underset{\text{part.}}{\sum} m x_l \\
+&\quad + a_i \underset{\text{part.}}{\sum} m x_k + a_k \underset{\text{part.}}{\sum} m x_i + (a_l a_l \delta_{ik} - a_i a_k)\underset{\text{part.}}{\sum} m
+\end{aligned}
+$$
+
+- Puisque
+
+$$
+\underset{\text{part.}}{\sum} m x_i = 0 \quad\text{et}\quad \underset{\text{part.}}{\sum} m = M\,,
+$$
+
+on obtient
+
+$$
+\begin{align}
+I'_{ik} &= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] + M\,(a_l a_l \delta_{ik} - a_i a_k) \tag{45} \\
+&= \underbrace{I_{ik}}_{\text{CM}} + M\,(a_l a_l \delta_{ik} - a_i a_k)
+\end{align}
+$$
+
+::: {.callout-important title="Théorème des axes parallèles"}
 $$I_{ik}' = I_{ik} + M(a_la_l\delta_{ik}-a_ia_k)$$
 où $I_{ik}$ est le tenseur d'inertie dans le repère du CM.
 :::
 
-## Lagrangien dans le repère des axes principaux
+## Lagrangien dans le repère des axes principaux {.center}
 
-Avec $S$ = repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$. Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $V$ :
+Dans le repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$. Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $V$ :
 $$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V$$
 
 # 6.4 Moment cinétique d'un solide
 
-## Dérivation de L = IΩ {.smaller}
+## Dérivation de L = IΩ {.scrollable}
 
-Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$. En sommant sur tous les points :
-$$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x}) \tag{51}$$
+Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$. 
+
+En sommant sur tous les points :
+$$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x})$$
 
 Avec $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ :
-$$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}] \tag{52}$$
+$$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}]$$
 
 En composantes : $L_i = \sum m[x_lx_l\Omega_i - x_k\Omega_kx_i] = \sum m[x_lx_l\delta_{ik}\Omega_k-x_ix_k\Omega_k] = \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k]$ :
-$$L_i = I_{ik}\Omega_k \tag{53-55}$$
+$$L_i = I_{ik}\Omega_k$$
 
-## L n'est pas parallèle à Ω en général
+_QED_
+
+## $\mathbf{L} n'est pas parallèle à $\boldsymbol\Omega$ en général
 
 Si le référentiel intrinsèque = axes propres : $\mathbf{L}=(I_1\Omega_1,I_2\Omega_2,I_3\Omega_3)$.
 
 ::: {.callout-important title="Différence fondamentale avec la particule"}
-En général (sauf toupie sphérique) : $\mathbf{L}\nparallel\boldsymbol\Omega$ — une différence dramatique avec le mouvement d'une particule ponctuelle.
+En général (sauf si toupie sphérique) : $\mathbf{L}\nparallel\boldsymbol\Omega$, une différence dramatique avec le mouvement d'une particule ponctuelle.
 :::
 
+:::{.notes}
 Étudions 3 cas simples **sans force extérieure**. Le lagrangien se limite à l'énergie cinétique, et on peut faire coïncider les origines des référentiels inertiel et intrinsèque puisque $\mathbf{V}=0$.
+:::
 
 ## Exemple 6.3 — La toupie sphérique {.smaller}
 
@@ -528,6 +583,9 @@ $$\boxed{\Omega_{pr} = \frac{L}{I_1}} \quad\text{= vitesse angulaire de précess
 - [L'axe de symétrie $Ox_3$ du solide, autour de la direction constante $\mathbf{L}$]{.correct data-explanation="Puisque L est conservé (aucun torque), et que Ox3 n'est généralement pas parallèle à L, la seule façon de satisfaire L = cte est que l'axe Ox3 précesse autour de L à vitesse Ωpr = L/I1."}
 - Le vecteur $\mathbf{L}$ autour de l'axe $Ox_3$
 - Aucun de ces vecteurs ne bouge dans ce cas
+
+# Fin de la matière à l'examen
+
 
 # 6.5 Approche vectorielle et équations d'Euler
 
