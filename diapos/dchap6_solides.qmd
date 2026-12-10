@@ -210,13 +210,13 @@ Il est possible d'orienter $x_1x_2x_3$ tel que $I$ est diagonal, $I=\text{diag}(
 
 Dans ce repère : $T_{rot}=\dfrac{1}{2}I_i'\Omega_i'^2$ (simple somme, plus de matrice).
 
-::: {.callout-note title="Notation 6.3"}
-Pour alléger : $I_{ii}=I_i$ (axes principaux) et on laisse tomber les primes, ex. $T_{rot}=\dfrac{1}{2}I_i\Omega_i^2$.
+::: {.callout-note title="Notation"}
+Pour alléger, $I_{ii}=I_i$ dans le repère des axes principaux.
 :::
 
 # 6.3 Axes principaux et tenseur d'inertie
 
-## Diagonalisation de I {.scrollable}
+## Diagonalisation de $I$ {.scrollable}
 
 Soit un système $x_1x_2x_3$ arbitraire : on calcule $I_{ik}$ (symétrique, réel). Les axes principaux s'obtiennent par diagonalisation :
 $$I \xrightarrow{\text{diagonalisation}} I_D = \text{diag}(I_1,I_2,I_3)$$
@@ -258,14 +258,14 @@ $$U = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{p
 
 ## Axes principaux par rotation du repère
 
-:::: {.columns}
+:::: {.columns align="center"}
 
 ::: {.column width="30%"}
 ![](./assets/chap6_fig3.png){fig-align="left"}
 :::
 
 ::: {.column width="70%"}
-Le système de coordonnées prime $x_1'x_2'x_3'$
+Le sys. de coord. primé $x_1'x_2'x_3'$
 
 - définit les axes principaux du solide,
 - est obtenu à partir du système original par une rotation $U$,
@@ -276,19 +276,16 @@ Le système de coordonnées prime $x_1'x_2'x_3'$
 ::::
 
 :::{.notes}
-\begin{align*}
-\boldsymbol\Omega' &= U\boldsymbol\Omega\\
-\Omega_1' &= u_{11}\Omega_1 + u_{12}\Omega_2 + u_{13}\Omega_3 \\
-\Omega_2' &= u_{21}\Omega_1 + u_{22}\Omega_2 + u_{23}\Omega_3 \\
-\Omega_3' &= u_{31}\Omega_1 + u_{32}\Omega_2 + u_{33}\Omega_3\\
+\boldsymbol\Omega' &= U\boldsymbol\Omega
+\Omega_1' &= u_{11}\Omega_1 + u_{12}\Omega_2 + u_{13}\Omega_3 
+\Omega_2' &= u_{21}\Omega_1 + u_{22}\Omega_2 + u_{23}\Omega_3 
+\Omega_3' &= u_{31}\Omega_1 + u_{32}\Omega_2 + u_{33}\Omega_3
 \Omega_i' = u_{ij}\,\Omega_j
-\end{align}
-
-- Ne pas confondre rotation du solide et rotation du système de coordonnées!
-- Probablement faire une diapo à part pour les 3 notations équivalentes de rotations du système.
+Ne pas confondre rotation du solide et rotation du système de coordonnées!
+Probablement faire une diapo à part pour les 3 notations équivalentes de rotations du système et reprendre la même chose à la fin pour L=I\Omega, dans les 2 cas en exploitant le scrollable en largeur.
 :::
 
-## Vecteurs propres de $I$ = colonnes de $U^{-1}$ {.scrollable}
+## Vecteurs propres de $I$ = colonnes de $U^{-1} {.scrollable}
 
 Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}$:
 
