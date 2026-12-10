@@ -256,21 +256,26 @@ $$U = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{p
 • les vecteurs propres $\mathbf{V}_i$ sont automatiquement orthonormés, ce qui est la propriété qu'on veut pour un repère. Sans l'orthogonalité de $U$, la démonstration montrerait seulement que les colonnes de $U^{-1}$ sont des vecteurs propres, sans garantir qu'ils forment un repère cartésien.
 :::
 
-## Axes principaux par rotation du système de coordonnées {.smaller}
-::: {layout-ncol=2 style="font-size: 0.9em;"}
+## Axes principaux par rotation du repère {.smaller}
 
-###
-![](./assets/chap6_fig3.png){width="25%" fig-align="left"}
+:::: {.columns}
 
-###
+::: {.column width="30%"}
+![](./assets/chap6_fig3.png){fig-align="left"}
+:::
 
+::: {.column width="70%"}
 Le système de coordonnées prime $x_1'x_2'x_3'$
 
 - définit les axes principaux du solide,
 - est obtenu à partir du système original par une rotation $U$,
 - si et seulement si l'origine $O$ a été choisie comme le **CM** du solide (autrement une translation préalable est nécessaire),
-- ne change PAS le vecteur de vitesse angulaire $\boldsymbol\Omega$.
+- ne change PAS le vecteur de vitesse angulaire $\boldsymbol{\Omega}$.
+:::
 
+::::
+
+:::{.notes}
 \begin{align*}
 \boldsymbol\Omega' &= U\boldsymbol\Omega\\
 \Omega_1' &= u_{11}\Omega_1 + u_{12}\Omega_2 + u_{13}\Omega_3 \\
@@ -278,16 +283,14 @@ Le système de coordonnées prime $x_1'x_2'x_3'$
 \Omega_3' &= u_{31}\Omega_1 + u_{32}\Omega_2 + u_{33}\Omega_3\\
 \Omega_i' = u_{ij}\,\Omega_j
 \end{align}
-:::
 
-:::{.notes}
 - Ne pas confondre rotation du solide et rotation du système de coordonnées!
 - Probablement faire une diapo à part pour les 3 notations équivalentes de rotations du système.
 :::
 
 ## Vecteurs propres de $I$ = colonnes de $U^{-1}$ {.scrollable}
 
-Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}$.
+Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}$:
 
 - Soit
 
@@ -351,7 +354,7 @@ Le résultat obtenu est l'équation aux valeurs propres
 
 $$I\mathbf{V}_1 = I_1\mathbf{V}_1$$
 
-à résoudre pour obtenir la valeur valeur propre et son vecteur propre $\mathbf{V}_1$ (non normalisé) correspondant qui est bien une colonne de $U^{-1}$. _QED_
+à résoudre pour obtenir la valeur propre et son vecteur propre $\mathbf{V}_1$ (non normalisé) correspondant, qui est bien une colonne de $U^{-1}$. $\hfill\blacksquare$
 :::
 La même démonstration s'applique aux 2<sup>e</sup> et 3<sup>e</sup> colonnes de $U^{-1}$ pour obtenir les directions des 2 autres axes principaux.
 
@@ -360,7 +363,7 @@ Deux matrices de mêmes dimensions sont égales si et seulement si toutes leurs 
 - J'aime pas tant V_1 comme symbole de vecteur de $U-1$...
 :::
 
-## Méthode pour obtenir la direction des axes principaux {.scrollable}
+## Méthode pour la direction des axes principaux
 _Rappel du premier cours de physique mathématique_
 
 - Choisir un repère centré sur le CM, _i.e._ $x_1x_2x_3$, pour le calcul des éléments de $I$.
@@ -369,31 +372,66 @@ _Rappel du premier cours de physique mathématique_
 - Calculer $U$ en inversant $U^{-1}$ à partir des $\mathbf{V}_k$ = colonnes de la matrice $U^{-1}$.
 
 :::{.notes}
-- À RETRAVAILLER AVEC L'ENCADRÉ EN ROUGE ET IDÉALEMENT UNE ANIMATION: Avec $\mathbf{v} = U^{-1}\mathbf{v}'$ et $\mathbf{v}' = (1,0,0)^T$, $(0,1,0)^T$ ou $(0,0,1)^T$, on obtient $\mathbf{v}$, les vecteurs de base $\mathbf{v}'$ du référentiel $x_{1'}x_{2'}x_{3'}$ exprimés dans le repère $x_1x_2x_3$ ($\mathbf{v}$ = direction des axes principaux).
+- À RETRAVAILLER AVEC LES ENCADRÉS ROUGE ET VERT, IDÉALEMENT AJOUTER UNE ANIMATION: Avec $\mathbf{v} = U^{-1}\mathbf{v}'$ et $\mathbf{v}' = (1,0,0)^T$, $(0,1,0)^T$ ou $(0,0,1)^T$, on obtient $\mathbf{v}$, les vecteurs de base $\mathbf{v}'$ du référentiel $x_{1'}x_{2'}x_{3'}$ exprimés dans le repère $x_1x_2x_3$ ($\mathbf{v}$ = direction des axes principaux).
 
-Ceci que les $\mathbf{V}_k$ sont normalisés. Un vecteur propre n'est défini qu'à un facteur près, donc l'étape « calculer les vecteurs propres » doit inclure la normalisation ($|\mathbf{V}_k| = 1$). 
+Ceci suppose que les $\mathbf{V}_k$ sont normalisés. Un vecteur propre n'est défini qu'à un facteur près, donc l'étape « calculer les vecteurs propres » doit inclure la normalisation ($|\mathbf{V}_k| = 1$). 
 :::
 
-## Moments principaux et classification {.scrollable}
+## Moments d'inertie principaux {.scrollable}
 
-Dans le repère des axes principaux : $I_{ij}=0$ pour $i\neq j$, et :
-$$I_i = I_{ii} = \sum m(x_lx_l - x_i^2)$$
+Les moments d'inertie sont les valeurs propres du tenseur d'inertie.
 
-d'où trivialement (41) :
+Dans le repère des axes principaux, $I_{ij}=0$ pour $i\neq j$, d'où 
+$$I_i = \sum_{part.} m(x'_jx'_j - x'_k^2)$$ 
+puisque le tenseur d'inertie obtenu précédemment est caractéristique du solide et demeure valide sous rotation du système de coordonnées.
+
+$$
+\begin{array}{c}
+I =
+\begin{pmatrix}
+\sum m(x_2^2+x_3^2) & -\sum mx_1x_2 & -\sum mx_1x_3 \\
+-\sum mx_2x_1 & \sum m(x_1^2+x_3^2) & -\sum mx_2x_3 \\
+-\sum mx_3x_1 & -\sum mx_3x_2 & \sum m(x_1^2+x_2^2)
+\end{pmatrix}
+\\[2ex]
+\mathllap{\text{diagonalisation}\;\;}\Big\downarrow\mathrlap{\;\;U\,\cdot\,U^{-1}}
+\\[1ex]
+I_D =
+\begin{pmatrix}
+\sum m(x_{2'}^2+x_{3'}^2) & 0 & 0 \\
+0 & \sum m(x_{1'}^2+x_{3'}^2) & 0 \\
+0 & 0 & \sum m(x_{1'}^2+x_{2'}^2)
+\end{pmatrix}
+\end{array}
+$$
+
+d'où trivialement :
 $$I_1=\sum m(x_2^2+x_3^2), \quad I_2=\sum m(x_1^2+x_3^2), \quad I_3=\sum m(x_1^2+x_2^2)$$
 
-On note qu'aucun $I_i$ n'excède la somme des 2 autres : $I_i\le I_j+I_k$ ($i\neq j\neq k$).
+:::{.notes}
+- Retrouve les résultats du Cégep
+- On note qu'aucun $I_i$ n'excède la somme des 2 autres : $I_i\le I_j+I_k$ ($i\neq j\neq k$).
+:::
+
+## Est-ce qu'il y a une sommation sur les indices dans $\sum_{part.} m(x'_jx'_j - x'_k^2)$? Si oui, lequel ou lesquels? {.quiz-question}
+
+- "1)" Aucune sommation
+- ["2)" Sommation sur j]{.correct}
+- "3)" Sommation sur k
+- "4)" Sommation sur les 2 indices
+
+## Symétries du solide indéformable {.center}
 
 ::: {.callout-note title="Classification des toupies"}
 - **Toupie sphérique** : $I_1=I_2=I_3$
-- **Toupie symétrique** : 2 des 3 moments égaux ($I_i=I_j\neq I_k$)
-- **Toupie asymétrique** : les 3 différents
+- **Toupie symétrique** : 2 des 3 moments sont égaux, $I_i=I_j\neq I_k$
+- **Toupie asymétrique** : les 3 moments sont différents, $I_i\neq I_j\neq I_k$
 :::
 
-## Théorème des axes parallèles {.smaller}
+## Théorème des axes parallèles {.scrollable}
 
-::: {.callout-important title="Remarque 6.7 — Attention"}
-$T=\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ n'est valide **que si** le référentiel intrinsèque est centré sur le CM.
+::: {.callout-important title="Attention"}
+$T=\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ est valide si et seulement si le repère intrinsèque tournant est centré sur le CM.
 :::
 
 Pour calculer $I_{ik}$, il peut être utile d'utiliser un référentiel $S'$ intrinsèque mais centré sur $O'\neq$CM, avec axes $\parallel$ (translation $\mathbf{a}$, pas rotation). Avec $x_i=x_i'+a_i$ (43) :
@@ -407,7 +445,7 @@ $$I_{ik}' = I_{ik} + M(a_la_l\delta_{ik}-a_ia_k)$$
 où $I_{ik}$ est le tenseur d'inertie dans le repère du CM.
 :::
 
-## Lagrangien dans le repère des axes principaux {.smaller}
+## Lagrangien dans le repère des axes principaux
 
 Avec $S$ = repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$. Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $V$ :
 $$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V$$
