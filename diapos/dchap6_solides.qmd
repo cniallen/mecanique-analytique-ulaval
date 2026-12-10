@@ -183,6 +183,10 @@ $$T_{rot} = \frac{1}{2}\Omega_i\Omega_k\sum m[\delta_{ik}x_lx_l-x_ix_k] \equiv \
 Dans ce chapitre, un indice répété dans un terme est automatiquement sommé.
 :::
 
+:::{.notes}
+- Faire une diapo séparée pour la conventions d'Einstein et dé-dramatiser le tenseur avec juste une matrice comme beaucoup de cas en physique (permittivité, perméabilité, etc) qui se ramène à une constante quand le milieu est isotrope (to check for inertie though). Aller chercher le vidéo de vulgarisation sur les tenseurs avec l'approche de Feynman.
+:::
+
 ## Le tenseur d'inertie {.scrollable}
 
 En notation matricielle, $T_{rot}=\dfrac{1}{2}\Omega^T I \Omega$, où $I$ = matrice $3\times3$ (« tenseur d'inertie », rang 2 car 2 indices) :
@@ -207,7 +211,7 @@ Il est possible d'orienter $x_1x_2x_3$ tel que $I$ est diagonal, $I=\text{diag}(
 Dans ce repère : $T_{rot}=\dfrac{1}{2}I_i'\Omega_i'^2$ (simple somme, plus de matrice).
 
 ::: {.callout-note title="Notation 6.3"}
-Pour alléger : $I_{ii}=I_i$ (axes principaux) et on laisse tomber les primes, ex. $T_{rot}=\dfrac{1}{2}I_i\Omega_i^2$ (27).
+Pour alléger : $I_{ii}=I_i$ (axes principaux) et on laisse tomber les primes, ex. $T_{rot}=\dfrac{1}{2}I_i\Omega_i^2$.
 :::
 
 # 6.3 Axes principaux et tenseur d'inertie
@@ -225,19 +229,150 @@ Il existe $U$, inversible, avec $U^{-1}=U^\dagger$ (unitaire), telle que $UIU^{-
 Pour les moments d'inertie, $U$ est une matrice de rotation 3D réelle et orthogonale, $U\in O(3)$, avec $U^{-1}=U^\dagger=U^T$.
 :::
 
-En reprenant $T_{rot}=\frac12\Omega^TI\Omega = \frac12\Omega^\dagger U^\dagger U I U^{-1}U\Omega = \frac12\Omega'^\dagger I_D\Omega'$, où $\boldsymbol\Omega'=U\boldsymbol\Omega$ — $\boldsymbol\Omega'$ correspond à $\boldsymbol\Omega$ après rotation $U$.
+En reprenant $T_{rot}=\frac12\Omega^TI\Omega = \frac12\Omega^\dagger U^\dagger U I U^{-1}U\Omega = \frac12\Omega'^\dagger I_D\Omega'$, où $\boldsymbol\Omega'=U\boldsymbol\Omega$ avec $\boldsymbol\Omega'$ correspondant à $\boldsymbol\Omega$ après rotation $U$.
 
-## Vecteurs propres et matrice U {.scrollable}
+:::{.notes}
+- En général, U n'est pas nécessairement une matrice de rotation, on se rappelle les vecteurs propres correspondant aux noeuds de vibration de membranes élastiques par exemple.
+- Une matrice orthogonale est une matrice réelle qui **conserve les longueurs et les angles**, c'est-à-dire qui change de base orthonormée vers une autre base orthonormée.
 
-Le système prime définit les axes principaux, obtenu du système original par une rotation **ssi** l'origine $O$ = CM (sinon, translation préalable requise).
+**Définition :**
 
-::: {.callout-tip title="Exercice — Vecteurs propres = colonnes de $U^{-1}$"}
-De $UIU^{-1}=I_D$ (33), en multipliant à gauche par $U^{-1}$ : $IU^{-1}=U^{-1}I_D$. En écrivant $U^{-1}=(v_{ij})$ et en isolant la 1ʳᵉ colonne $V_1=(v_{11},v_{21},v_{31})^T$ :
-$$IV_1 = I_1V_1 \tag{38,39}$$
-une équation aux valeurs propres, Même raisonnement pour les 2ᵉ et 3ᵉ colonnes.
+$$U^T U = U U^T = \mathbb{1} \quad\Longleftrightarrow\quad U^{-1} = U^T$$
+
+**Ce que ça veut dire concrètement :**
+
+- Les **colonnes** de $U$ forment une base orthonormée : chaque colonne est de norme 1, et deux colonnes distinctes sont perpendiculaires. Ça s'écrit $\sum_k U_{ki}U_{kj} = \delta_{ij}$.
+- Pareil pour les **lignes** de $U$.
+- Elle conserve le produit scalaire : $(U\mathbf{a})\cdot(U\h{b}) = \mathbf{a}\cdot\mathbf{b}$. Donc les normes et les angles ne changent pas, ce qui est exactement ce qu'on attend d'un changement de repère cartésien.
+- Son déterminant vaut $\pm 1$ : $+1$ pour une rotation, $-1$ si une réflexion s'y mêle.
+
+**Exemple :** la rotation d'angle $\theta$ dans le plan,
+
+$$U = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad U^T U = \begin{pmatrix} \cos^2\theta+\sin^2\theta & 0 \\ 0 & \cos^2\theta+\sin^2\theta \end{pmatrix} = \mathbb{1}.$$
+
+**Lien avec ton chapitre :** comme $I$ est symétrique et réelle, ses vecteurs propres peuvent être choisis orthonormés. Les mettre en colonnes donne alors une matrice orthogonale, d'où le fait que la matrice de passage $U$ entre le système original et le système des axes principaux en soit une. $U^{-1} = U^T$ apporte une interprétation du résultat pour les axes principaux plus loin:
+
+• les colonnes de $U^{-1}$ sont les lignes de $U$, ce qui donne une lecture géométrique directe des axes principaux ;
+• les vecteurs propres $\mathbf{V}_i$ sont automatiquement orthonormés, ce qui est la propriété qu'on veut pour un repère. Sans l'orthogonalité de $U$, la démonstration montrerait seulement que les colonnes de $U^{-1}$ sont des vecteurs propres, sans garantir qu'ils forment un repère cartésien.
 :::
 
-**Procédure pratique** : (1) centrer sur le CM, calculer $I$ ; (2) trouver les valeurs propres $I_1,I_2,I_3$ ; (3) trouver les vecteurs propres $V_k$ (colonnes de $U^{-1}$) via $IV_k=I_kV_k$ ; (4) obtenir $U$ en inversant $U^{-1}$.
+## Axes principaux par rotation du système de coordonnées {.smaller}
+::: {layout-ncol=2 style="font-size: 0.9em;"}
+
+###
+![](./assets/chap6_fig3.png){width="25%" fig-align="left"}
+
+###
+
+Le système de coordonnées prime $x_1'x_2'x_3'$
+
+- définit les axes principaux du solide,
+- est obtenu à partir du système original par une rotation $U$,
+- si et seulement si l'origine $O$ a été choisie comme le **CM** du solide (autrement une translation préalable est nécessaire),
+- ne change PAS le vecteur de vitesse angulaire $\boldsymbol\Omega$.
+
+\begin{align*}
+\boldsymbol\Omega' &= U\boldsymbol\Omega\\
+\Omega_1' &= u_{11}\Omega_1 + u_{12}\Omega_2 + u_{13}\Omega_3 \\
+\Omega_2' &= u_{21}\Omega_1 + u_{22}\Omega_2 + u_{23}\Omega_3 \\
+\Omega_3' &= u_{31}\Omega_1 + u_{32}\Omega_2 + u_{33}\Omega_3\\
+\Omega_i' = u_{ij}\,\Omega_j
+\end{align}
+:::
+
+:::{.notes}
+- Ne pas confondre rotation du solide et rotation du système de coordonnées!
+- Probablement faire une diapo à part pour les 3 notations équivalentes de rotations du système.
+:::
+
+## Vecteurs propres de $I$ = colonnes de $U^{-1}$ {.scrollable}
+
+Les axes principaux $x_1'$, $x_2'$ et $x_3'$ sont dirigés selon les vecteurs propres de $I$, ils s'obtiennent donc par diagonalisation. Démontrons que leurs composantes dans le système original sont les colonnes de $U^{-1}$.
+
+- Soit
+
+$$U I U^{-1} = I_D$$
+
+- Multiplication de $U^{-1}$ par la gauche
+
+$$I U^{-1} = U^{-1} I_D$$
+
+- Écriture des éléments $\mu_{ij}$ de $U^{-1}$
+
+$$
+U^{-1} = \begin{pmatrix}
+\mu_{11} & \mu_{12} & \mu_{13} \\
+\mu_{21} & \mu_{22} & \mu_{23} \\
+\mu_{31} & \mu_{32} & \mu_{33}
+\end{pmatrix}
+$$
+
+- Correspondance explicite pour la 1<sup>re</sup> colonne :
+
+$$I U^{-1} = U^{-1} I_D$$
+
+$$
+\begin{pmatrix}
+I_{11}\mu_{11} + I_{12}\mu_{21} + I_{13}\mu_{31} & \cdots & \cdots \\
+I_{21}\mu_{11} + I_{22}\mu_{21} + I_{23}\mu_{31} & \cdots & \cdots \\
+I_{31}\mu_{11} + I_{32}\mu_{21} + I_{33}\mu_{31} & \cdots & \cdots
+\end{pmatrix}
+=
+\begin{pmatrix}
+I_1 \mu_{11} & \cdots & \cdots \\
+I_1 \mu_{21} & \cdots & \cdots \\
+I_1 \mu_{31} & \cdots & \cdots
+\end{pmatrix}
+$$
+
+- Avec $\mathbf{V}_1\equiv$ vecteur pour la 1<sup>re</sup> colonne de $U^{-1}$,
+
+$$
+\mathbf{V}_1 = \begin{pmatrix} \mu_{11} \\ \mu_{21} \\ \mu_{31} \end{pmatrix},
+$$
+
+égalité entre les deux 1<sup>res</sup> colonnes :
+
+$$
+I\mathbf{V}_1=\begin{pmatrix}
+I_{11} & I_{12} & I_{13} \\
+I_{21} & I_{22} & I_{23} \\
+I_{31} & I_{32} & I_{33}
+\end{pmatrix}
+\mathbf{V}_1 = I_1\mathbf{V}_1\,.
+$$
+
+:::{.callout-important title="Équation aux valeurs propres"}
+
+$I_1$ est un nombre, élément de la matrice diagonale $I_D$, donc
+$$I_1 = \text{1}^{\text{re}} \text{ valeur propre de la matrice } I.$$
+
+Le résultat obtenu est l'équation aux valeurs propres
+
+$$I\mathbf{V}_1 = I_1\mathbf{V}_1$$
+
+à résoudre pour obtenir la valeur valeur propre et son vecteur propre $\mathbf{V}_1$ (non normalisé) correspondant qui est bien une colonne de $U^{-1}$. _QED_
+:::
+La même démonstration s'applique aux 2<sup>e</sup> et 3<sup>e</sup> colonnes de $U^{-1}$ pour obtenir les directions des 2 autres axes principaux.
+
+:::{.notes}
+Deux matrices de mêmes dimensions sont égales si et seulement si toutes leurs entrées sont égales, $A_{ij} = B_{ij}$ pour tout $(i,j)$. On peut donc comparer colonne par colonne, ligne par ligne, ou entrée par entrée : c'est équivalent.
+- J'aime pas tant V_1 comme symbole de vecteur de $U-1$...
+:::
+
+## Méthode pour obtenir la direction des axes principaux {.scrollable}
+_Rappel du premier cours de physique mathématique_
+
+- Choisir un repère centré sur le CM, _i.e._ $x_1x_2x_3$, pour le calcul des éléments de $I$.
+- Calculer les valeurs propres $I_1$, $I_2$ et $I_3$ de $I$.
+- Calculer les **3 vecteurs propres** $\mathbf{V}_k$ de $I$ en utilisant $I\mathbf{V}_k = I_k\mathbf{V}_k$, où les $\mathbf{V}_k$ correspondent aux **axes principaux** dans le référentiel $x_1x_2x_3$.
+- Calculer $U$ en inversant $U^{-1}$ à partir des $\mathbf{V}_k$ = colonnes de la matrice $U^{-1}$.
+
+:::{.notes}
+- À RETRAVAILLER AVEC L'ENCADRÉ EN ROUGE ET IDÉALEMENT UNE ANIMATION: Avec $\mathbf{v} = U^{-1}\mathbf{v}'$ et $\mathbf{v}' = (1,0,0)^T$, $(0,1,0)^T$ ou $(0,0,1)^T$, on obtient $\mathbf{v}$, les vecteurs de base $\mathbf{v}'$ du référentiel $x_{1'}x_{2'}x_{3'}$ exprimés dans le repère $x_1x_2x_3$ ($\mathbf{v}$ = direction des axes principaux).
+
+Ceci que les $\mathbf{V}_k$ sont normalisés. Un vecteur propre n'est défini qu'à un facteur près, donc l'étape « calculer les vecteurs propres » doit inclure la normalisation ($|\mathbf{V}_k| = 1$). 
+:::
 
 ## Moments principaux et classification {.scrollable}
 
@@ -265,23 +400,23 @@ Pour calculer $I_{ik}$, il peut être utile d'utiliser un référentiel $S'$ int
 $$I_{ik}' = \sum m(x_l'x_l'\delta_{ik}-x_i'x_k') = \sum m[(x_l-a_l)(x_l-a_l)\delta_{ik}-(x_i-a_i)(x_k-a_k)]$$
 
 En développant et en utilisant $\sum mx_i=0$ (CM) et $\sum m=M$ :
-$$I_{ik}' = \underbrace{\sum m[x_lx_l\delta_{ik}-x_ix_k]}_{I_{ik}, \text{ dans le CM}} + M(a_la_l\delta_{ik}-a_ia_k) \tag{45,46}$$
+$$I_{ik}' = \underbrace{\sum m[x_lx_l\delta_{ik}-x_ix_k]}_{I_{ik}, \text{ dans le CM}} + M(a_la_l\delta_{ik}-a_ia_k)$$
 
 ::: {.callout-note title="Théorème 6.1 — Théorème des axes parallèles"}
-$$I_{ik}' = I_{ik} + M(a_la_l\delta_{ik}-a_ia_k) \tag{47}$$
+$$I_{ik}' = I_{ik} + M(a_la_l\delta_{ik}-a_ia_k)$$
 où $I_{ik}$ est le tenseur d'inertie dans le repère du CM.
 :::
 
 ## Lagrangien dans le repère des axes principaux {.smaller}
 
-Avec $S$ = repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$ (48). Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $U$ :
-$$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - U \tag{49}$$
+Avec $S$ = repère des axes principaux : $T=\dfrac{1}{2}MV^2+\dfrac{1}{2}I_i\Omega_i^2$. Avec forces de cohésion internes (nulles globalement, action-réaction) et forces externes dérivant d'un potentiel $V$ :
+$$L = \frac{1}{2}MV^2+\frac{1}{2}I_i\Omega_i^2 - V$$
 
 # 6.4 Moment cinétique d'un solide
 
 ## Dérivation de L = IΩ {.smaller}
 
-Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$ (50). En sommant sur tous les points :
+Choisissons l'origine du moment cinétique au CM. Pour un point $P$ à $\mathbf{x}$ de $O$ : $\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}$, $\mathbf{v}=\boldsymbol\Omega\times\mathbf{x}$. En sommant sur tous les points :
 $$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x}) \tag{51}$$
 
 Avec $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ :
