@@ -196,7 +196,7 @@ Explicitement :
 $$I = \begin{pmatrix}\sum m(x_2^2+x_3^2) & -\sum mx_1x_2 & -\sum mx_1x_3 \\ -\sum mx_2x_1 & \sum m(x_1^2+x_3^2) & -\sum mx_2x_3 \\ -\sum mx_3x_1 & -\sum mx_3x_2 & \sum m(x_1^2+x_2^2)\end{pmatrix}$$
 
 Pour un solide continu de densité $\rho(\mathbf{x})$ :
-$$I_{ik} = \int_V \rho(\mathbf{x})[x_lx_l\delta_{ik}-x_ix_k]\,dx_1dx_2dx_3 \tag{24}$$
+$$I_{ik} = \int_V \rho(\mathbf{x})[x_lx_l\delta_{ik}-x_ix_k]\,dx_1dx_2dx_3$$
 
 ::: {.callout-important title="Remarque 6.3"}
 $x_1x_2x_3$ étant fixé au corps, $I$ est indépendant de la position et de l'orientation du solide dans XYZ.
@@ -258,7 +258,7 @@ $$U = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{p
 
 ## Axes principaux par rotation du repère
 
-:::: {.columns align="center"}
+:::: {.columns .align-center}
 
 ::: {.column width="30%"}
 ![](./assets/chap6_fig3.png){fig-align="left"}
@@ -436,7 +436,7 @@ Changer la notation avec double prime $x''_1x''_2x''_3$ et le sens du vecteur ro
 
 ## Translation du repère tournant
 
-:::: {.columns align="center"}
+:::: {.columns .align-center}
 
 ::: {.column width="30%"}
 ![](./assets/chap6_fig4.png){fig-align="left"}
@@ -590,8 +590,8 @@ Puisque $\mathbf{L}=$cte en grandeur et direction, le mouvement cause l'axe de s
 
 Décomposition du mouvement :
 
-1. rotation de la toupie autour de $Ox_3$,
-2. précession de $Ox_3$ autour de $\mathbf{L}$. 
+- rotation de la toupie autour de $Ox_3$,
+- précession de $Ox_3$ autour de $\mathbf{L}$. 
 
 On décompose $\boldsymbol\Omega$ selon $Ox_3$ et selon $\mathbf{L}$ (non orthogonaux en général) ; on se replace au moment où $Ox_1$ est dans le plan $L\Omega$.
 
