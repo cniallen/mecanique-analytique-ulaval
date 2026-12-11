@@ -202,7 +202,7 @@ $$I_{ik} = \int_V \rho(\mathbf{x})[x_lx_l\delta_{ik}-x_ix_k]\,dx_1dx_2dx_3 \tag{
 $x_1x_2x_3$ étant fixé au corps, $I$ est indépendant de la position et de l'orientation du solide dans XYZ.
 :::
 
-## Axes principaux {.smaller}
+## Axes principaux
 
 ::: {.callout-note title="Définition — Axes principaux"}
 Il est possible d'orienter $x_1x_2x_3$ tel que $I$ est diagonal, $I=\text{diag}(I_1',I_2',I_3')$, soit les valeurs propres. Ces 3 directions sont les axes principaux (d'inertie) et $I_1',I_2',I_3'$ les moments principaux d'inertie.
@@ -325,7 +325,9 @@ I_1 \mu_{31} & \cdots & \cdots
 \end{pmatrix}
 $$
 
-- Avec $\mathbf{V}_1 = \begin{pmatrix} \mu_{11} \\ \mu_{21} \\ \mu_{31} \end{pmatrix}\equiv$ vecteur pour la 1<sup>re</sup> colonne de $U^{-1}$, égalité entre les deux 1<sup>res</sup> colonnes :
+Avec $\mathbf{V}_1 = \begin{pmatrix} \mu_{11} \\ \mu_{21} \\ \mu_{31} \end{pmatrix}\equiv$ vecteur pour la 1<sup>re</sup> colonne de $U^{-1}$, 
+
+- égalité entre les deux 1<sup>res</sup> colonnes :
 
 $$
 I\mathbf{V}_1=\begin{pmatrix}
@@ -391,9 +393,9 @@ I =
 \\[3ex]
 I_D =
 \begin{pmatrix}
-\sum_{\text{part.}} m(x'_2^2+x'_3^2) & 0 & 0 \\
-0 & \sum_{\text{part.}} m(x'_1^2+x'_3^2) & 0 \\
-0 & 0 & \sum_{\text{part.}} m(x'_1^2+x'_2^2)
+\sum_{\text{part.}} m({x'_2}^2+{x'_3}^2) & 0 & 0 \\
+0 & \sum_{\text{part.}} m({x'_1}^2+{x'_3}^2) & 0 \\
+0 & 0 & \sum_{\text{part.}} m({x'_1}^2+{x'_2}^2)
 \end{pmatrix}
 \end{array}
 $$
@@ -420,7 +422,7 @@ $$
 - **Toupie asymétrique** : les 3 moments sont différents, $I_i\neq I_j\neq I_k$
 :::
 
-## Théorème des axes parallèles {.scrollable}
+## Théorème des axes parallèles {.center}
 
 ::: {.callout-important title="Rappel"}
 L'expression générale de l'énergie cinétique $T=T_\frac12MV^2+\frac12I_{ik}\Omega_i\Omega_k$ obtenue au début du chapitre est valide si et seulement si le repère intrinsèque $x_1,x_2,x_3$ tournant est centré sur le CM.
@@ -441,11 +443,11 @@ Changer la notation avec double prime $x''_1x''_2x''_3$ et le sens du vecteur ro
 :::
 
 ::: {.column width="70%"}
-Le sys. de coord. $x_1'x_2'x_3'$ sous **TRANSLATION** ici
+Le sys. de coord. $x_1'x_2'x_3'$ **TRANSLATÉ** ici
 
 - a des axes parallèles au système original,
-- est obtenu par translation $x_i=x_i'+a_i$ où $a_i$ sont les composants du vecteur de translation $\mathbf{a}$,
-- centré sur $O'\neq$ CM,
+- est obtenu par translation $x_i=x_i'+a_i$, où $a_i$ sont les composantes du vecteur de translation $\mathbf{a}$,
+- est centré sur $O'\neq$ CM,
 - ne change PAS le vecteur de vitesse angulaire $\boldsymbol{\Omega}$.
 :::
 
@@ -459,7 +461,7 @@ $$
 I_{ik} = \underset{\text{part.}}{\sum} m\,(x_l x_l \delta_{ik} - x_i x_k)\,,
 $$
 
-ce qui vient dans le repère $x_1'x_2'x_3'$ translaté
+ce qui devient dans le repère $x_1'x_2'x_3'$ translaté
 
 $$
 \begin{aligned}
@@ -478,10 +480,10 @@ $$
 on obtient
 
 $$
-\begin{align}
+\begin{align*}
 I'_{ik} &= \underset{\text{part.}}{\sum} m\,\bigl[x_l x_l \delta_{ik} - x_i x_k\bigr] + M\,(a_l a_l \delta_{ik} - a_i a_k)\\
 &= \underbrace{I_{ik}}_{\text{CM}} + M\,(a_l a_l \delta_{ik} - a_i a_k)
-\end{align}
+\end{align*}
 $$
 
 ::: {.callout-important title="Théorème des axes parallèles"}
@@ -512,10 +514,10 @@ Choisissons l'origine $O$ du moment cinétique au CM. $\forall$ point $P$ à $\m
 $$\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}.$$ 
 
 En sommant sur tous les points,
-$$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x})$$
+$$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x}).$$
 
 L'identité $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ permet de réorganiser
-$$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}]$$
+$$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}].$$
 
 En projetant sur le repère tournant, chaque composante est
 \begin{align*}
@@ -536,42 +538,51 @@ _QED_
 
 ## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général {.center}
 
-Si le référentiel intrinsèque = axes propres, $\mathbf{L}=(I_1\Omega_1,I_2\Omega_2,I_3\Omega_3)$.
+Considérons un repère tournant orienté selon les axes principaux pour exprimer simplement $\mathbf{L} = I_1\Omega_1\,\hat{\mathbf{e}}_{x'_1} + I_2\Omega_2\,\hat{\mathbf{e}}_{x'_2} + I_3\Omega_3\,\hat{\mathbf{e}}_{x'_3}$ et remarquer qu'en général $I_1\neq I_2\neq I_3$, d'où elles ne se mettent pas en évidence. 
 
-::: {.callout-important title="Différence entre solide étendu et particule"}
-À l'exception de la toupie sphérique et de rotation autour d'un axe principal, $\mathbf{L}\nparallel\boldsymbol{\Omega}$ pour un solide indéformable.
+::: {.callout-important title="Solide étendu vs particule"}
+À l'exception de la toupie sphérique ou d'une rotation autour d'un axe principal, $\mathbf{L}\nparallel\boldsymbol{\Omega}$ pour un solide indéformable.
  
-Pour un corps ponctuel tournant dans un plan, $\mathbf{L}=m r^2\boldsymbol{\Omega}$ et ces vecteurs sont donc parallèles.
+Pour un corps ponctuel tournant dans un plan, $\mathbf{L}=m r^2\boldsymbol{\omega}$ et ces vecteurs sont donc parallèles.
 :::
+
+Il y a donc une différence notable entre les dynamiques des 2 systèmes, la vitesse angulaire cesse d'être une constante du mouvement même en l'absence de moment de force (torque) appliqué sur le solide.
 
 :::{.notes}
 Étudions 3 cas simples **sans force extérieure**. Le lagrangien se limite à l'énergie cinétique, et on peut faire coïncider les origines des référentiels inertiel et intrinsèque puisque $\mathbf{V}=0$.
 :::
 
-## Exemple de la toupie sphérique
+## Exemple de la toupie sphérique {.center}
 
 $I_1=I_2=I_3=I \implies \mathbf{L}=I\boldsymbol\Omega$, donc $\mathbf{L}\parallel\boldsymbol\Omega$.
 
-Rappel : $\dot{\mathbf{L}}=\boldsymbol\tau$. En l'absence de torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte, puisque $\mathbf{L}=I\boldsymbol\Omega$ — **rotation simple** autour d'un axe fixe défini par $\mathbf{L}$ (ou $\boldsymbol\Omega$), à vitesse angulaire constante.
+Rappel : $\dot{\mathbf{L}}=\boldsymbol\tau$. 
 
-## Exemple de la tige de rayon nul {.smaller}
+En l'absence de torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte et puisque $\mathbf{L}=I\boldsymbol\Omega$, le mouvement de la toupie est une rotation simple autour d'un axe fixe, défini par $\mathbf{L}$ (ou $\boldsymbol\Omega$), à vitesse angulaire constante.
+
+## Exemple de la tige de rayon nul
 
 Masse répartie sur une droite : $I_3=0$, $I_1=I_2=I$.
 
-$\Omega_3=0$ (la rotation d'une droite sur son axe n'a pas de sens classiquement), donc $\boldsymbol\Omega=(\Omega_1,\Omega_2,0)$, dans le plan $x_1Ox_2$. Alors :
+$\Omega_3=0$ puisque la rotation d'une droite sur son axe n'a pas de sens mathématique, donc $\boldsymbol\Omega=(\Omega_1,\Omega_2,0)$, se trouve dans le plan $x_1Ox_2$.
+
 $$\mathbf{L} = \begin{pmatrix}I&0&0\\0&I&0\\0&0&0\end{pmatrix}\begin{pmatrix}\Omega_1\\\Omega_2\\0\end{pmatrix} = I\begin{pmatrix}\Omega_1\\\Omega_2\\0\end{pmatrix}$$
 
-donc $\mathbf{L}\parallel\boldsymbol\Omega$, $\mathbf{L}\parallel$ plan $x_1Ox_2$. Sans torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte.
+donc $\mathbf{L}\parallel\boldsymbol\Omega$ et $\mathbf{L}\parallel$ plan $x_1Ox_2$. 
+
+Sans torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte et la tige tourne autour de l'axe défini par $\mathbf{L}$.
 
 ## Exemple de la toupie symétrique {.smaller}
 
 $I_1=I_2\neq I_3$, axe de symétrie $Ox_3$ (cylindre, beignet, ballon de football...).
 
-$$\mathbf{L}=(L_1,L_2,L_3) = I_2\left(\Omega_1,\Omega_2,\frac{I_3}{I_2}\Omega_3\right)$$
+$$\mathbf{L} = I_2(\Omega_1\,\hat{\mathbf{e}}_{x'_1} + \Omega_2\,\hat{\mathbf{e}}_{x'_2} + \frac{I_3}{I_2}\Omega_3\,\hat{\mathbf{e}}_{x'_3}$$
 
-Sans torque, $\mathbf{L}=$cte. Figeons le temps et choisissons $Ox_2$ tel que le plan $LOx_3\perp Ox_2$. Puisque $Ox_1\perp Ox_2$, alors plan $LOx_3=$ plan $x_1Ox_3$. À cet instant, $L_2=0$, or $L_2=I_2\Omega_2$ avec $I_2\neq0 \implies \Omega_2=0$, donc $\boldsymbol\Omega$ est dans le plan $LOx_3=x_1Ox_3$.
+Sans torque, $\mathbf{L}=$cte. 
 
-## Précession naturelle de la toupie symétrique {.smaller}
+Figeons le temps et choisissons $Ox_2$ tel que le plan $LOx_3\perp Ox_2$. Puisque $Ox_1\perp Ox_2$, alors le plan $LOx_3=$ plan $x_1Ox_3$. À cet instant $L_2=0$, or $L_2=I_2\Omega_2$ avec $I_2\neq0 \implies \Omega_2=0$, donc $\boldsymbol\Omega$ est dans le plan $LOx_3=x_1Ox_3$.
+
+## Précession naturelle de la toupie symétrique
 
 Pour tout point $\mathbf{x}_a$ sur l'axe de symétrie $Ox_3$ : $\mathbf{v}_a=\boldsymbol\Omega\times\mathbf{x}_a \parallel Ox_2$, $\mathbf{v}_a\perp$ plan $\Omega Ox_3=$ plan $LOx_3$.
 
@@ -581,7 +592,7 @@ Puisque $\mathbf{L}=$cte en grandeur et direction, le mouvement cause l'axe de s
 
 ## Calcul de la vitesse de précession {.smaller}
 
-D'après la géométrie : $\cos\chi = \Omega_1/\Omega_{pr} = \cos(\pi/2-\theta)=\sin\theta$, donc
+D'après la géométrie, $\cos\chi = \Omega_1/\Omega_{pr} = \cos(\pi/2-\theta)=\sin\theta$, donc
 $$\Omega_1 = \Omega_{pr}\sin\theta \implies \Omega_{pr}=\frac{\Omega_1}{\sin\theta}.$$
 
 Également, $\cos\chi=\sin\theta = L_1/L = I_1\Omega_1/L$, avec $L=|{\mathbf{L}}|=\sqrt{(I_2)^2(\Omega_1^2+\Omega_2^2)+(I_3\Omega_3)^2}$.
@@ -591,9 +602,10 @@ $$\Omega_{pr} = \frac{\Omega_1}{\sin\theta} = \Omega_1\frac{L}{I_1\Omega_1} = \f
 
 $$\boxed{\Omega_{pr} = \frac{L}{I_1}} \quad\text{= vitesse angulaire de précession du solide autour de } \mathbf{L}$$
 
-## Quel vecteur, dans le mouvement libre d'une toupie symétrique, décrit systématiquement un cône (précession) autour d'une direction constante ? {.quiz-question}
+## {.quiz-question}
+Quel vecteur, dans le mouvement libre d'une toupie symétrique, décrit un cône (précession) autour d'une direction constante ?
 
-- Le vecteur vitesse angulaire $\boldsymbol\Omega$ autour de l'axe de symétrie $Ox_3$
+- La vitesse angulaire $\boldsymbol\Omega$ autour de l'axe de symétrie $Ox_3$
 - [L'axe de symétrie $Ox_3$ du solide, autour de la direction constante $\mathbf{L}$]{.correct data-explanation="Puisque L est conservé (aucun torque), et que Ox3 n'est généralement pas parallèle à L, la seule façon de satisfaire L = cte est que l'axe Ox3 précesse autour de L à vitesse Ωpr = L/I1."}
 - Le vecteur $\mathbf{L}$ autour de l'axe $Ox_3$
 - Aucun de ces vecteurs ne bouge dans ce cas
