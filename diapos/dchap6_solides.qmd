@@ -514,16 +514,16 @@ Choisissons l'origine $O$ du moment cinétique au CM. $\forall$ point $P$ à $\m
 $$\mathbf{L}_P=m\mathbf{x}\times\mathbf{v}.$$ 
 
 En sommant sur tous les points,
-$$\mathbf{L} = \sum m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x}).$$
+$$\mathbf{L} = \sum_{\text{part.}} m\,\mathbf{x}\times(\boldsymbol\Omega\times\mathbf{x}).$$
 
 L'identité $\mathbf{A}\times(\mathbf{B}\times\mathbf{C})=(\mathbf{A}\cdot\mathbf{C})\mathbf{B}-(\mathbf{A}\cdot\mathbf{B})\mathbf{C}$ permet de réorganiser
-$$\mathbf{L} = \sum m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}].$$
+$$\mathbf{L} = \sum_{\text{part.}} m[x^2\boldsymbol\Omega-(\boldsymbol\Omega\cdot\mathbf{x})\mathbf{x}].$$
 
 En projetant sur le repère tournant, chaque composante est
 \begin{align*}
-L_i &= \sum m[x_lx_l\Omega_i - x_k\Omega_kx_i]\\
-&= \sum m[x_lx_l\delta_{ik}\Omega_k-x_ix_k\Omega_k] \\
-&= \Omega_k\sum m[x_lx_l\delta_{ik}-x_ix_k].
+L_i &= \sum_{\text{part.}} m[x_jx_j\Omega_i - x_k\Omega_kx_i]\\
+&= \sum_{\text{part.}} m[x_jx_j\delta_{ik}\Omega_k-x_ix_k\Omega_k] \\
+&= \Omega_k\sum_{\text{part.}} m[x_jx_j\delta_{ik}-x_ix_k].
 \end{align*}
 
 $$\implies L_i = I_{ik}\Omega_k$$
@@ -536,9 +536,9 @@ _QED_
 - J'aime que ce soit des sommes sur des points avec une masse associée, au lieu de sommes sur particules... consulter des références classiques pour se faire une tête.
 :::
 
-## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général {.center}
+## $\mathbf{L}$ n'est pas parallèle à $\boldsymbol\Omega$ en général {.scrollable}
 
-Considérons un repère tournant orienté selon les axes principaux pour exprimer simplement $\mathbf{L} = I_1\Omega_1\,\hat{\mathbf{e}}_{x'_1} + I_2\Omega_2\,\hat{\mathbf{e}}_{x'_2} + I_3\Omega_3\,\hat{\mathbf{e}}_{x'_3}$ et remarquer qu'en général $I_1\neq I_2\neq I_3$, d'où elles ne se mettent pas en évidence. 
+Considérons un repère tournant orienté selon les axes principaux pour exprimer simplement $\mathbf{L} = I_1\Omega_1\,\hat{\mathbf{e}}_{x'_1} + I_2\Omega_2\,\hat{\mathbf{e}}_{x'_2} + I_3\Omega_3\,\hat{\mathbf{e}}_{x'_3}$ et remarquer qu'en général $I_1\neq I_2\neq I_3$ ce qui ne se met pas en évidence. 
 
 ::: {.callout-important title="Solide étendu vs particule"}
 À l'exception de la toupie sphérique ou d'une rotation autour d'un axe principal, $\mathbf{L}\nparallel\boldsymbol{\Omega}$ pour un solide indéformable.
@@ -546,7 +546,7 @@ Considérons un repère tournant orienté selon les axes principaux pour exprime
 Pour un corps ponctuel tournant dans un plan, $\mathbf{L}=m r^2\boldsymbol{\omega}$ et ces vecteurs sont donc parallèles.
 :::
 
-Il y a donc une différence notable entre les dynamiques des 2 systèmes, la vitesse angulaire cesse d'être une constante du mouvement même en l'absence de moment de force (torque) appliqué sur le solide.
+Il y a donc une différence globale notable entre les dynamiques des 2 systèmes: la vitesse angulaire cesse d'être une constante du mouvement rotatif même en l'absence de moment de force (torque) appliqué sur le solide.
 
 :::{.notes}
 Étudions 3 cas simples **sans force extérieure**. Le lagrangien se limite à l'énergie cinétique, et on peut faire coïncider les origines des référentiels inertiel et intrinsèque puisque $\mathbf{V}=0$.
@@ -560,7 +560,7 @@ Rappel : $\dot{\mathbf{L}}=\boldsymbol\tau$.
 
 En l'absence de torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte et puisque $\mathbf{L}=I\boldsymbol\Omega$, le mouvement de la toupie est une rotation simple autour d'un axe fixe, défini par $\mathbf{L}$ (ou $\boldsymbol\Omega$), à vitesse angulaire constante.
 
-## Exemple de la tige de rayon nul
+## Exemple de la tige de rayon nul {.smaller .center}
 
 Masse répartie sur une droite : $I_3=0$, $I_1=I_2=I$.
 
@@ -572,7 +572,7 @@ donc $\mathbf{L}\parallel\boldsymbol\Omega$ et $\mathbf{L}\parallel$ plan $x_1Ox
 
 Sans torque, $\mathbf{L}=$cte, $\boldsymbol\Omega=$cte et la tige tourne autour de l'axe défini par $\mathbf{L}$.
 
-## Exemple de la toupie symétrique {.smaller}
+## Exemple de la toupie symétrique {.smaller .center}
 
 $I_1=I_2\neq I_3$, axe de symétrie $Ox_3$ (cylindre, beignet, ballon de football...).
 
@@ -582,13 +582,18 @@ Sans torque, $\mathbf{L}=$cte.
 
 Figeons le temps et choisissons $Ox_2$ tel que le plan $LOx_3\perp Ox_2$. Puisque $Ox_1\perp Ox_2$, alors le plan $LOx_3=$ plan $x_1Ox_3$. À cet instant $L_2=0$, or $L_2=I_2\Omega_2$ avec $I_2\neq0 \implies \Omega_2=0$, donc $\boldsymbol\Omega$ est dans le plan $LOx_3=x_1Ox_3$.
 
-## Précession naturelle de la toupie symétrique
+## Précession naturelle de la toupie symétrique {.scrollable}
 
 Pour tout point $\mathbf{x}_a$ sur l'axe de symétrie $Ox_3$ : $\mathbf{v}_a=\boldsymbol\Omega\times\mathbf{x}_a \parallel Ox_2$, $\mathbf{v}_a\perp$ plan $\Omega Ox_3=$ plan $LOx_3$.
 
 Puisque $\mathbf{L}=$cte en grandeur et direction, le mouvement cause l'axe de symétrie $Ox_3$ à tourner autour de la direction de $\mathbf{L}$, dessinant un cône : c'est la **précession naturelle**.
 
-**Décomposition du mouvement** : (1) rotation de la toupie autour de $Ox_3$ + (2) précession de $Ox_3$ autour de $\mathbf{L}$. On décompose $\boldsymbol\Omega$ selon $Ox_3$ et selon $\mathbf{L}$ (non orthogonaux en général) ; on se replace au moment où $Ox_1$ est dans le plan $L\Omega$.
+Décomposition du mouvement :
+
+1. rotation de la toupie autour de $Ox_3$,
+2. précession de $Ox_3$ autour de $\mathbf{L}$. 
+
+On décompose $\boldsymbol\Omega$ selon $Ox_3$ et selon $\mathbf{L}$ (non orthogonaux en général) ; on se replace au moment où $Ox_1$ est dans le plan $L\Omega$.
 
 ## Calcul de la vitesse de précession {.smaller}
 
